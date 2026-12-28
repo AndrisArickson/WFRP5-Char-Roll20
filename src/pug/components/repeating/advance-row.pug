@@ -1,11 +1,15 @@
 mixin advance-row
-    .sl-advancetable__row
+    .sl-advancetable__row--cost
 
         .sl-advancetable__cell
             input.sl-advancetable__input(name=`attr_advance_name`, type="text")
 
         .sl-advancetable__cell
             input.sl-advancetable__input(name=`attr_advance_advances`, type="number")
-    
-    
 
+        //- Cost (2.10.9): Free unless the GM sets it. Double is the book's non-career price (p44).
+        .sl-advancetable__cell
+            select.sl-advancetable__input(name=`attr_advance_cost`)
+                option(value="free", data-i18n="noncareer-cost-free", selected) Free
+                option(value="career", data-i18n="noncareer-cost-career") Career cost
+                option(value="double", data-i18n="noncareer-cost-double") Double (p44)

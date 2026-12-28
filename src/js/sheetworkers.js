@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.8",
+        sheet_version: "2.10.9",
 
         characteristics: [
             "weapon_skill",
@@ -1614,9 +1614,16 @@ const slModule = ( () => {
 
     const recalculateSpentXP = () => {
 
-        helperFunctions.aggregateRepeatingIDs([`careers`, `experience`, `experiencespent`, `grants`], ids => {
+        helperFunctions.aggregateRepeatingIDs([`careers`, `experience`, `experiencespent`, `grants`, `noncareer-skills`], ids => {
 
             const attrs = [];
+
+            // Settings > Non-Career Advances (2.10.9): each has a cost choice, Free by default
+            // (a GM award or gift), Career cost, or Double (the book's non-career price, p44).
+            for (const characteristic of sl.characteristics) attrs.push(`${characteristic}_noncareer`, `${characteristic}_noncareer_cost`);
+            for (const id of ids["noncareer-skills"]) {
+                ["name", "advances", "cost"].forEach(f => attrs.push(`repeating_noncareer-skills_${id}_advance_${f}`));
+            }
 
             for (const id of ids.careers) {
 
@@ -1780,6 +1787,19 @@ const slModule = ( () => {
                     }
                 }
 
+                // Settings > Non-Career Advances: skills sit on top of career Advances and
+                // cost what the row's Cost says (Free adds nothing, as before 2.10.9).
+                const costFactor = (v) => v === "double" ? 2 : v === "career" ? 1 : 0;
+                for (const id of ids["noncareer-skills"]) {
+                    const name = (values[`repeating_noncareer-skills_${id}_advance_name`] || "").trim();
+                    const advances = parseInt(values[`repeating_noncareer-skills_${id}_advance_advances`]) || 0;
+                    const factor = costFactor(values[`repeating_noncareer-skills_${id}_advance_cost`]);
+                    if (!name || advances <= 0 || !factor) continue;
+                    if (!skill_advances.has(name)) skill_advances.set(name, 0);
+                    if (!skill_advances_free.has(name)) skill_advances_free.set(name, 0);
+                    bought_skills.push([name, advances, factor]);
+                }
+
                 let xp = 0;
 
                 characteristic_advances.forEach((value, key) => xp += calculateCharacteristicXP(value, characteristic_advances_free.get(key)));
@@ -1787,12 +1807,22 @@ const slModule = ( () => {
                 skill_advances.forEach((value, key) => xp -= (skill_discount.get((key || "").trim().toLowerCase()) || 0) * (parseInt(value) || 0));
                 talent_advances.forEach((value, key) => xp += calculateTalentXP(value, talent_advances_free.get(key) || 0));
                 // Bought skill Advances sit on top of the career ones and cost double.
-                bought_skills.forEach(([name, advances]) => {
+                bought_skills.forEach(([name, advances, factor = 2]) => {
                     const before = skill_advances.get(name) || 0;
                     const free = skill_advances_free.get(name) || 0;
                     const once = calculateSkillXP(before + advances, free) - calculateSkillXP(before, free);
                     skill_advances.set(name, before + advances);
-                    xp += 2 * once;
+                    xp += factor * once;
+                });
+
+                // Non-career Characteristic Advances also sit on top, at their chosen cost.
+                sl.characteristics.forEach(characteristic => {
+                    const advances = parseInt(values[`${characteristic}_noncareer`]) || 0;
+                    const factor = costFactor(values[`${characteristic}_noncareer_cost`]);
+                    if (advances <= 0 || !factor) return;
+                    const before = characteristic_advances.get(characteristic) || 0;
+                    const free = characteristic_advances_free.get(characteristic) || 0;
+                    xp += factor * (calculateCharacteristicXP(before + advances, free) - calculateCharacteristicXP(before, free));
                 });
 
                 for (const id of ids.experiencespent) {
@@ -3442,7 +3472,11 @@ slModule.sl.characteristics.forEach(characteristic => {
 
     on(`change:${characteristic}`, eventInfo => slModule.cascadeAttributeChange(characteristic));
 
-    on(`change:${characteristic}_noncareer`, eventInfo => slModule.calculateCharacteristicAdvances(characteristic));
+    on(`change:${characteristic}_noncareer_cost`, eventInfo => slModule.recalculateSpentXP());
+    on(`change:${characteristic}_noncareer`, eventInfo => {
+        slModule.calculateCharacteristicAdvances(characteristic);
+        slModule.recalculateSpentXP();
+    });
 
     on(`change:repeating_careers:career_${characteristic}_advances`, eventInfo => slModule.calculateCharacteristicAdvances(characteristic))
 });
@@ -3576,7 +3610,10 @@ on(`clicked:career_incomplete`, eventInfo => slModule.incompleteCareerXP());
 
 on(`clicked:career_complete`, eventInfo => slModule.completeCareerXP());
 
-on(`change:repeating_noncareer-skills delete:repeating_noncareer-skills`, eventInfo => slModule.calculateSkillAdvances());
+on(`change:repeating_noncareer-skills remove:repeating_noncareer-skills`, eventInfo => {
+    slModule.calculateSkillAdvances();
+    slModule.recalculateSpentXP();
+});
 
 on(`change:repeating_careers`, eventInfo => slModule.calculateInitColumns(eventInfo.sourceAttribute, eventInfo.newValue));
 

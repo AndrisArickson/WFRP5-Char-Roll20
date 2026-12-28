@@ -24,7 +24,7 @@
 <div class="sheet-sl-pc">
 <input name="attr_setting_button_hide" type="hidden"/>
 <div class="sheet-sl-header sheet-sl-panel">
-<div class="sheet-sl-header__logo"><span class="sheet-sl-header__logo-title" data-i18n="Warhammer Fantasy Roleplay">Warhammer Fantasy Roleplay</span><span class="sheet-sl-header__logo-tagline" data-i18n="Fifth Edition">Fifth Edition</span><span class="sheet-sl-header__logo-subtitle" data-i18n="Character Record">Character Record</span><span class="sheet-sl-header__build">Build 2026-12-28 11:06 UTC</span></div>
+<div class="sheet-sl-header__logo"><span class="sheet-sl-header__logo-title" data-i18n="Warhammer Fantasy Roleplay">Warhammer Fantasy Roleplay</span><span class="sheet-sl-header__logo-tagline" data-i18n="Fifth Edition">Fifth Edition</span><span class="sheet-sl-header__logo-subtitle" data-i18n="Character Record">Character Record</span><span class="sheet-sl-header__build">Build 2026-12-28 11:15 UTC</span></div>
 <div class="sheet-sl-header__body">
 <div class="sheet-sl-header__portrait sheet-page__main"><span class="sheet-sl-header__portrait-empty" data-i18n="Set a portrait in Bio &amp; Info">Set a portrait in Bio &amp; Info</span><img class="sheet-sl-header__portrait-img" name="attr_character_avatar"/></div>
 <div class="sheet-sl-header__info">
@@ -7889,58 +7889,117 @@ button(data-i18n="Fumble", type="roll", value=rolls.fumble)
 <div class="sheet-sl-settingspanel sheet-sl-panel sheet-page__settings">
 <h1 class="sheet-sl-panel__header" data-i18n="Non-Career Advances">Non-Career Advances</h1>
 <div class="sheet-sl-settingstable">
-<div class="sheet-sl-settingstable__row">
+<p class="sheet-sl-settingstable__hint" data-i18n="noncareer-help">Advances from outside any career, for whatever the story gives. Each costs no XP unless you set its cost: Career cost, or Double for the book's non-career price (p44). The GM decides.</p>
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Weapon Skill">Weapon Skill</div>
 <input class="sheet-sl-settingstable__select" name="attr_weapon_skill_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_weapon_skill_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Ballistic Skill">Ballistic Skill</div>
 <input class="sheet-sl-settingstable__select" name="attr_ballistic_skill_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_ballistic_skill_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Strength">Strength</div>
 <input class="sheet-sl-settingstable__select" name="attr_strength_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_strength_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Toughness">Toughness</div>
 <input class="sheet-sl-settingstable__select" name="attr_toughness_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_toughness_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Initiative">Initiative</div>
 <input class="sheet-sl-settingstable__select" name="attr_initiative_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_initiative_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Agility">Agility</div>
 <input class="sheet-sl-settingstable__select" name="attr_agility_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_agility_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Dexterity">Dexterity</div>
 <input class="sheet-sl-settingstable__select" name="attr_dexterity_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_dexterity_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Intelligence">Intelligence</div>
 <input class="sheet-sl-settingstable__select" name="attr_intelligence_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_intelligence_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Willpower">Willpower</div>
 <input class="sheet-sl-settingstable__select" name="attr_willpower_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_willpower_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
-<div class="sheet-sl-settingstable__row">
+<div class="sheet-sl-settingstable__row--cost">
 <div class="sheet-sl-settingstable__label" data-i18n="Fellowship">Fellowship</div>
 <input class="sheet-sl-settingstable__select" name="attr_fellowship_noncareer" type="number" value="0"/>
+<select class="sheet-sl-settingstable__select" name="attr_fellowship_noncareer_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
 <h1 data-i18n="Skills">Skills</h1>
-<div class="sheet-sl-advancetable__row--head">
+<div class="sheet-sl-advancetable__row--cost">
 <div class="sheet-sl-advancetable__cell" data-i18n="Name">Name</div>
-<div class="sheet-sl-advancetable__cell--last" data-i18n="Advances">Advances</div>
+<div class="sheet-sl-advancetable__cell" data-i18n="Advances">Advances</div>
+<div class="sheet-sl-advancetable__cell--last" data-i18n="Cost">Cost</div>
 </div>
 <fieldset class="repeating_noncareer-skills">
-<div class="sheet-sl-advancetable__row">
+<div class="sheet-sl-advancetable__row--cost">
 <div class="sheet-sl-advancetable__cell">
 <input class="sheet-sl-advancetable__input" name="attr_advance_name" type="text"/>
 </div>
 <div class="sheet-sl-advancetable__cell">
 <input class="sheet-sl-advancetable__input" name="attr_advance_advances" type="number"/>
+</div>
+<div class="sheet-sl-advancetable__cell">
+<select class="sheet-sl-advancetable__input" name="attr_advance_cost">
+<option value="free" data-i18n="noncareer-cost-free" selected="selected">Free</option>
+<option value="career" data-i18n="noncareer-cost-career">Career cost</option>
+<option value="double" data-i18n="noncareer-cost-double">Double (p44)</option>
+</select>
 </div>
 </div>
 </fieldset>
@@ -10180,7 +10239,7 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.8",
+        sheet_version: "2.10.9",
 
         characteristics: [
             "weapon_skill",
@@ -11791,9 +11850,16 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
 
     const recalculateSpentXP = () => {
 
-        helperFunctions.aggregateRepeatingIDs([`careers`, `experience`, `experiencespent`, `grants`], ids => {
+        helperFunctions.aggregateRepeatingIDs([`careers`, `experience`, `experiencespent`, `grants`, `noncareer-skills`], ids => {
 
             const attrs = [];
+
+            // Settings > Non-Career Advances (2.10.9): each has a cost choice, Free by default
+            // (a GM award or gift), Career cost, or Double (the book's non-career price, p44).
+            for (const characteristic of sl.characteristics) attrs.push(`${characteristic}_noncareer`, `${characteristic}_noncareer_cost`);
+            for (const id of ids["noncareer-skills"]) {
+                ["name", "advances", "cost"].forEach(f => attrs.push(`repeating_noncareer-skills_${id}_advance_${f}`));
+            }
 
             for (const id of ids.careers) {
 
@@ -11957,6 +12023,19 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
                     }
                 }
 
+                // Settings > Non-Career Advances: skills sit on top of career Advances and
+                // cost what the row's Cost says (Free adds nothing, as before 2.10.9).
+                const costFactor = (v) => v === "double" ? 2 : v === "career" ? 1 : 0;
+                for (const id of ids["noncareer-skills"]) {
+                    const name = (values[`repeating_noncareer-skills_${id}_advance_name`] || "").trim();
+                    const advances = parseInt(values[`repeating_noncareer-skills_${id}_advance_advances`]) || 0;
+                    const factor = costFactor(values[`repeating_noncareer-skills_${id}_advance_cost`]);
+                    if (!name || advances <= 0 || !factor) continue;
+                    if (!skill_advances.has(name)) skill_advances.set(name, 0);
+                    if (!skill_advances_free.has(name)) skill_advances_free.set(name, 0);
+                    bought_skills.push([name, advances, factor]);
+                }
+
                 let xp = 0;
 
                 characteristic_advances.forEach((value, key) => xp += calculateCharacteristicXP(value, characteristic_advances_free.get(key)));
@@ -11964,12 +12043,22 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
                 skill_advances.forEach((value, key) => xp -= (skill_discount.get((key || "").trim().toLowerCase()) || 0) * (parseInt(value) || 0));
                 talent_advances.forEach((value, key) => xp += calculateTalentXP(value, talent_advances_free.get(key) || 0));
                 // Bought skill Advances sit on top of the career ones and cost double.
-                bought_skills.forEach(([name, advances]) => {
+                bought_skills.forEach(([name, advances, factor = 2]) => {
                     const before = skill_advances.get(name) || 0;
                     const free = skill_advances_free.get(name) || 0;
                     const once = calculateSkillXP(before + advances, free) - calculateSkillXP(before, free);
                     skill_advances.set(name, before + advances);
-                    xp += 2 * once;
+                    xp += factor * once;
+                });
+
+                // Non-career Characteristic Advances also sit on top, at their chosen cost.
+                sl.characteristics.forEach(characteristic => {
+                    const advances = parseInt(values[`${characteristic}_noncareer`]) || 0;
+                    const factor = costFactor(values[`${characteristic}_noncareer_cost`]);
+                    if (advances <= 0 || !factor) return;
+                    const before = characteristic_advances.get(characteristic) || 0;
+                    const free = characteristic_advances_free.get(characteristic) || 0;
+                    xp += factor * (calculateCharacteristicXP(before + advances, free) - calculateCharacteristicXP(before, free));
                 });
 
                 for (const id of ids.experiencespent) {
@@ -13619,7 +13708,11 @@ slModule.sl.characteristics.forEach(characteristic => {
 
     on(`change:${characteristic}`, eventInfo => slModule.cascadeAttributeChange(characteristic));
 
-    on(`change:${characteristic}_noncareer`, eventInfo => slModule.calculateCharacteristicAdvances(characteristic));
+    on(`change:${characteristic}_noncareer_cost`, eventInfo => slModule.recalculateSpentXP());
+    on(`change:${characteristic}_noncareer`, eventInfo => {
+        slModule.calculateCharacteristicAdvances(characteristic);
+        slModule.recalculateSpentXP();
+    });
 
     on(`change:repeating_careers:career_${characteristic}_advances`, eventInfo => slModule.calculateCharacteristicAdvances(characteristic))
 });
@@ -13753,7 +13846,10 @@ on(`clicked:career_incomplete`, eventInfo => slModule.incompleteCareerXP());
 
 on(`clicked:career_complete`, eventInfo => slModule.completeCareerXP());
 
-on(`change:repeating_noncareer-skills delete:repeating_noncareer-skills`, eventInfo => slModule.calculateSkillAdvances());
+on(`change:repeating_noncareer-skills remove:repeating_noncareer-skills`, eventInfo => {
+    slModule.calculateSkillAdvances();
+    slModule.recalculateSpentXP();
+});
 
 on(`change:repeating_careers`, eventInfo => slModule.calculateInitColumns(eventInfo.sourceAttribute, eventInfo.newValue));
 

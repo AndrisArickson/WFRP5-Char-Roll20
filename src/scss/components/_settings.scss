@@ -309,6 +309,11 @@
             margin: $margin-small;
         }
 
+        &__row--cost {
+            @extend .sheet-sl-settingstable__row;
+            grid-template-columns: 2fr 1fr 1.5fr;
+        }
+
         &__hint {
             grid-column: 1 / -1;
             font-size: 0.8em;

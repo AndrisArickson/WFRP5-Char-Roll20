@@ -369,7 +369,7 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
   display: none;
 }
 
-.sheet-sl-advancetable__row--head, .sheet-sl-advancetable__row, .sheet-sl-spelltable__row--head, .sheet-sl-trappingtable__row--head, .sheet-sl-armourtable__row--head, .sheet-sl-criticaltable__row--head, .sheet-sl-weapontable__row--head, .sheet-sl-spelltable__row, .sheet-sl-trappingtable__row, .sheet-sl-armourtable__row, .sheet-sl-criticaltable__row, .sheet-sl-weapontable__row, .sheet-sl-experiencetable__row--head, .sheet-sl-careertable__row--head, .sheet-sl-speciestable__row--head, .sheet-sl-experiencetable__row, .sheet-sl-careertable__row, .sheet-sl-speciestable__row, .sheet-sl-talenttable__row--head, .sheet-sl-conditiontable__row--head, .sheet-sl-psychologytable__row--head, .sheet-sl-corruptiontable__row--head, .sheet-sl-talenttable__row, .sheet-sl-conditiontable__row, .sheet-sl-psychologytable__row, .sheet-sl-corruptiontable__row {
+.sheet-sl-advancetable__row--cost, .sheet-sl-advancetable__row--head, .sheet-sl-advancetable__row, .sheet-sl-spelltable__row--head, .sheet-sl-trappingtable__row--head, .sheet-sl-armourtable__row--head, .sheet-sl-criticaltable__row--head, .sheet-sl-weapontable__row--head, .sheet-sl-spelltable__row, .sheet-sl-trappingtable__row, .sheet-sl-armourtable__row, .sheet-sl-criticaltable__row, .sheet-sl-weapontable__row, .sheet-sl-experiencetable__row--head, .sheet-sl-careertable__row--head, .sheet-sl-speciestable__row--head, .sheet-sl-experiencetable__row, .sheet-sl-careertable__row, .sheet-sl-speciestable__row, .sheet-sl-talenttable__row--head, .sheet-sl-conditiontable__row--head, .sheet-sl-psychologytable__row--head, .sheet-sl-corruptiontable__row--head, .sheet-sl-talenttable__row, .sheet-sl-conditiontable__row, .sheet-sl-psychologytable__row, .sheet-sl-corruptiontable__row {
   display: grid;
   grid-template-columns: 1.5rem 1fr 5rem 3rem;
   grid-column: 1/-1;
@@ -646,6 +646,10 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
 }
 .sheet-sl-advancetable__row--head, .sheet-sl-advancetable__row {
   grid-template-columns: 2fr 1fr;
+  gap: 0.25rem;
+}
+.sheet-sl-advancetable__row--cost {
+  grid-template-columns: 2fr 1fr 1.5fr;
   gap: 0.25rem;
 }
 .sheet-sl-armour__row {
@@ -1047,11 +1051,14 @@ button.sheet-pictos[type=action]:hover {
 .sheet-sl-settings__controlwrap input[name*=career_level_current][value="4"] ~ span.sheet-sl-current_level--4 {
   display: block;
 }
-.sheet-sl-settingstable__row {
+.sheet-sl-settingstable__row, .sheet-sl-settingstable__row--cost {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 0.25rem;
   margin: 0.25rem;
+}
+.sheet-sl-settingstable__row--cost {
+  grid-template-columns: 2fr 1fr 1.5fr;
 }
 .sheet-sl-settingstable__hint {
   grid-column: 1/-1;
@@ -1256,7 +1263,7 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
   opacity: 0.8;
 }
 .sheet-sl-header__build::after {
-  content: " - CSS 2026-12-28 11:06 UTC";
+  content: " - CSS 2026-12-28 11:15 UTC";
 }
 
 .sheet-sl-header__logo {

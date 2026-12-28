@@ -3,6 +3,12 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
+## 2.10.9 (28 Dec 2026), awaiting Roll20 test
+- **Non-Career Advances (Settings) have a Cost choice.** Each characteristic and each skill row can be **Free** (the
+  default, for a GM award or gift: nothing changes unless it's set), **Career cost**, or **Double (p44)**, the
+  book's non-career price. Paid Advances sit on top of any career Advances in the same characteristic or skill.
+  The GM decides; the sheet only does the sums.
+
 ## 2.10.8 (28 Dec 2026), awaiting Roll20 test
 From retest 17 (2.10.7 passed apart from these):
 - **Granted Skills & Talents apply at once**, without pressing Update. A grant is recorded when it's added and

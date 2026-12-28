@@ -102,16 +102,22 @@
         h1.sl-panel__header(data-i18n="Non-Career Advances")
         
         .sl-settingstable
+            p.sl-settingstable__hint(data-i18n="noncareer-help") Advances from outside any career, for whatever the story gives. Each costs no XP unless you set its cost: Career cost, or Double for the book's non-career price (p44). The GM decides.
         
             each characteristic in characteristics
                 - const attr = characteristic.name.toLowerCase().replace(/ /g,"_");
 
-                .sl-settingstable__row
+                .sl-settingstable__row--cost
                     .sl-settingstable__label(data-i18n=`${characteristic.name}`)
                     input.sl-settingstable__select(name=`attr_${attr}_noncareer`, type="number", value="0")
+                    select.sl-settingstable__select(name=`attr_${attr}_noncareer_cost`)
+                        option(value="free", data-i18n="noncareer-cost-free", selected) Free
+                        option(value="career", data-i18n="noncareer-cost-career") Career cost
+                        option(value="double", data-i18n="noncareer-cost-double") Double (p44)
             
             h1(data-i18n="Skills")
-            .sl-advancetable__row--head
+            .sl-advancetable__row--cost
                 .sl-advancetable__cell(data-i18n="Name")
-                .sl-advancetable__cell--last(data-i18n="Advances")
+                .sl-advancetable__cell(data-i18n="Advances")
+                .sl-advancetable__cell--last(data-i18n="Cost")
             +repeating-section("noncareer-skills","advance-row")

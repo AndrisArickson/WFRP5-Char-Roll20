@@ -13,8 +13,7 @@
 - [x] Skull career tracker (Career Advancement Tracker, 2.9.0)
 
 ## Later
-- [ ] Settings > Non-Career Advances (inherited from 4e) adds Advances but does not charge their XP; charge
-      double for non-career Characteristics and Basic Skills (p44)
+- [x] Settings > Non-Career Advances: a Cost choice per row (Free, Career cost, Double), 2.10.9.
 - [ ] Pray advance box, Wrath of the Gods table lookup on the card
 - [ ] Automatic counting for the Career Advancement Tracker (optional; it's ticked by hand)
 - [ ] Keep watching Roll20 changes (Beacon sheets, retirement of legacy features); see docs/USER-GUIDE.md

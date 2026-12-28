@@ -413,7 +413,12 @@
             gap: $margin-small;
         }
 
-        
+        &__row--cost {
+            @extend %row;
+
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: $margin-small;
+        }
     }
 
     &-armour {
