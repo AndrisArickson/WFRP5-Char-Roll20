@@ -102,3 +102,9 @@ events. Repeating row IDs must be 20 characters (`-` + 19). `getSectionIDs` is c
 
 - WFRP 5e core rulebook, PDF of 27 October 2026. Every page reference in the code and data refers to it.
 - Regional species: *Salzenmund: City of Salt and Silver* (4e) p142, adapted to 5e.
+
+## Attribute types
+
+Roll20's `getAttrs` returns a value with the type it was saved with: a value written with `setAttrs({x: 0})`
+comes back as the number 0, not the text "0". Compare numbers with `Number()` or `parseInt()`, not with
+`=== "0"`. Test mocks should return values as stored, not turned into text.

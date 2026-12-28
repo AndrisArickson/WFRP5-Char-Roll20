@@ -3,7 +3,14 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
-## 2.10.7 (28 Dec 2026), awaiting Roll20 test
+## 2.10.8 (28 Dec 2026), awaiting Roll20 test
+From retest 17 (2.10.7 passed apart from these):
+- **Granted Skills & Talents apply at once**, without pressing Update. A grant is recorded when it's added and
+  taken back when it's deleted. Before, deleting a grant before pressing Update left its talent at rank 1.
+- **A talent at 0 ranks no longer counts in the magic notice.** The check compared Roll20's number 0 with the
+  text "0". A talent with a blank rank still counts. The same kind of check on a spell's CN was fixed too.
+
+## 2.10.7 (28 Dec 2026), tested in retest 17 (fixes in 2.10.8)
 From retest 16 (2.10.6 passed apart from these):
 - **Removing a granted or career talent takes back its ranks.** Its row in the Talents list goes to 0 ranks. The
   row stays, with any description and notes, so the player can delete it or keep it. A talent row at 0 ranks no

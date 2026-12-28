@@ -24,7 +24,7 @@
 <div class="sheet-sl-pc">
 <input name="attr_setting_button_hide" type="hidden"/>
 <div class="sheet-sl-header sheet-sl-panel">
-<div class="sheet-sl-header__logo"><span class="sheet-sl-header__logo-title" data-i18n="Warhammer Fantasy Roleplay">Warhammer Fantasy Roleplay</span><span class="sheet-sl-header__logo-tagline" data-i18n="Fifth Edition">Fifth Edition</span><span class="sheet-sl-header__logo-subtitle" data-i18n="Character Record">Character Record</span><span class="sheet-sl-header__build">Build 2026-12-28 10:38 UTC</span></div>
+<div class="sheet-sl-header__logo"><span class="sheet-sl-header__logo-title" data-i18n="Warhammer Fantasy Roleplay">Warhammer Fantasy Roleplay</span><span class="sheet-sl-header__logo-tagline" data-i18n="Fifth Edition">Fifth Edition</span><span class="sheet-sl-header__logo-subtitle" data-i18n="Character Record">Character Record</span><span class="sheet-sl-header__build">Build 2026-12-28 11:06 UTC</span></div>
 <div class="sheet-sl-header__body">
 <div class="sheet-sl-header__portrait sheet-page__main"><span class="sheet-sl-header__portrait-empty" data-i18n="Set a portrait in Bio &amp; Info">Set a portrait in Bio &amp; Info</span><img class="sheet-sl-header__portrait-img" name="attr_character_avatar"/></div>
 <div class="sheet-sl-header__info">
@@ -10180,7 +10180,7 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.7",
+        sheet_version: "2.10.8",
 
         characteristics: [
             "weapon_skill",
@@ -12714,7 +12714,7 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
             const update = {};
             Object.entries(fields).forEach(([f, value]) => {
                 const current = (values[`${row}_spell_${f}`] || "").toString().trim();
-                const empty = current === "" || (f === "cn" && current === "0") || (f === "type" && current === "Spell");
+                const empty = current === "" || (f === "cn" && String(current) === "0") || (f === "type" && current === "Spell");
                 if (overwrite || empty) update[`${row}_spell_${f}`] = value;
             });
             if (overwrite) update[`${row}_spell_library`] = "";
@@ -12751,7 +12751,7 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
             const update = {};
             Object.entries(fields).forEach(([f, value]) => {
                 const current = (values[`${row}_spell_${f}`] || "").toString().trim();
-                const empty = current === "" || (f === "cn" && current === "0") || (f === "type" && (current === "Spell" || current === "Prayer"));
+                const empty = current === "" || (f === "cn" && String(current) === "0") || (f === "type" && (current === "Spell" || current === "Prayer"));
                 if (overwrite || empty) update[`${row}_spell_${f}`] = value;
             });
             if (overwrite) update[`${row}_spell_prayer_library`] = "";
@@ -12783,7 +12783,8 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
             getAttrs(attrs, values => {
                 const names = [
                     // A talent row set to 0 ranks (e.g. its grant was removed) isn't held.
-                    ...talentIds.filter(id => values[`repeating_talent_${id}_talent_ranks`] !== "0").map(id => values[`repeating_talent_${id}_talent_name`]),
+                    // Roll20 can return the rank as the number 0 or the text "0"; a blank rank still counts.
+                    ...talentIds.filter(id => { const r = String(values[`repeating_talent_${id}_talent_ranks`] ?? "").trim(); return r === "" || Number(r) !== 0; }).map(id => values[`repeating_talent_${id}_talent_name`]),
                     ...grantIds.filter(id => values[`repeating_grants_${id}_grant_type`] === "talent").map(id => values[`repeating_grants_${id}_grant_name`]),
                     ...[...Array(10).keys()].map(i => values[`species_talent_${i + 1}_name`])
                 ].map(n => (n || "").trim()).filter(Boolean);
@@ -13736,6 +13737,13 @@ for (let index = 1; index <= 10; index++) {
 advance_triggers.push(`change:repeating_grants:grant_name change:repeating_grants:grant_type change:repeating_grants:grant_advances remove:repeating_grants`);
 
 on(advance_triggers.join(" "), eventInfo => setAttrs({advances_changed:"1"}));
+
+// Granted Skills & Talents apply at once (2.10.8), as non-career skills do, so a grant is recorded when it's
+// added and taken back when it's deleted, whether or not Update was pressed in between (retest 17).
+on(`change:repeating_grants:grant_name change:repeating_grants:grant_type change:repeating_grants:grant_advances remove:repeating_grants`, eventInfo => {
+    slModule.calculateSkillAdvances();
+    slModule.calculateTalentAdvances();
+});
 
 on(`clicked:combinexp`, eventInfo => slModule.consolidateXP());
 

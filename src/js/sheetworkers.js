@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.7",
+        sheet_version: "2.10.8",
 
         characteristics: [
             "weapon_skill",
@@ -2537,7 +2537,7 @@ const slModule = ( () => {
             const update = {};
             Object.entries(fields).forEach(([f, value]) => {
                 const current = (values[`${row}_spell_${f}`] || "").toString().trim();
-                const empty = current === "" || (f === "cn" && current === "0") || (f === "type" && current === "Spell");
+                const empty = current === "" || (f === "cn" && String(current) === "0") || (f === "type" && current === "Spell");
                 if (overwrite || empty) update[`${row}_spell_${f}`] = value;
             });
             if (overwrite) update[`${row}_spell_library`] = "";
@@ -2574,7 +2574,7 @@ const slModule = ( () => {
             const update = {};
             Object.entries(fields).forEach(([f, value]) => {
                 const current = (values[`${row}_spell_${f}`] || "").toString().trim();
-                const empty = current === "" || (f === "cn" && current === "0") || (f === "type" && (current === "Spell" || current === "Prayer"));
+                const empty = current === "" || (f === "cn" && String(current) === "0") || (f === "type" && (current === "Spell" || current === "Prayer"));
                 if (overwrite || empty) update[`${row}_spell_${f}`] = value;
             });
             if (overwrite) update[`${row}_spell_prayer_library`] = "";
@@ -2606,7 +2606,8 @@ const slModule = ( () => {
             getAttrs(attrs, values => {
                 const names = [
                     // A talent row set to 0 ranks (e.g. its grant was removed) isn't held.
-                    ...talentIds.filter(id => values[`repeating_talent_${id}_talent_ranks`] !== "0").map(id => values[`repeating_talent_${id}_talent_name`]),
+                    // Roll20 can return the rank as the number 0 or the text "0"; a blank rank still counts.
+                    ...talentIds.filter(id => { const r = String(values[`repeating_talent_${id}_talent_ranks`] ?? "").trim(); return r === "" || Number(r) !== 0; }).map(id => values[`repeating_talent_${id}_talent_name`]),
                     ...grantIds.filter(id => values[`repeating_grants_${id}_grant_type`] === "talent").map(id => values[`repeating_grants_${id}_grant_name`]),
                     ...[...Array(10).keys()].map(i => values[`species_talent_${i + 1}_name`])
                 ].map(n => (n || "").trim()).filter(Boolean);
@@ -3559,6 +3560,13 @@ for (let index = 1; index <= 10; index++) {
 advance_triggers.push(`change:repeating_grants:grant_name change:repeating_grants:grant_type change:repeating_grants:grant_advances remove:repeating_grants`);
 
 on(advance_triggers.join(" "), eventInfo => setAttrs({advances_changed:"1"}));
+
+// Granted Skills & Talents apply at once (2.10.8), as non-career skills do, so a grant is recorded when it's
+// added and taken back when it's deleted, whether or not Update was pressed in between (retest 17).
+on(`change:repeating_grants:grant_name change:repeating_grants:grant_type change:repeating_grants:grant_advances remove:repeating_grants`, eventInfo => {
+    slModule.calculateSkillAdvances();
+    slModule.calculateTalentAdvances();
+});
 
 on(`clicked:combinexp`, eventInfo => slModule.consolidateXP());
 
