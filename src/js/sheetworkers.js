@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.10",
+        sheet_version: "2.11.0",
 
         characteristics: [
             "weapon_skill",

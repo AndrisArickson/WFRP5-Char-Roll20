@@ -3,7 +3,20 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
-## 2.10.10 (28 Dec 2026), awaiting Roll20 test
+## 2.11.0 (29 Dec 2026), release
+The first release for play. It is 2.10.10, tested in retests 11 to 20 on the current Roll20 tabletop, with only
+the version number changed. Since 2.9.3 it adds:
+- spells, prayers and miracles from outside a character's tradition (Source, Witch!), and a magic notice that
+  records unusual combinations for the GM without refusing them;
+- Granted Skills & Talents with Gift (free) and Bought outside career, applied at once and taken back when
+  deleted;
+- a Cost choice on Non-Career Advances (Free, Career cost, Double);
+- a career step logger for career and class changes;
+- a Pray card note when the Advantage digit swap changes Wrath of the Gods;
+- no writes to a character before Roll20 has loaded its data;
+- 4e roll options removed, and fixes from a code review.
+
+## 2.10.10 (28 Dec 2026), tested in retest 20
 - The Non-Career Advances help line and Cost options show their text, not their translation keys (retest 19).
   The build now fails if a translation key has no text yet.
 
