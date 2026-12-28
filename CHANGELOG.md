@@ -9,7 +9,7 @@ Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
   book's non-career price. Paid Advances sit on top of any career Advances in the same characteristic or skill.
   The GM decides; the sheet only does the sums.
 
-## 2.10.8 (28 Dec 2026), awaiting Roll20 test
+## 2.10.8 (28 Dec 2026), tested in retest 18
 From retest 17 (2.10.7 passed apart from these):
 - **Granted Skills & Talents apply at once**, without pressing Update. A grant is recorded when it's added and
   taken back when it's deleted. Before, deleting a grant before pressing Update left its talent at rank 1.
