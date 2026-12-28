@@ -3,6 +3,16 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
+## 2.10.2 (28 Dec 2026), awaiting Roll20 test
+Fixes from the 2.10.1 test pass:
+- **Witch!:** the "Learned through Witch!" tick shows on spells, not on prayers.
+- **GM approved:** the "GM approved: hide this" tick stays on the Magic tab after hiding the notice, so it
+  can be unticked.
+- **Granted Skills & Talents:** new "Gift (free)" source, whose skill Advances cost no XP. The help text now
+  says that other granted skills cost career XP.
+- **Tracker boxes:** bigger visible Career Advancement Tracker boxes.
+- **Log XP spend:** the button looks like a button.
+
 ## 2.10.1 (28 Dec 2026), awaiting Roll20 test
 - **Granted Skills & Talents:** new "Bought outside career" source. A skill's Advances cost double XP (p44);
   a talent costs 100 XP per rank (Unusual Learning, p201). Gifts and GM awards stay free.

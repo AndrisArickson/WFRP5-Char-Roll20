@@ -1248,7 +1248,7 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
   opacity: 0.8;
 }
 .sheet-sl-header__build::after {
-  content: " - CSS 2026-12-28 04:18 UTC";
+  content: " - CSS 2026-12-28 04:24 UTC";
 }
 
 .sheet-sl-header__logo {
@@ -1308,7 +1308,8 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
   height: 0;
 }
 .sheet-sl-wrapper .sheet-sl-careertrack .sheet-sl-skulls__skull--box {
-  font-size: 16px;
+  font-size: 24px;
+  line-height: 1;
 }
 .sheet-sl-wrapper .sheet-sl-careertrack .sheet-sl-skulls__skull--level {
   width: 2em;
@@ -1392,6 +1393,12 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
 .charsheet .sheet-sl-magicnotice__flag[value="1"] ~ .sheet-sl-magicnotice {
   display: none !important;
 }
+.charsheet .sheet-sl-magicnotice__hide {
+  display: none;
+}
+.charsheet .sheet-sl-magicnotice__flag--text:not([value=""]) ~ .sheet-sl-magicnotice__hide {
+  display: block;
+}
 .charsheet .sheet-sl-magicnotice__title {
   display: block;
   font-weight: bold;
@@ -1400,8 +1407,7 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
   display: block;
 }
 .charsheet .sheet-sl-magicnotice__hide {
-  display: block;
-  margin-top: 4px;
+  margin: 0 0 8px 0;
   font-size: 11px;
 }
 
@@ -1416,6 +1422,21 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
 
 .charsheet .sheet-sl-careerstep__note {
   flex: 1 1 12em;
+}
+
+.sheet-sl-wrapper button[type=action].sheet-sl-careerstep__button {
+  padding: 3px 8px;
+  border: 1px solid #5a6166;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3d3b35, #262521);
+  color: #f8f7f3;
+  font-family: "IM Fell English SC", "Libre Caslon Text", Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.sheet-sl-wrapper button[type=action].sheet-sl-careerstep__button:hover {
+  color: #c8b685;
 }
 
 .sheet-sl-wrapper input[type=text],

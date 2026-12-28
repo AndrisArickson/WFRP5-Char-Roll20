@@ -333,9 +333,10 @@ input(name="attr_setting_button_hide", type="hidden")
     .sl-magicnotice
         span.sl-magicnotice__title(data-i18n="Outside the core rules (GM's call)") Outside the core rules (GM's call)
         span.sl-magicnotice__text(name="attr_magic_notice")
-        label.sl-magicnotice__hide
-            input(name="attr_magic_notice_hide", type="checkbox", value="1")
-            span(data-i18n="GM approved: hide this") GM approved: hide this
+    //- Outside the box, so it can be unticked once the box is hidden (retest 13).
+    label.sl-magicnotice__hide
+        input(name="attr_magic_notice_hide", type="checkbox", value="1")
+        span(data-i18n="GM approved: hide this") GM approved: hide this
     .sl-spelltable
         .sl-spelltable__row--head
             .sl-spelltable__cell(data-i18n="Name")
@@ -397,7 +398,7 @@ input(name="attr_setting_button_hide", type="hidden")
     .sl-panel.sl-grants
         h1.sl-panel__header(data-i18n="Granted Skills & Talents")
         p.sl-reminder(data-i18n="A granted skill counts as a career skill in every career: enter its Advances here. Granted talents add their Advances as free ranks. Talents such as Artistic, Craftsman and Seasoned Traveller add their row by themselves.")
-        p.sl-reminder(data-i18n="grants-bought-help") Bought outside career (p44, p201): a skill's Advances cost double XP, a talent costs its normal 100 XP per rank. The tutor's fee is not counted: note it in Reason. Gifts and GM awards stay free.
+        p.sl-reminder(data-i18n="grants-bought-help") Granted skills cost XP like career Advances, and granted talents are free. "Gift (free)" makes a skill's Advances free too. "Bought outside career" (p44, p201) charges double for a skill's Advances and 100 XP per rank for a talent; note the tutor's fee in Reason.
         .sl-granttable__row--head
             .sl-granttable__cell(data-i18n="Type")
             .sl-granttable__cell(data-i18n="Name")

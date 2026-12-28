@@ -24,7 +24,7 @@
 <div class="sheet-sl-pc">
 <input name="attr_setting_button_hide" type="hidden"/>
 <div class="sheet-sl-header sheet-sl-panel">
-<div class="sheet-sl-header__logo"><span class="sheet-sl-header__logo-title" data-i18n="Warhammer Fantasy Roleplay">Warhammer Fantasy Roleplay</span><span class="sheet-sl-header__logo-tagline" data-i18n="Fifth Edition">Fifth Edition</span><span class="sheet-sl-header__logo-subtitle" data-i18n="Character Record">Character Record</span><span class="sheet-sl-header__build">Build 2026-12-28 04:18 UTC</span></div>
+<div class="sheet-sl-header__logo"><span class="sheet-sl-header__logo-title" data-i18n="Warhammer Fantasy Roleplay">Warhammer Fantasy Roleplay</span><span class="sheet-sl-header__logo-tagline" data-i18n="Fifth Edition">Fifth Edition</span><span class="sheet-sl-header__logo-subtitle" data-i18n="Character Record">Character Record</span><span class="sheet-sl-header__build">Build 2026-12-28 04:24 UTC</span></div>
 <div class="sheet-sl-header__body">
 <div class="sheet-sl-header__portrait sheet-page__main"><span class="sheet-sl-header__portrait-empty" data-i18n="Set a portrait in Bio &amp; Info">Set a portrait in Bio &amp; Info</span><img class="sheet-sl-header__portrait-img" name="attr_character_avatar"/></div>
 <div class="sheet-sl-header__info">
@@ -6245,11 +6245,10 @@ button(data-i18n="Fumble", type="roll", value=rolls.fumble)
 <div class="sheet-sl-spelltools__help" data-i18n="cult-blessings-help">A second god? Choose that cult and press Add cult Blessings again: it adds the Blessings you don't already have.</div>
 <input class="sheet-sl-magicnotice__flag" name="attr_magic_notice_hide" type="hidden" value="0"/>
 <input class="sheet-sl-magicnotice__flag--text" name="attr_magic_notice" type="hidden" value=""/>
-<div class="sheet-sl-magicnotice"><span class="sheet-sl-magicnotice__title" data-i18n="Outside the core rules (GM's call)">Outside the core rules (GM's call)</span><span class="sheet-sl-magicnotice__text" name="attr_magic_notice"></span>
+<div class="sheet-sl-magicnotice"><span class="sheet-sl-magicnotice__title" data-i18n="Outside the core rules (GM's call)">Outside the core rules (GM's call)</span><span class="sheet-sl-magicnotice__text" name="attr_magic_notice"></span></div>
 <label class="sheet-sl-magicnotice__hide">
 <input name="attr_magic_notice_hide" type="checkbox" value="1"/><span data-i18n="GM approved: hide this">GM approved: hide this</span>
 </label>
-</div>
 <div class="sheet-sl-spelltable">
 <div class="sheet-sl-spelltable__row--head">
 <div class="sheet-sl-spelltable__cell" data-i18n="Name">Name</div>
@@ -6583,7 +6582,7 @@ button(data-i18n="Fumble", type="roll", value=rolls.fumble)
 <div class="sheet-sl-settings__label" data-i18n="Source"> </div>
 <input class="sheet-sl-settings__input" name="attr_spell_source" type="text" data-i18n-placeholder="e.g. Gift of Rhya, Witch!, scroll, GM award"/>
 </div>
-<div class="sheet-sl-settings__row--span sheet-control__hide--Prayer sheet-control__hide--Blessing sheet-control__hide--Miracle">
+<div class="sheet-sl-settings__row--span sheet-control__hide--Spell">
 <div class="sheet-sl-settings__label" data-i18n="Learned through Witch!"> </div>
 <input name="attr_spell_witch" type="checkbox" value="1"/>
 </div>
@@ -7629,7 +7628,7 @@ button(data-i18n="Fumble", type="roll", value=rolls.fumble)
 <div class="sheet-sl-panel sheet-sl-grants">
 <h1 class="sheet-sl-panel__header" data-i18n="Granted Skills &amp; Talents">Granted Skills &amp; Talents</h1>
 <p class="sheet-sl-reminder" data-i18n="A granted skill counts as a career skill in every career: enter its Advances here. Granted talents add their Advances as free ranks. Talents such as Artistic, Craftsman and Seasoned Traveller add their row by themselves.">A granted skill counts as a career skill in every career: enter its Advances here. Granted talents add their Advances as free ranks. Talents such as Artistic, Craftsman and Seasoned Traveller add their row by themselves.</p>
-<p class="sheet-sl-reminder" data-i18n="grants-bought-help">Bought outside career (p44, p201): a skill's Advances cost double XP, a talent costs its normal 100 XP per rank. The tutor's fee is not counted: note it in Reason. Gifts and GM awards stay free.</p>
+<p class="sheet-sl-reminder" data-i18n="grants-bought-help">Granted skills cost XP like career Advances, and granted talents are free. "Gift (free)" makes a skill's Advances free too. "Bought outside career" (p44, p201) charges double for a skill's Advances and 100 XP per rank for a talent; note the tutor's fee in Reason.</p>
 <div class="sheet-sl-granttable__row--head">
 <div class="sheet-sl-granttable__cell" data-i18n="Type">Type</div>
 <div class="sheet-sl-granttable__cell" data-i18n="Name">Name</div>
@@ -7657,6 +7656,7 @@ button(data-i18n="Fumble", type="roll", value=rolls.fumble)
 <option value="Species" data-i18n="Species">Species</option>
 <option value="Career" data-i18n="Career">Career</option>
 <option value="GM" data-i18n="GM">GM</option>
+<option value="Gift" data-i18n="Gift (free)">Gift (free)</option>
 <option value="Bought" data-i18n="Bought outside career">Bought outside career</option>
 </select>
 </div>
@@ -10201,7 +10201,7 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.1",
+        sheet_version: "2.10.2",
 
         characteristics: [
             "weapon_skill",
@@ -11959,6 +11959,10 @@ const sl100Data = {"generated_from":["WFRP_5_-_Core_Book_261027.pdf","data/speci
                         if (!skill_advances.has(name)) skill_advances.set(name, 0);
                         if (!skill_advances_free.has(name)) skill_advances_free.set(name, 0);
                         bought_skills.push([name, advances]);
+                    } else if (values[`${row}_grant_source`] === "Gift" && values[`${row}_grant_type`] !== "talent") {
+                        // Free Advances: they raise the skill but cost no XP.
+                        skill_advances_free.set(name, (skill_advances_free.get(name) || 0) + advances);
+                        if (!skill_advances.has(name)) skill_advances.set(name, 0);
                     } else if (values[`${row}_grant_type`] === "talent") {
                         talent_advances_free.set(name, (talent_advances_free.get(name) || 0) + Math.max(1, advances));
                         if (!talent_advances.has(name)) talent_advances.set(name, 0);

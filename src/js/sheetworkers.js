@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.1",
+        sheet_version: "2.10.2",
 
         characteristics: [
             "weapon_skill",
@@ -1761,6 +1761,10 @@ const slModule = ( () => {
                         if (!skill_advances.has(name)) skill_advances.set(name, 0);
                         if (!skill_advances_free.has(name)) skill_advances_free.set(name, 0);
                         bought_skills.push([name, advances]);
+                    } else if (values[`${row}_grant_source`] === "Gift" && values[`${row}_grant_type`] !== "talent") {
+                        // Free Advances: they raise the skill but cost no XP.
+                        skill_advances_free.set(name, (skill_advances_free.get(name) || 0) + advances);
+                        if (!skill_advances.has(name)) skill_advances.set(name, 0);
                     } else if (values[`${row}_grant_type`] === "talent") {
                         talent_advances_free.set(name, (talent_advances_free.get(name) || 0) + Math.max(1, advances));
                         if (!talent_advances.has(name)) talent_advances.set(name, 0);

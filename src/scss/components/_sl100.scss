@@ -318,8 +318,10 @@ input[name="attr_grant_auto"]:not([value=""]) + .sheet-sl-granttable__row {
     }
 
     // Boxes big enough to click (retest 12: about 6 px was too small).
+    // The square glyph draws at about 0.6em, so 24px shows a box of about 14px (retest 13).
     .sheet-sl-skulls__skull--box {
-        font-size: 16px;
+        font-size: 24px;
+        line-height: 1;
     }
 
     .sheet-sl-skulls__skull--level {
@@ -417,6 +419,13 @@ input[name="attr_grant_auto"]:not([value=""]) + .sheet-sl-granttable__row {
     .sheet-sl-magicnotice__flag[value="1"] ~ .sheet-sl-magicnotice {
         display: none !important;
     }
+    // The tick shows whenever there is a notice, hidden or not.
+    .sheet-sl-magicnotice__hide {
+        display: none;
+    }
+    .sheet-sl-magicnotice__flag--text:not([value=""]) ~ .sheet-sl-magicnotice__hide {
+        display: block;
+    }
     .sheet-sl-magicnotice__title {
         display: block;
         font-weight: bold;
@@ -425,8 +434,7 @@ input[name="attr_grant_auto"]:not([value=""]) + .sheet-sl-granttable__row {
         display: block;
     }
     .sheet-sl-magicnotice__hide {
-        display: block;
-        margin-top: 4px;
+        margin: 0 0 8px 0;
         font-size: 11px;
     }
 }
@@ -442,4 +450,21 @@ input[name="attr_grant_auto"]:not([value=""]) + .sheet-sl-granttable__row {
 }
 .charsheet .sheet-sl-careerstep__note {
     flex: 1 1 12em;
+}
+
+// Log XP spend looks like the sheet's other buttons (retest 13).
+.sheet-sl-wrapper button[type="action"].sheet-sl-careerstep__button {
+    padding: 3px 8px;
+    border: 1px solid $sl-steel;
+    border-radius: 2px;
+    background: linear-gradient(180deg, $sl-frame-light, $sl-frame);
+    color: $sl-panel-light;
+    font-family: $font-family-display;
+    font-size: 12px;
+    letter-spacing: .1em;
+    cursor: pointer;
+
+    &:hover {
+        color: $sl-accent;
+    }
 }
