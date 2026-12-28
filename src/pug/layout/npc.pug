@@ -1,0 +1,205 @@
+.sl-npc__wrapper
+
+    .sl-npcsettings
+
+        label.sl-npcsettings__toggle 
+            input.sl-npcsettings__hide(name="attr_npc_settings", type="checkbox")
+            span.pictos y
+            
+        input(name="attr_npc_settings", type="hidden")
+
+        .sl-npcsettings__wrapper
+
+            .sl-npcsettings__name
+                .sl-npcsettings__label(data-i18n="Name")
+                input.sl-npcsettings__input(name=`attr_character_name`, type="text")
+
+            .sl-npcsettings__description
+                .sl-npcsettings__label(data-i18n="Description")
+                textarea.sl-npcsettings__textarea(name=`attr_npc_description`)
+
+            h2(data-i18n="Characteristics")
+            .sl-npcsettings__characteristics
+                each characteristic in npc_characteristics
+                    - const attr = characteristic.name.toLowerCase().replace(/ /g,"_");
+                    .sl-npcsettings__characteristic
+                        .sl-npcsettings__label(data-i18n=characteristic.abbreviation)
+                        input.sl-npcsettings__input(name=`attr_${attr}`, type="number")
+
+            h2(data-i18n="Skills")
+            .sl-npcsettings__skills
+                - 
+                    const skill_list = [...skills.basic, ...skills.advanced].sort((a,b)=> {                    
+                        let nameA = a.name.toUpperCase(); // ignore upper and lowercase
+                        let nameB = b.name.toUpperCase(); // ignore upper and lowercase
+                        if (nameA < nameB) {
+                            return -1;
+                        }
+                        if (nameA > nameB) {
+                            return 1;
+                        }
+                    });
+
+                each skill in skill_list
+                    - 
+                        const attr = skillAttr(skill);
+                    if (skill.grouped !== true)
+                        .sl-npcsettings__skill
+                            .sl-npcsettings__label(data-i18n=skill.name)
+                            input.sl-npcsettings__input(name=`attr_${attr}`, type="number")
+                            
+                    if (skill.specialisations)
+                        each specialism in skill.specialisations
+                            .sl-npcsettings__skill
+                                .sl-npcsettings__label(data-i18n=`${skill.name} (${specialism})`) 
+                                input.sl-npcsettings__input(name=`attr_${specAttr(specialism)}`, type="number")
+
+            h2(data-i18n="Additional Skills")
+            .sl-npcsettings__skills--additional
+                +repeating-section("npc-skills","npc-additional-skill")
+
+            h2(data-i18n="Settings")
+            .sl-npcsettings__settings
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="NPC")
+                    input.sl-npcsettings__checkbox(name=`attr_npc`, type="checkbox")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Character Size")
+                    select.sl-npcsettings__select(name="attr_size")
+                        option(data-i18n="Tiny", value="tiny")
+                        option(data-i18n="Little", value="little")
+                        option(data-i18n="Small", value="small")
+                        option(data-i18n="Average", value="average", selected)
+                        option(data-i18n="Large", value="large")
+                        option(data-i18n="Enormous", value="enormous")
+                        option(data-i18n="Monstrous", value="monstrous")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Whisper to GM")
+                    select.sl-npcsettings__select(name="attr_setting_whisper")
+                        option(data-i18n="Off", value="1", selected)
+                        option(data-i18n="On", value="2")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Query Difficulty")
+                    select.sl-npcsettings__select(name="attr_setting_diff_option")
+                        option(data-i18n="On", value="1", selected)
+                        option(data-i18n="Off", value="2")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Query Additional Bonuses")
+                    select.sl-npcsettings__select(name="attr_setting_bonus_option")
+                        option(data-i18n="On", value="1", selected)
+                        option(data-i18n="Off", value="2")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Automatic Success & Failure")
+                    select.sl-npcsettings__select(name="attr_setting_crit_option")
+                        option(data-i18n="Default", value="1", selected)
+                        option(value="2") 01/96-100
+                        option(value="3") 01/100
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Initiative")
+                    select.sl-npcsettings__select(name="attr_setting_init_option")
+                        option(data-i18n="Default", value="1", selected)
+                        option(value="2") 1d10+I
+                        option(value="3") 1d10+IB+AgB
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Initiative Roll Bonus")
+                    input.sl-npcsettings__input(name=`attr_init_bonus`, type="number", value="0")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Maximum Advantage")
+                    input.sl-npcsettings__input(name="attr_setting_max_advantage", type="number")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Ranged Damage Bonus")
+                    input.sl-npcsettings__input(name="attr_ranged_damage_bonus", type="number")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Melee Damage Bonus")
+                    input.sl-npcsettings__input(name="attr_melee_damage_bonus", type="number")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Show Skills")
+                    input.sl-npcsettings__checkbox(name=`attr_npc_skill_flag`, type="checkbox")
+
+                .sl-npcsettings__row
+                    .sl-npcsettings__label(data-i18n="Show Trappings")
+                    input.sl-npcsettings__checkbox(name=`attr_npc_trapping_flag`, type="checkbox")
+
+
+    .sl-npc__slash
+
+        .sl-npc__name
+            h1.sl-npc__name
+                span(name="attr_character_name")
+
+        .sl-npc__description
+            span(name="attr_npc_description")
+
+        .sl-npc__stats
+            each characteristic in npc_characteristics
+                +npc-characteristic-col(characteristic)
+
+    .sl-npc__grid
+
+        .sl-npc__leftcol
+            
+            input(name=`attr_npc_skill_flag`, type="hidden")
+            .sl-npc__skills    
+                h2.sl-npc__subtitle(data-i18n="Skills")
+
+                .sl-npcskill__wrapper
+                    each skill in [...skills.basic, ...skills.advanced]
+                        +npc-skill(skill)
+
+                .sl-npcskill__wrapper
+                    +repeating-section("npc-skills","npc-additional-skill-display")
+
+
+            .sl-npccombat
+                h2.sl-npc__subtitle(data-i18n="Combat")
+                .sl-npcadvantage
+                    +advantage()
+                        .sl-advantage__label(data-i18n="Advantage")  
+                .sl-npccontrols__wrapper
+                    .sl-npccontrols__button
+                        button(data-i18n="Initiative", type="roll", value=`&{template:sl} {{name=@{character_name}}} {{roll_name=Initiative}} @{roll_init}`)
+                    .sl-npccontrols__button
+                        button(data-i18n="Dodge", type="action", name="act_t5_npc_dodge")
+                    .sl-npccontrols__button
+                        button(data-i18n="Endurance", type="action", name="act_t5_npc_endurance")
+                    .sl-npccontrols__button
+                        button(data-i18n="Intuition", type="action", name="act_t5_npc_intuition")
+                    .sl-npccontrols__button
+                        button(data-i18n="Perception", type="action", name="act_t5_npc_perception")
+                    .sl-npccontrols__button
+                        button(data-i18n="Cool", type="action", name="act_t5_npc_cool")
+
+            .sl-npcattack
+                h2.sl-npc__subtitle(data-i18n="Attacks")
+                +repeating-section("attacks","npc-attack-row")
+
+            input(name=`attr_npc_trapping_flag`, type="hidden") 
+            .sl-npctrappings
+                h2.sl-npc__subtitle(data-i18n="Trappings")
+                textarea.sl-npctrappings__textarea(name="attr_npc_trappings")
+
+        .sl-npc__rightcol
+
+            .sl-npctrait
+                h2.sl-npc__subtitle(data-i18n="Traits")
+                +repeating-section("traits","npc-trait-row")
+
+            .sl-npctrait
+                h2.sl-npc__subtitle(data-i18n="Talents")
+                +repeating-section("talent","npc-talent-row")
+
+            .sl-npctrait
+                h2.sl-npc__subtitle(data-i18n="Optional Traits")
+                +repeating-section("optional-traits","npc-opttrait-row")

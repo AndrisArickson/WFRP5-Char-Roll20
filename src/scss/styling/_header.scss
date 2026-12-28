@@ -1,0 +1,128 @@
+.sheet-sl-header {
+    padding: 0;
+    overflow: hidden;
+
+    &__logo {
+        display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+        background: $sl-starfield;
+        border-top: $wf-rule;
+        border-bottom: $wf-rule;
+    }
+
+    // Title in Fell small caps, ink on parchment, between double rules.
+    &__logo-title {
+        display: grid;
+            justify-items: center;
+
+        font-family: $font-family-title;
+        font-size: 34px;
+        font-weight: 400;
+        letter-spacing: .1em;
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    &__logo-title-edge,
+    &__logo-title-fill {
+        grid-area: 1 / 1;
+    }
+
+    // Faint offset copy behind the title, like ink bleeding into paper.
+    &__logo-title-edge {
+        color: rgba($sl-holo, .35);
+        transform: translate(1px, 1px);
+    }
+
+    &__logo-title-fill {
+        color: $sl-ink;
+    }
+
+    &__logo-tagline {
+        margin-top: 2px;
+
+        color: $sl-accent-dark;
+
+        font-family: $font-family-title;
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: .4em;
+        line-height: 1;
+    }
+
+    &__logo-subtitle {
+        margin-top: 8px;
+
+        color: $sl-steel;
+
+        font-family: $font-family-display;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: .35em;
+    }
+
+    &__info {
+        padding-top: .5em;
+    }
+
+    &__portrait {
+        overflow: hidden;
+
+        border: $wf-rule;
+        border-radius: 0;
+        background: $sl-starfield;
+    }
+
+    &__portrait-empty {
+        color: $sl-steel;
+
+        font-family: $font-family-display;
+        font-size: 10px;
+        letter-spacing: .08em;
+        line-height: 1.4;
+    }
+
+    &__item-wrapper {
+        
+        &--character_name,
+        &--species,
+        &--career,
+        &--career_path {
+            border: 0;
+                border-right: $grid-border;
+                border-bottom: $grid-border;
+        }
+
+        &--class,
+        &--career_level,
+        &--status {
+            border: 0;
+                border-bottom: $grid-border;
+        }
+
+        &--age,
+        &--height,
+        &--hair {
+            border: 0;
+                border-right: $grid-border;
+        }
+    }
+
+    &__title {
+        padding: $margin-small;
+
+        color: $sl-ink;
+
+        font-family: $font-family-display;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: .1em;
+    }
+
+    button[type="action"]#{&}__hidecustom {
+        text-align: center;
+    }
+}

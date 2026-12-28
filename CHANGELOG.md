@@ -1,0 +1,74 @@
+# Changelog
+
+Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
+Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
+
+## 2.10.1 (28 Dec 2026), awaiting Roll20 test
+- **Granted Skills & Talents:** new "Bought outside career" source. A skill's Advances cost double XP (p44);
+  a talent costs 100 XP per rank (Unusual Learning, p201). Gifts and GM awards stay free.
+- **Experience Spends:** a career step logger for Advance Career (100 XP, p196) and Change Career (100 XP in
+  your Class, 200 XP to another, p197). It adds an editable line and requires nothing first.
+- **Fix:** granted rows' source was ignored when working out XP.
+
+## 2.10.0 (28 Dec 2026), awaiting Roll20 test
+- **Spell and prayer rows:** a Source field, shown in the list and on the card.
+- **Witch!:** a "Learned through Witch!" tick on spell rows.
+- **Casting notes:** cards note when Language (Magick) or Pray has no Advances (p109). They never block the roll.
+- **Magic tab notice:** "Outside the core rules (GM's call)" lists combinations the core rules don't allow
+  (two gods, priest and wizard, two lores). It has a "GM approved: hide this" tick.
+
+## 2.9.3 (28 Dec 2026), awaiting Roll20 test
+- Bigger Career Advancement Tracker boxes.
+
+## 2.9.2 (28 Dec 2026), tested
+- **NPCs:** Skills list Melee and Ranged specialisations, and the skill buttons have their style back.
+- **Version stamp:** ticking NPC records the sheet version.
+- **NPC attack cards:** they say Melee (…) or Ranged (…).
+
+## 2.9.1 (28 Dec 2026), tested
+- **Strong Back:** a second rank gives +3 Encumbrance (p125).
+- **Talent modifiers:** they can vary by rank, and changing Ranks re-applies them.
+
+## 2.9.0 (28 Dec 2026), tested
+- **Career Advancement Tracker:** 10, 12 and 14 boxes to levels 2, 3 and 4 (p196).
+- **Corruption threshold:** WPB + TB, with a warning when exceeded (p188).
+
+## 2.8.0 (28 Dec 2026), tested
+- **Salzenmund regional species:** Human (Nordlander), Human (Salzenmunder), Dwarf (Cragforge Clan) and
+  Dwarf (Grumsson Clan). These are adapted from *Salzenmund: City of Salt and Silver* (4e).
+
+## 2.7.1 (28 Dec 2026), tested
+- **Header:** career placeholder text.
+- **Cards:** darker card labels.
+- **Skill summaries:** checked against pp111-114.
+
+## 2.7.0 (27 Dec 2026), tested
+- **NPCs:** characteristic, skill and attack rolls use the 5e test.
+- **Combat tab:** the buttons use the 5e test.
+
+## 2.6.0 (27 Dec 2026), tested
+- **5e weapon attacks:** hit location, Weapon Damage + SL, an Opposed line for melee, and Critical and
+  Fumble notes.
+
+## 2.5.0 (27 Dec 2026), tested
+- **5e characteristic and skill tests:** Difficulty as SL, Advantage digit swap, Criticals and Fumbles.
+
+## 2.4.x (27 Dec 2026), tested
+- **Priests:**
+  - Blessings and Miracles, and the prayer library;
+  - Add cult Blessings;
+  - Pray with extra effects;
+  - Sin and Wrath of the Gods (pp217-222).
+- **Card fixes:** box colours, layout.
+
+## 2.3.x (25-26 Dec 2026), tested
+- **5e casting:** Language (Magick) against the CN, Channelled SL, Overcasting, Critical Casting and
+  Fumbles.
+- **Spell library.**
+
+## Earlier (20-24 Dec 2026)
+- **Starting point:** the SL100 / WFRP 4e Official sheet engine.
+- **5e data:** species, careers, talents and skills, with page references and summaries in our own words.
+- **Look:** a 5e-style theme.
+- **Creation:** character creation help.
+- **XP:** 5e XP costs.

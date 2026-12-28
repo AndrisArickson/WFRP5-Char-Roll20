@@ -1,0 +1,85 @@
+.sheet-sl-wrapper .sheet-sl-panel {
+    background: rgba($sl-panel-light, .82);
+
+    border: 1px solid $sl-ink;
+    border-radius: 0;
+    // Inner hairline: with the border this gives the double box of the
+    // official sheet.
+    box-shadow: inset 0 0 0 2px rgba($sl-panel-light, .9), inset 0 0 0 3px rgba($sl-ink, .55);
+
+    h1 {
+        padding: 4px 0 2px;
+        margin: 0 4px 2px;
+
+        border-bottom: $wf-rule;
+        background: transparent;
+        color: $sl-ink;
+
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: .3em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-align: center;
+    }
+}
+
+.sheet-sl-armour {
+    
+    // Qualified with .sheet-sl-panel so it outranks the generic panel background.
+    @at-root .sheet-sl-wrapper &__wrapper.sheet-sl-panel {
+        // A plain body outline behind the hit locations, drawn in CSS
+        // (head, torso and legs as soft ellipses) rather than lifted art.
+        background:
+            radial-gradient(ellipse 22px 26px at 50% 22%, rgba($sl-holo, .16) 0, rgba($sl-holo, .16) 96%, transparent 100%),
+            radial-gradient(ellipse 48px 80px at 50% 50%, rgba($sl-holo, .13) 0, rgba($sl-holo, .13) 96%, transparent 100%),
+            radial-gradient(ellipse 40px 70px at 50% 82%, rgba($sl-holo, .10) 0, rgba($sl-holo, .10) 96%, transparent 100%),
+            rgba($sl-panel-light, .82);
+    }
+
+    &__display {
+        border: 1px solid $sl-ink;
+        border-radius: 0;
+        background: rgba(255,255,255,.75);
+        color: $sl-ink;
+    }
+}
+
+.sheet-sl-wrapper {
+
+    .sheet-sl-controls {
+
+        button[type="roll"],
+        button[type="action"] {
+            padding: 3px 0;
+
+            border: 1px solid $sl-steel;
+            border-radius: 2px;
+            background: linear-gradient(180deg, $sl-frame-light, $sl-frame);
+            color: $sl-panel-light;
+
+            font-family: $font-family-display;
+            font-size: 12px;
+            letter-spacing: .1em;
+            text-align: center;
+
+            &:hover {
+                color: $sl-accent;
+            }
+        }
+    }
+
+    .sheet-sl-advantage {
+        font-size: 16pt;
+
+        &__wrapper {
+            font-size: 16pt;
+            text-align: center; 
+    
+            input[type="number"].sheet-sl-advantage__input {
+                border: $grid-border;
+                font-size: 16pt;
+            }
+        }
+    }
+}

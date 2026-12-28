@@ -1,0 +1,124 @@
+mixin spell-row
+    //- 1 when the Magic tab's lore filter hides this row (applySpellFilter).
+    input.sl-spellhide(name=`attr_spell_hide`, type="hidden", value="0")
+    input(name=`attr_spell_settings`, type="hidden", value=1)
+    .sl-spelltable__row
+
+        .sl-spelltable__cell--settingstoggle
+            +display-toggle(`spell_settings`, true)
+
+        .sl-spelltable__cell
+            //- 5e casting is worked out by the sheet scripts (castSpell): SL with
+            //- difficulty as an SL modifier, Cast / Not cast against the CN, Overcast,
+            //- Critical Casting and Fumble.
+            button(type="action", name="act_cast")
+                span(name=`attr_spell_name`)
+
+        .sl-spelltable__cell
+            span(name=`attr_spell_lore`)
+            span(name=`attr_spell_deity`)
+            //- Where an unusual spell or prayer came from (2.10.0): Witch!, a gift, a second god.
+            input.sl-spellwitch(name=`attr_spell_witch`, type="hidden", value="0")
+            span.sl-spellsource__witch(data-i18n="Witch!") Witch!
+            span.sl-spellsource(name=`attr_spell_source`)
+
+        .sl-spelltable__cell
+            span(name=`attr_spell_display`)
+            input(name=`attr_spell_total`, type="hidden", value="@{magick}")
+            input(name=`attr_spell_display`, type="hidden")
+
+        .sl-spelltable__cell
+            span(name=`attr_spell_cn`)
+
+        .sl-spelltable__cell
+            span(name=`attr_spell_range`)
+
+        .sl-spelltable__cell
+            span(name=`attr_spell_target`)
+
+        .sl-spelltable__cell--last
+            span(name=`attr_spell_duration`)
+            
+        .sl-spelltable__cell.sl-settings.control__hide--spell_settings
+            //- The hidden type input must come before every row that shows or hides by
+            //- type (the CSS uses "input ~ row"), the libraries included (retest 7).
+            input(name=`attr_spell_type`, type="hidden", value="Spell")
+
+            //- Spell library (Chapter 8, generated): picking one, or typing a name that
+            //- matches, fills the lore, CN, Range, Target, Duration and description.
+            //- Prayer library (Chapter 7): Blessings, then each cult's Miracles.
+            .sl-settings__row--span.sl-library.control__hide--Prayer.control__hide--Blessing.control__hide--Miracle
+                .sl-settings__label(data-i18n="Prayer library")
+                select.sl-settings__select(name="attr_spell_prayer_library")
+                    option(value="", data-i18n="Choose…")
+                    each prayer in sl100Data.prayers.filter(pr => pr.kind === "Blessing")
+                        option(value=prayer.name)= `Blessing: ${prayer.name} (${prayer.deities.join(", ")})`
+                    each deity in sl100Data.deities
+                        each prayer in sl100Data.prayers.filter(pr => pr.kind === "Miracle" && pr.deity === deity)
+                            option(value=prayer.name)= `Miracle of ${deity}: ${prayer.name}`
+
+            .sl-settings__row--span.sl-library.control__hide--Spell
+                .sl-settings__label(data-i18n="Spell library")
+                select.sl-settings__select(name="attr_spell_library")
+                    option(value="", data-i18n="Choose…")
+                    each lore in sl100Data.spell_lores
+                        optgroup(label=lore)
+                            each spell in sl100Data.spells.filter(sp => sp.lore === lore)
+                                //- Roll20 drops optgroup labels, so each option names its lore.
+                                option(value=spell.name)= `${lore}: ${spell.name} (CN ${spell.cn})`
+
+            .sl-settings__row--span
+                .sl-settings__label(data-i18n=`Name`) 
+                input.sl-settings__input(name=`attr_spell_name`, type="text")
+        
+            //- Type and Lore/Deity as the 4e sheet, so 4e characters carry over.
+            //- 5e: a spell is always cast with Language (Magick) (p235); Channelling
+            //- is its own test, entered as Channelled SL when casting. Blessings and
+            //- Miracles (and 4e "Prayer" rows) roll Pray, with the Sin / Wrath check.
+            .sl-settings__row
+                .sl-settings__label(data-i18n=`Type`) 
+                select.sl-settings__input(name=`attr_spell_type`)
+                    option(value="Spell", data-i18n="Spell")
+                    option(value="Blessing", data-i18n="Blessing")
+                    option(value="Miracle", data-i18n="Miracle")
+                    option(value="Prayer", data-i18n="Prayer (4e)")
+
+            .sl-settings__row.control__hide--Spell
+                .sl-settings__label(data-i18n=`Lore`) 
+                input.sl-settings__input(name=`attr_spell_lore`, type="text")
+
+            .sl-settings__row.control__hide--Prayer.control__hide--Blessing.control__hide--Miracle
+                .sl-settings__label(data-i18n=`Deity`) 
+                input.sl-settings__input(name=`attr_spell_deity`, type="text")
+        
+            //- Source (2.10.0): free text for where this came from, shown on the card.
+            //- Long campaigns produce gifts of the gods, second lores and stranger things.
+            .sl-settings__row--span
+                .sl-settings__label(data-i18n=`Source`) 
+                input.sl-settings__input(name=`attr_spell_source`, type="text", data-i18n-placeholder="e.g. Gift of Rhya, Witch!, scroll, GM award")
+
+            //- Witch! (Talents chapter): Language (Magick) and Channelling count as Basic
+            //- Skills for this spell, so it can be cast without Advances.
+            .sl-settings__row--span.control__hide--Prayer.control__hide--Blessing.control__hide--Miracle
+                .sl-settings__label(data-i18n=`Learned through Witch!`) 
+                input(name=`attr_spell_witch`, type="checkbox", value="1")
+
+            .sl-settings__row
+                .sl-settings__label(data-i18n=`CN`) 
+                input.sl-settings__input(name=`attr_spell_cn`, type="number", value="0")
+        
+            .sl-settings__row
+                .sl-settings__label(data-i18n=`Range`) 
+                input.sl-settings__input(name=`attr_spell_range`, type="text")
+        
+            .sl-settings__row--span
+                .sl-settings__label(data-i18n=`Target`) 
+                input.sl-settings__input(name=`attr_spell_target`, type="text")
+        
+            .sl-settings__row--span
+                .sl-settings__label(data-i18n=`Duration`) 
+                input.sl-settings__input(name=`attr_spell_duration`, type="text")
+                            
+            .sl-settings__row--span
+                .sl-settings__label--full(data-i18n=`Description`) 
+                textarea.sl-settings__textarea(name=`attr_spell_description`)

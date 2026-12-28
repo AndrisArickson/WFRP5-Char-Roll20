@@ -1,0 +1,143 @@
+
+$margin-small: .25rem;
+$margin-general: .5rem;
+$margin-large: 1rem;
+
+// Colours are plain hex on purpose: Sass colour functions (lighten etc.)
+// emit percentage rgb()/hsl() values that Roll20's CSS sanitizer may reject.
+//
+// WFRP 5e palette, after the official fillable sheet: pale parchment with a
+// cool blue-grey grunge, black hairline boxes, ink text. Variable names are
+// kept from the SL100 sheet so the rest of the SCSS did not need renaming.
+// "frame" is now the dark ink used for buttons; "accent" is an antique gold
+// for highlights on that ink; "holo" is the cool slate tint of inputs.
+$sl-frame: #262521;
+$sl-frame-light: #3d3b35;
+$sl-steel: #5a6166;
+$sl-steel-dark: #444a4e;
+$sl-ink: #1b1a17;
+$sl-panel: #efede7;
+$sl-panel-shade: #e3e0d7;
+$sl-panel-light: #f8f7f3;
+$sl-holo: #4b5e69;
+$sl-holo-dark: #33444e;
+$sl-accent: #c8b685;
+$sl-accent-dark: #7a1e18;
+$sl-success: #2f6b3f;
+$sl-success-light: #3a804c;
+$sl-fail: #8e2420;
+$sl-fail-light: #a72c27;
+
+$border-color: rgba($sl-ink, .75);
+$border-color-recessed: rgba($sl-ink, .35);
+
+$form-input-foreground: $sl-ink;
+$form-input-background: rgba($sl-holo, 0.06);
+$form-input-border: 1px solid rgba($sl-ink, .35);
+$form-active: rgba($sl-holo, .14);
+$form-button-background: $sl-steel;
+
+$grid-border: 1px solid $border-color;
+$grid-border-description: 1px dotted $border-color-recessed;
+$grid-border-settings: 1px dashed rgba($sl-holo, .6);
+
+// Parchment with blue-grey grunge at the edges, drawn in CSS (no images).
+// The old name is kept: it was the starfield behind the header and NPC bars.
+$sl-starfield:
+    radial-gradient(ellipse at 0% 0%, rgba(86, 108, 120, .30), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgba(86, 108, 120, .28), transparent 45%),
+    radial-gradient(ellipse at 100% 0%, rgba(110, 128, 118, .18), transparent 35%),
+    radial-gradient(ellipse at 0% 100%, rgba(110, 128, 118, .18), transparent 35%),
+    linear-gradient(180deg, #f3f2ee, #e7e5df);
+
+// Double hairline rule used under section titles and around boxes.
+$wf-rule: 3px double $sl-ink;
+
+$attributes: 
+    "weapon_skill",
+    "ballistic_skill",
+    "strength",
+    "toughness",
+    "initiative",
+    "agility",
+    "dexterity",
+    "intelligence",
+    "willpower",
+    "fellowship";
+
+// "eva1uate" stands for evaluate: Roll20's CSS sanitizer mangles that word.
+$skills: 
+    "animal-care",
+    "animal-training",
+    "channelling",
+    "eva1uate",
+    "heal",
+    "language",
+    "lore",
+    "perform",
+    "pick-lock",
+    "play",
+    "pray",
+    "ranged",
+    "research",
+    "sail",
+    "secret-signs",
+    "set-trap",
+    "sleight-of-hand",
+    "swim",
+    "track",
+    "trade",
+    "art",
+    "athletics",
+    "bribery",
+    "charm",
+    "charm-animal",
+    "climb",
+    "consume-alcohol",
+    "cool",
+    "dodge",
+    "drive",
+    "endurance",
+    "entertain",
+    "gamble",
+    "gossip",
+    "haggle",
+    "intimidate",
+    "intuition",
+    "leadership",
+    "melee",
+    "navigation",
+    "outdoor-survival",
+    "perception",
+    "ride",
+    "row",
+    "stealth";
+
+$specialisations: 
+    "azyr",
+    "aqshy",
+    "chamon",
+    "dhar",
+    "ghur",
+    "ghyran",
+    "hysh",
+    "shyish",
+    "ulgu",
+    "custom",
+    "magick",
+    "blackpowder",
+    "bow",
+    "crossbow",
+    "engineering",
+    "entangling",
+    "explosives",
+    "sling",
+    "throwing",
+    "basic",
+    "brawling",
+    "cavalry",
+    "fencing",
+    "flail",
+    "parry",
+    "polearm",
+    "two-handed";

@@ -1,0 +1,570 @@
+{
+  "_comment": "WFRP 5e species and random talent table: names, numbers and page refs from the Fifth Edition Rulebook (27 Oct 2026 PDF), Character Creation pp23-40. Entered by hand; scripts/gen-data.js reads this file. Characteristics are 2d10 + the base given here.",
+  "species_table": [
+    {
+      "roll": "01-90",
+      "species": "Human"
+    },
+    {
+      "roll": "91-94",
+      "species": "Halfling"
+    },
+    {
+      "roll": "95-98",
+      "species": "Dwarf"
+    },
+    {
+      "roll": "99",
+      "species": "High Elf"
+    },
+    {
+      "roll": "00",
+      "species": "Wood Elf"
+    }
+  ],
+  "species": [
+    {
+      "name": "Human",
+      "page": 26,
+      "base": {
+        "WS": 20,
+        "BS": 20,
+        "S": 20,
+        "T": 20,
+        "I": 20,
+        "Ag": 20,
+        "Dex": 20,
+        "Int": 20,
+        "WP": 20,
+        "Fel": 20
+      },
+      "fate": 4,
+      "fortune": 3,
+      "movement": 4,
+      "age": "14+2d10",
+      "height": "4'9\"+2d10\"",
+      "languages": [
+        "Language (Reikspiel)"
+      ],
+      "skills": [
+        "Animal Care",
+        "Charm",
+        "Cool",
+        "Evaluate",
+        "Gossip",
+        "Haggle",
+        "Language (Bretonnian)",
+        "Language (Wastelander)",
+        "Leadership",
+        "Lore (Reikland)",
+        "Melee (Basic)",
+        "Ranged (Bow)"
+      ],
+      "talents": [
+        "Doomed"
+      ],
+      "random_talents": 4
+    },
+    {
+      "name": "Dwarf",
+      "page": 28,
+      "base": {
+        "WS": 30,
+        "BS": 20,
+        "S": 20,
+        "T": 30,
+        "I": 10,
+        "Ag": 10,
+        "Dex": 30,
+        "Int": 20,
+        "WP": 40,
+        "Fel": 10
+      },
+      "fate": 2,
+      "fortune": 2,
+      "movement": 3,
+      "age": "15+10d10",
+      "height": "4'3\"+1d10\"",
+      "languages": [
+        "Language (Khazalid)",
+        "Language (Reikspiel)"
+      ],
+      "skills": [
+        "Consume Alcohol",
+        "Cool",
+        "Endurance",
+        "Entertain (Storytelling)",
+        "Evaluate",
+        "Intimidate",
+        "Lore (Dwarfs)",
+        "Lore (Geology)",
+        "Lore (Metallurgy)",
+        "Melee (Basic)",
+        "Trade (Any One)"
+      ],
+      "talents": [
+        "Magic Resistance",
+        "Night Vision",
+        "Read/Write or Relentless",
+        "Resolute or Strong-minded",
+        "Sturdy"
+      ],
+      "random_talents": 0,
+      "notes": [
+        "Option: Animosity (Elves) psychology (pp183, 356)."
+      ]
+    },
+    {
+      "name": "Halfling",
+      "page": 30,
+      "base": {
+        "WS": 10,
+        "BS": 30,
+        "S": 10,
+        "T": 10,
+        "I": 40,
+        "Ag": 20,
+        "Dex": 30,
+        "Int": 20,
+        "WP": 30,
+        "Fel": 30
+      },
+      "fate": 2,
+      "fortune": 3,
+      "movement": 3,
+      "age": "15+5d10",
+      "height": "3'1\"+1d10\"",
+      "languages": [
+        "Language (Haffennaff)",
+        "Language (Reikspiel)"
+      ],
+      "skills": [
+        "Charm",
+        "Consume Alcohol",
+        "Dodge",
+        "Gamble",
+        "Haggle",
+        "Intuition",
+        "Lore (Reikland)",
+        "Perception",
+        "Sleight of Hand",
+        "Stealth (Any)",
+        "Trade (Cook)"
+      ],
+      "talents": [
+        "Acute Sense (Taste)",
+        "Night Vision",
+        "Resistant (Chaos)"
+      ],
+      "random_talents": 2
+    },
+    {
+      "name": "High Elf",
+      "page": 32,
+      "base": {
+        "WS": 30,
+        "BS": 30,
+        "S": 20,
+        "T": 20,
+        "I": 40,
+        "Ag": 30,
+        "Dex": 30,
+        "Int": 30,
+        "WP": 30,
+        "Fel": 20
+      },
+      "fate": 1,
+      "fortune": 2,
+      "movement": 5,
+      "age": "30+10d10",
+      "height": "5'11\"+1d10\"",
+      "languages": [
+        "Language (Eltharin)",
+        "Language (Reikspiel)"
+      ],
+      "skills": [
+        "Cool",
+        "Entertain (Sing)",
+        "Evaluate",
+        "Leadership",
+        "Melee (Basic)",
+        "Navigation",
+        "Perception",
+        "Play (Any One)",
+        "Ranged (Bow)",
+        "Sail",
+        "Swim"
+      ],
+      "talents": [
+        "Acute Sense (Sight)",
+        "Coolheaded or Savvy",
+        "Night Vision",
+        "Second Sight or Sixth Sense",
+        "Read/Write"
+      ],
+      "random_talents": 0
+    },
+    {
+      "name": "Wood Elf",
+      "page": 34,
+      "base": {
+        "WS": 30,
+        "BS": 30,
+        "S": 20,
+        "T": 20,
+        "I": 40,
+        "Ag": 30,
+        "Dex": 30,
+        "Int": 30,
+        "WP": 30,
+        "Fel": 20
+      },
+      "fate": 1,
+      "fortune": 2,
+      "movement": 5,
+      "age": "30+10d10",
+      "height": "5'11\"+1d10\"",
+      "languages": [
+        "Language (Eltharin)",
+        "Language (Reikspiel)"
+      ],
+      "skills": [
+        "Athletics",
+        "Climb",
+        "Endurance",
+        "Entertain (Sing)",
+        "Intimidate",
+        "Melee (Basic)",
+        "Outdoor Survival",
+        "Perception",
+        "Ranged (Bow)",
+        "Stealth (Rural)",
+        "Track"
+      ],
+      "talents": [
+        "Acute Sense (Sight)",
+        "Hardy or Second Sight",
+        "Night Vision",
+        "Read/Write or Very Resilient",
+        "Rover"
+      ],
+      "random_talents": 0
+    }
+  ],
+  "random_talents": [
+    {
+      "roll": "01-02",
+      "talent": "Acute Sense (Sight)"
+    },
+    {
+      "roll": "03-05",
+      "talent": "Ambidextrous"
+    },
+    {
+      "roll": "06-07",
+      "talent": "Artistic"
+    },
+    {
+      "roll": "08-10",
+      "talent": "Attractive"
+    },
+    {
+      "roll": "11-12",
+      "talent": "Briber"
+    },
+    {
+      "roll": "13-15",
+      "talent": "Cardsharp"
+    },
+    {
+      "roll": "16-17",
+      "talent": "Catfall"
+    },
+    {
+      "roll": "18-20",
+      "talent": "Coolheaded"
+    },
+    {
+      "roll": "21-22",
+      "talent": "Contortionist"
+    },
+    {
+      "roll": "23-25",
+      "talent": "Flee!"
+    },
+    {
+      "roll": "26-27",
+      "talent": "Gregarious"
+    },
+    {
+      "roll": "28-30",
+      "talent": "Iron Jaw"
+    },
+    {
+      "roll": "31-32",
+      "talent": "Lightning Reflexes"
+    },
+    {
+      "roll": "33-35",
+      "talent": "Linguistics"
+    },
+    {
+      "roll": "36-37",
+      "talent": "Marksman"
+    },
+    {
+      "roll": "38-40",
+      "talent": "Mimic"
+    },
+    {
+      "roll": "41-42",
+      "talent": "Night Vision"
+    },
+    {
+      "roll": "43-45",
+      "talent": "Nimble-fingered"
+    },
+    {
+      "roll": "46-47",
+      "talent": "Noble Blood"
+    },
+    {
+      "roll": "48-50",
+      "talent": "Nose for Trouble"
+    },
+    {
+      "roll": "51-52",
+      "talent": "Orientation"
+    },
+    {
+      "roll": "53-55",
+      "talent": "Perfect Pitch"
+    },
+    {
+      "roll": "56-57",
+      "talent": "Pure Soul"
+    },
+    {
+      "roll": "58-60",
+      "talent": "Read/Write"
+    },
+    {
+      "roll": "61-62",
+      "talent": "Resistant (Poison)"
+    },
+    {
+      "roll": "63-65",
+      "talent": "Rover"
+    },
+    {
+      "roll": "66-67",
+      "talent": "Savvy"
+    },
+    {
+      "roll": "68-70",
+      "talent": "Sharp"
+    },
+    {
+      "roll": "71-72",
+      "talent": "Stone Soup"
+    },
+    {
+      "roll": "73-75",
+      "talent": "Strong Back"
+    },
+    {
+      "roll": "76-77",
+      "talent": "Strong Legs"
+    },
+    {
+      "roll": "78-80",
+      "talent": "Sturdy"
+    },
+    {
+      "roll": "81-82",
+      "talent": "Suave"
+    },
+    {
+      "roll": "83-85",
+      "talent": "Super Numerate"
+    },
+    {
+      "roll": "86-87",
+      "talent": "Supportive"
+    },
+    {
+      "roll": "88-90",
+      "talent": "Tinker"
+    },
+    {
+      "roll": "91-92",
+      "talent": "Tunnel Fighter"
+    },
+    {
+      "roll": "93-95",
+      "talent": "Very Resilient"
+    },
+    {
+      "roll": "96-97",
+      "talent": "Very Strong"
+    },
+    {
+      "roll": "98-00",
+      "talent": "Warrior Born"
+    }
+  ],
+  "class_trappings": {
+    "_page": 39,
+    "All": [
+      "Clothing",
+      "Dagger",
+      "Pouch"
+    ],
+    "Academic": [
+      "Sling Bag",
+      "Writing Kit",
+      "Parchment (1d10 sheets)"
+    ],
+    "Burgher": [
+      "Cloak",
+      "Hat",
+      "Sling Bag",
+      "Lunch"
+    ],
+    "Courtier": [
+      "Fine Clothing",
+      "Tweezers",
+      "Ear Pick",
+      "Comb"
+    ],
+    "Peasant": [
+      "Cloak",
+      "Sling Bag",
+      "Rations (1 day)"
+    ],
+    "Ranger": [
+      "Cloak",
+      "Backpack",
+      "Tinderbox",
+      "Blanket",
+      "Rations (1 day)"
+    ],
+    "Riverfolk": [
+      "Cloak",
+      "Sling Bag",
+      "Flask of Spirits"
+    ],
+    "Rogue": [
+      "Sling Bag",
+      "Candles (2)",
+      "Matches (1d10)",
+      "Hood or Mask"
+    ],
+    "Warrior": [
+      "Hand Weapon"
+    ]
+  },
+  "starting_wealth": {
+    "_page": 39,
+    "Brass": "20 D + 2d10 D per Standing",
+    "Silver": "10 SS + 1d10 SS per Standing",
+    "Gold": "2 GC + 1 GC per Standing"
+  },
+  "variants": [
+    {
+      "name": "Human (Nordlander)",
+      "variant_of": "Human",
+      "source": "Salzenmund: City of Salt and Silver (4e) p142, adapted to 5e",
+      "skills": [
+        "Consume Alcohol",
+        "Evaluate",
+        "Gossip",
+        "Haggle",
+        "Language (Norscan)",
+        "Language (Wastelander)",
+        "Lore (Nordland)",
+        "Melee (Basic)",
+        "Ranged (Bow)",
+        "Sail",
+        "Swim",
+        "Trade (Any One)"
+      ],
+      "talents": [
+        "Doomed",
+        "Fisherman or Rover",
+        "Stout-hearted or Very Resilient"
+      ],
+      "random_talents": 2,
+      "notes": [
+        "Remote Nordlanders may take 1 more Random Talent instead of Doomed (our reading of the Salzenmund book)."
+      ]
+    },
+    {
+      "name": "Human (Salzenmunder)",
+      "variant_of": "Human",
+      "source": "Salzenmund: City of Salt and Silver (4e) p142, adapted to 5e",
+      "skills": [
+        "Charm",
+        "Cool",
+        "Entertain (Storytelling)",
+        "Evaluate",
+        "Gossip",
+        "Haggle",
+        "Language (Norscan)",
+        "Leadership",
+        "Lore (Nordland)",
+        "Melee (Basic)",
+        "Ranged (Bow)",
+        "Trade (Any One)"
+      ],
+      "talents": [
+        "Doomed",
+        "Savvy or Suave"
+      ],
+      "random_talents": 3
+    },
+    {
+      "name": "Dwarf (Cragforge Clan)",
+      "variant_of": "Dwarf",
+      "source": "Salzenmund: City of Salt and Silver (4e) p142, adapted to 5e",
+      "skills": [
+        "Consume Alcohol",
+        "Cool",
+        "Endurance",
+        "Entertain (Storytelling)",
+        "Evaluate",
+        "Intimidate",
+        "Lore (Dwarfs)",
+        "Lore (Geology)",
+        "Lore (Metallurgy)",
+        "Melee (Basic)",
+        "Trade (Silversmith)"
+      ]
+    },
+    {
+      "name": "Dwarf (Grumsson Clan)",
+      "variant_of": "Dwarf",
+      "source": "Salzenmund: City of Salt and Silver (4e) p142, adapted to 5e",
+      "skills": [
+        "Consume Alcohol",
+        "Cool",
+        "Endurance",
+        "Entertain (Storytelling)",
+        "Evaluate",
+        "Intimidate",
+        "Language (Norscan)",
+        "Lore (Dwarfs)",
+        "Melee (Basic)",
+        "Sail",
+        "Trade (Any One)"
+      ],
+      "talents": [
+        "Magic Resistance",
+        "Night Vision",
+        "Relentless or Strong-minded",
+        "Sturdy"
+      ],
+      "random_talents": 1
+    }
+  ]
+}

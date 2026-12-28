@@ -1,0 +1,215 @@
+.sheet-rolltemplate-sl {
+    overflow: hidden;
+
+    border: 1px solid $sl-ink;
+    border-radius: 0;
+    background: $sl-panel;
+    color: $sl-ink;
+
+    font-family: $font-family-alt;
+
+    h1, h2, h3 {
+        grid-column: 1 / -1;
+        margin: 0;
+
+        font-family: $font-family-alt;
+        line-height: 1em;
+        text-align: center;
+    }
+
+    h1 {
+        padding: .5rem 0 .25rem;
+
+        color: $sl-ink;
+
+        font-family: $font-family-display;
+        letter-spacing: .08em;
+        font-size: 15pt;
+        font-weight: normal;
+        line-height: 1;
+    }
+
+    h2 {
+        color: $sl-steel;
+
+        font-size: 10pt;
+    }
+
+    h3 {
+        font-size: 9pt; 
+        text-transform: uppercase;
+        color: $sl-steel;
+    }
+
+    > h3 {
+        padding: 4px 0;
+
+        border-bottom: $wf-rule;
+        background: $sl-starfield;
+        color: $sl-ink;
+
+        font-family: $font-family-display;
+        letter-spacing: .2em;
+        text-transform: none;
+    }
+    
+        
+    .importantroll,
+    .fullcrit,
+    .fullfail,
+    // Roll20 draws its own purple chip behind inline-roll values; the computed
+    // values (SL, Casting, notes) must read as plain text (retest 6).
+    .inlinerollresult {
+        border: none !important;
+        background: transparent !important;
+        color: inherit !important;
+        padding: 0 !important;
+
+        font-family: inherit;
+        line-height: 1em;
+    }
+
+    .sheet-fullcrit,
+    .fullcrit {
+        color: $sl-success;
+    }
+
+    .sheet-fullfail,
+    .fullfail {
+        color: $sl-fail;
+    }
+
+    .sheet-sl-roll {
+        display: grid;
+            gap: .25rem;
+        padding: .5rem 1rem 1rem;
+    
+        &__divider {
+            width: 100%;
+            height: 2px;
+            margin: .25rem 0;
+            grid-column: 1/-1;
+
+            background: linear-gradient(90deg, transparent, $sl-ink 20%, $sl-ink 80%, transparent);
+        }
+
+        &__result {
+            grid-column: 1 / -1;
+
+            color: $sl-ink;
+
+            font-family: $font-family-display;
+            font-size: 3.25rem;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        &__target {
+            grid-column: 1 / -1;
+
+            display: grid;
+            grid-template-columns: 1fr 3em;
+            padding: .5rem;
+
+            border: 1px solid rgba($sl-holo, .5);
+            border-radius: 3px;
+            background: rgba($sl-holo, .1);
+
+            font-weight: bold;
+        }
+
+        &__success, 
+        &__fail {
+            grid-column: 1 / -1;
+            padding: .5rem;
+            
+            border-radius: 3px;
+            color: white;
+
+            font-family: $font-family-display;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: uppercase;
+
+            > span:not(:last-child) {
+                margin-right: .5rem;
+            }
+        }
+
+        &__success {
+            background: linear-gradient(180deg, $sl-success-light, $sl-success);
+        }
+
+        &__fail {
+            background: linear-gradient(180deg, $sl-fail-light, $sl-fail);
+        }
+
+        &__row {
+            display: grid;
+                grid-template-columns: .75fr 1fr;
+                gap: .25rem;
+
+            &--number {
+                grid-template-columns: 1fr 3rem;
+            }
+
+            &--full {
+                @extend .sheet-sl-roll__row;
+                grid-template-columns: 1fr;
+
+                grid-column: 1 / -1;
+            }
+        }
+
+        &__label {
+            color: $sl-steel;
+
+            font-family: $font-family-display;
+            font-size: .8em;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        // Explicit ink colour: Roll20's dark chat theme otherwise turns plain
+        // text on the pale card white (spell test, 25 Dec).
+        &__row,
+        &__label,
+        &__value,
+        &__text {
+            color: $sl-ink;
+        }
+
+        // Labels a shade darker than $sl-steel, for small caps on the pale card
+        // (HANDOFF: "darker faint labels on the weapon card").
+        &__label {
+            color: $sl-steel-dark;
+        }
+
+        &__casting {
+            font-weight: bold;
+        }
+
+        &__value {
+            text-align: center;
+
+            .inlinerollresult {
+                font-weight: normal;
+            }
+        }
+
+        &_sl {
+            font-size: 0.9em;
+        }
+
+        &__text {
+            max-height: 10em;
+            overflow: hidden auto;
+            padding: .25rem;
+            scrollbar-width: thin;
+        }
+    }
+}

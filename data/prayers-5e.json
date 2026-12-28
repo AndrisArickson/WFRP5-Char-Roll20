@@ -1,0 +1,800 @@
+{
+ "source": "WFRP_5_-_Core_Book_261027.pdf",
+ "cults": {
+  "Manann": [
+   "Battle",
+   "Breath",
+   "Courage",
+   "Hardiness",
+   "Savagery",
+   "Tenacity"
+  ],
+  "Morr": [
+   "Breath",
+   "Courage",
+   "Fortune",
+   "Righteousness",
+   "Tenacity",
+   "Wisdom"
+  ],
+  "Myrmidia": [
+   "Battle",
+   "Conscience",
+   "Courage",
+   "Fortune",
+   "Protection",
+   "Righteousness"
+  ],
+  "Ranald": [
+   "Charisma",
+   "Conscience",
+   "Finesse",
+   "Fortune",
+   "Protection",
+   "Wit"
+  ],
+  "Rhya": [
+   "Breath",
+   "Conscience",
+   "Grace",
+   "Healing",
+   "Protection",
+   "Recuperation"
+  ],
+  "Shallya": [
+   "Breath",
+   "Conscience",
+   "Healing",
+   "Protection",
+   "Recuperation",
+   "Tenacity"
+  ],
+  "Sigmar": [
+   "Battle",
+   "Courage",
+   "Hardiness",
+   "Might",
+   "Protection",
+   "Righteousness"
+  ],
+  "Taal": [
+   "Battle",
+   "Breath",
+   "Conscience",
+   "Hardiness",
+   "The Hunt",
+   "Savagery"
+  ],
+  "Ulric": [
+   "Battle",
+   "Courage",
+   "Hardiness",
+   "Might",
+   "Savagery",
+   "Tenacity"
+  ],
+  "Verena": [
+   "Conscience",
+   "Courage",
+   "Fortune",
+   "Righteousness",
+   "Wisdom",
+   "Wit"
+  ]
+ },
+ "blessings": [
+  {
+   "name": "Blessing of Battle",
+   "deities": [
+    "Manann",
+    "Myrmidia",
+    "Sigmar",
+    "Taal",
+    "Ulric"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Breath",
+   "deities": [
+    "Manann",
+    "Morr",
+    "Rhya",
+    "Shallya",
+    "Taal"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Charisma",
+   "deities": [
+    "Ranald"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Conscience",
+   "deities": [
+    "Myrmidia",
+    "Ranald",
+    "Rhya",
+    "Shallya",
+    "Taal",
+    "Verena"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Courage",
+   "deities": [
+    "Manann",
+    "Morr",
+    "Myrmidia",
+    "Sigmar",
+    "Ulric",
+    "Verena"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Finesse",
+   "deities": [
+    "Ranald"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Fortune",
+   "deities": [
+    "Morr",
+    "Myrmidia",
+    "Ranald",
+    "Verena"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Grace",
+   "deities": [
+    "Rhya"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Hardiness",
+   "deities": [
+    "Manann",
+    "Sigmar",
+    "Taal",
+    "Ulric"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Healing",
+   "deities": [
+    "Rhya",
+    "Shallya"
+   ],
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 221
+  },
+  {
+   "name": "Blessing of The Hunt",
+   "deities": [
+    "Taal"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Might",
+   "deities": [
+    "Sigmar",
+    "Ulric"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Protection",
+   "deities": [
+    "Myrmidia",
+    "Ranald",
+    "Rhya",
+    "Shallya",
+    "Sigmar"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Recuperation",
+   "deities": [
+    "Rhya",
+    "Shallya"
+   ],
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Righteousness",
+   "deities": [
+    "Morr",
+    "Myrmidia",
+    "Sigmar",
+    "Verena"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Savagery",
+   "deities": [
+    "Manann",
+    "Taal",
+    "Ulric"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Tenacity",
+   "deities": [
+    "Manann",
+    "Morr",
+    "Shallya",
+    "Ulric"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Wisdom",
+   "deities": [
+    "Morr",
+    "Verena"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  },
+  {
+   "name": "Blessing of Wit",
+   "deities": [
+    "Ranald",
+    "Verena"
+   ],
+   "range": "6 yards",
+   "target": "1",
+   "duration": "6 rounds",
+   "page": 221
+  }
+ ],
+ "miracles": [
+  {
+   "name": "Becalm",
+   "deity": "Manann",
+   "range": "Fellowship Bonus miles",
+   "target": "1 sailing vessel within line of sight",
+   "duration": "1 hour",
+   "page": 222
+  },
+  {
+   "name": "Drowned Man's Face",
+   "deity": "Manann",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 222
+  },
+  {
+   "name": "Fair Winds",
+   "deity": "Manann",
+   "range": "Initiative Bonus miles",
+   "target": "1 sailing vessel within line of sight",
+   "duration": "1 hour",
+   "page": 222
+  },
+  {
+   "name": "Manalt's Bounty",
+   "deity": "Manann",
+   "range": "Special",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 222
+  },
+  {
+   "name": "Sea Legs",
+   "deity": "Manann",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 223
+  },
+  {
+   "name": "Waterwalk",
+   "deity": "Manann",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus minutes",
+   "page": 223
+  },
+  {
+   "name": "Death Mask",
+   "deity": "Morr",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 223
+  },
+  {
+   "name": "Destroy Undead",
+   "deity": "Morr",
+   "range": "You",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Instant",
+   "page": 223
+  },
+  {
+   "name": "Dooming",
+   "deity": "Morr",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 223
+  },
+  {
+   "name": "Last Rites",
+   "deity": "Morr",
+   "range": "1 yard",
+   "target": "1",
+   "duration": "Instant",
+   "page": 223
+  },
+  {
+   "name": "Portal's Threshold",
+   "deity": "Morr",
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Until sunrise",
+   "page": 223
+  },
+  {
+   "name": "Stay Morr's Hand",
+   "deity": "Morr",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Fellowship Bonus hours",
+   "page": 223
+  },
+  {
+   "name": "Blazing Sun",
+   "deity": "Myrmidia",
+   "range": "Special",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 224
+  },
+  {
+   "name": "Eagle's Eye",
+   "deity": "Myrmidia",
+   "range": "Fellowship yards",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 224
+  },
+  {
+   "name": "Fury's Call",
+   "deity": "Myrmidia",
+   "range": "You",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 224
+  },
+  {
+   "name": "Inspiring",
+   "deity": "Myrmidia",
+   "range": "You",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 224
+  },
+  {
+   "name": "Shield of Myrmidia",
+   "deity": "Myrmidia",
+   "range": "Fellowship yards",
+   "target": "Fellowship Bonus",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 224
+  },
+  {
+   "name": "Spear of Myrmidia",
+   "deity": "Myrmidia",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 224
+  },
+  {
+   "name": "An Invitation",
+   "deity": "Ranald",
+   "range": "1 yard",
+   "target": "1",
+   "duration": "Instant",
+   "page": 224
+  },
+  {
+   "name": "Cat's Eyes",
+   "deity": "Ranald",
+   "range": "Fellowship yards",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 224
+  },
+  {
+   "name": "Cheat the Odds",
+   "deity": "Ranald",
+   "range": "You",
+   "target": "You",
+   "duration": "Special",
+   "page": 224
+  },
+  {
+   "name": "Ranald's Grace",
+   "deity": "Ranald",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Fellowship Bonus Minutes",
+   "page": 225
+  },
+  {
+   "name": "Trickster's Glamour",
+   "deity": "Ranald",
+   "range": "1 yard",
+   "target": "1",
+   "duration": "Fellowship Bonus minutes",
+   "page": 225
+  },
+  {
+   "name": "You Saw Nothing",
+   "deity": "Ranald",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 225
+  },
+  {
+   "name": "Rhya's Children",
+   "deity": "Rhya",
+   "range": "You",
+   "target": "AoE (Fellowship yards)",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 225
+  },
+  {
+   "name": "Rhya's Harvest",
+   "deity": "Rhya",
+   "range": "Touch",
+   "target": "Special",
+   "duration": "1 Round",
+   "page": 225
+  },
+  {
+   "name": "Rhya's Shelter",
+   "deity": "Rhya",
+   "range": "You",
+   "target": "You",
+   "duration": "Special",
+   "page": 225
+  },
+  {
+   "name": "Rhya's Succour",
+   "deity": "Rhya",
+   "range": "Fellowship yards",
+   "target": "Fellowship Bonus",
+   "duration": "Instant",
+   "page": 225
+  },
+  {
+   "name": "Rhya's Touch",
+   "deity": "Rhya",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Special",
+   "page": 225
+  },
+  {
+   "name": "Rhya's Union",
+   "deity": "Rhya",
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Fellowship Bonus hours",
+   "page": 226
+  },
+  {
+   "name": "Anchorite's Endurance",
+   "deity": "Shallya",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 226
+  },
+  {
+   "name": "Balm to a Wounded Mind",
+   "deity": "Shallya",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Fellowship Bonus minutes",
+   "page": 226
+  },
+  {
+   "name": "Bitter Catharsis",
+   "deity": "Shallya",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 226
+  },
+  {
+   "name": "Martyr",
+   "deity": "Shallya",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 226
+  },
+  {
+   "name": "Shallya's Tears",
+   "deity": "Shallya",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Special",
+   "page": 226
+  },
+  {
+   "name": "Unblemished Innocence",
+   "deity": "Shallya",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 226
+  },
+  {
+   "name": "Beacon of Righteous Virtue",
+   "deity": "Sigmar",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 226
+  },
+  {
+   "name": "Heed Not the Witch",
+   "deity": "Sigmar",
+   "range": "You",
+   "target": "You with AoE (Fellowship Bonus yards)",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 226
+  },
+  {
+   "name": "Sigmar's Fiery Hammer",
+   "deity": "Sigmar",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 227
+  },
+  {
+   "name": "Soulfire",
+   "deity": "Sigmar",
+   "range": "You",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Instant",
+   "page": 227
+  },
+  {
+   "name": "Twin-tailed Comet",
+   "deity": "Sigmar",
+   "range": "Fellowship yards",
+   "target": "AoE (Fellowship Bonus yards, maximum)",
+   "duration": "Instant",
+   "page": 227
+  },
+  {
+   "name": "Vanquish the Unrighteous",
+   "deity": "Sigmar",
+   "range": "You",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 227
+  },
+  {
+   "name": "Animal Instincts",
+   "deity": "Taal",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Fellowship Bonus hours",
+   "page": 227
+  },
+  {
+   "name": "King of the Wild",
+   "deity": "Taal",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Fellowship Bonus minutes",
+   "page": 227
+  },
+  {
+   "name": "Leaping Stag",
+   "deity": "Taal",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 227
+  },
+  {
+   "name": "Lord of the Hunt",
+   "deity": "Taal",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus hours",
+   "page": 227
+  },
+  {
+   "name": "Tanglefoot",
+   "deity": "Taal",
+   "range": "Fellowship yards",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Instant",
+   "page": 228
+  },
+  {
+   "name": "Tooth and Claw",
+   "deity": "Taal",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 228
+  },
+  {
+   "name": "Hoarfrost's Chill",
+   "deity": "Ulric",
+   "range": "You",
+   "target": "AoE (Fellowship yards)",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 228
+  },
+  {
+   "name": "Howl of the Wolf",
+   "deity": "Ulric",
+   "range": "Fellowship yards",
+   "target": "Special",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 228
+  },
+  {
+   "name": "Pelt of the Winter Wolf",
+   "deity": "Ulric",
+   "range": "Touch",
+   "target": "1",
+   "duration": "Fellowship Bonus hours",
+   "page": 228
+  },
+  {
+   "name": "The Snow King's Judgement",
+   "deity": "Ulric",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 228
+  },
+  {
+   "name": "Ulric's Fury",
+   "deity": "Ulric",
+   "range": "Fellowship yards",
+   "target": "1",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 228
+  },
+  {
+   "name": "Winter's Bite",
+   "deity": "Ulric",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 228
+  },
+  {
+   "name": "As Verena Is My Witness",
+   "deity": "Verena",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus",
+   "page": 229
+  },
+  {
+   "name": "Blind Justice",
+   "deity": "Verena",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 229
+  },
+  {
+   "name": "Shackles of Truth",
+   "deity": "Verena",
+   "range": "Fellowship Bonus yards",
+   "target": "1",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 229
+  },
+  {
+   "name": "Sword of Justice",
+   "deity": "Verena",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 229
+  },
+  {
+   "name": "Truth Will Out",
+   "deity": "Verena",
+   "range": "Fellowship Bonus yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 229
+  },
+  {
+   "name": "Wisdom of the Owl",
+   "deity": "Verena",
+   "range": "You",
+   "target": "You",
+   "duration": "Fellowship Bonus Rounds",
+   "page": 229
+  }
+ ]
+}

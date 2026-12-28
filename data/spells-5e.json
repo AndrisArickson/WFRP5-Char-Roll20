@@ -1,0 +1,1319 @@
+{
+ "source": "WFRP_5_-_Core_Book_261027.pdf",
+ "spells": [
+  {
+   "name": "Animal Friend",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "1 yard",
+   "target": "1",
+   "duration": "1 hour",
+   "page": 240
+  },
+  {
+   "name": "Bearings",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Instant",
+   "page": 240
+  },
+  {
+   "name": "Careful Step",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Agility minutes",
+   "page": 240
+  },
+  {
+   "name": "Conserve",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "1 yard",
+   "target": "Special",
+   "duration": "Willpower Bonus days",
+   "page": 240
+  },
+  {
+   "name": "Dart",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Willpower yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 240
+  },
+  {
+   "name": "Dazzle",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 240
+  },
+  {
+   "name": "Drain",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 240
+  },
+  {
+   "name": "Eavesdrop",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Initiative yards",
+   "target": "1",
+   "duration": "Willpower Bonus minutes",
+   "page": 241
+  },
+  {
+   "name": "Gust",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 241
+  },
+  {
+   "name": "Light",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower minutes",
+   "page": 241
+  },
+  {
+   "name": "Magic Flame",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 241
+  },
+  {
+   "name": "Marsh Lights",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Willpower minutes",
+   "page": 241
+  },
+  {
+   "name": "Murmured Whisper",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Willpower Bonus Rounds",
+   "page": 241
+  },
+  {
+   "name": "Open Lock",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 241
+  },
+  {
+   "name": "Produce Small Animal",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 241
+  },
+  {
+   "name": "Protection from Rain",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus hours",
+   "page": 241
+  },
+  {
+   "name": "Purify Water",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "1 yard",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 241
+  },
+  {
+   "name": "Rot",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "1 yard",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 242
+  },
+  {
+   "name": "Shock",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 242
+  },
+  {
+   "name": "Sleep",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 242
+  },
+  {
+   "name": "Sly Hands",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Instant",
+   "page": 242
+  },
+  {
+   "name": "Sounds",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Willpower Bonus Rounds",
+   "page": 242
+  },
+  {
+   "name": "Spring",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Willpower Bonus Rounds",
+   "page": 242
+  },
+  {
+   "name": "Twitch",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "Half Willpower yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 242
+  },
+  {
+   "name": "Warning",
+   "lore": "Petty Spells",
+   "cn": 0,
+   "range": "1 yard",
+   "target": "1",
+   "duration": "Instant",
+   "page": 242
+  },
+  {
+   "name": "Aethyric Armour",
+   "lore": "Arcane Spells",
+   "cn": 2,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 242
+  },
+  {
+   "name": "Aethyric Arms",
+   "lore": "Arcane Spells",
+   "cn": 3,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 242
+  },
+  {
+   "name": "Arrow Shield",
+   "lore": "Arcane Spells",
+   "cn": 3,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 243
+  },
+  {
+   "name": "Blast",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Instant",
+   "page": 243
+  },
+  {
+   "name": "Bolt",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "Willpower yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 243
+  },
+  {
+   "name": "Breath",
+   "lore": "Arcane Spells",
+   "cn": 6,
+   "range": "Special",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 243
+  },
+  {
+   "name": "Bridge",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Willpower Bonus Rounds",
+   "page": 243
+  },
+  {
+   "name": "Chain Attack",
+   "lore": "Arcane Spells",
+   "cn": 6,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 243
+  },
+  {
+   "name": "Corrosive Blood",
+   "lore": "Arcane Spells",
+   "cn": 2,
+   "range": "You",
+   "target": "You",
+   "duration": "Toughness Bonus Rounds or hours",
+   "page": 243
+  },
+  {
+   "name": "Dark Vision",
+   "lore": "Arcane Spells",
+   "cn": 1,
+   "range": "You",
+   "target": "You",
+   "duration": "Initiative Bonus Rounds",
+   "page": 243
+  },
+  {
+   "name": "Distracting",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 244
+  },
+  {
+   "name": "Dome",
+   "lore": "Arcane Spells",
+   "cn": 7,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 244
+  },
+  {
+   "name": "Drop",
+   "lore": "Arcane Spells",
+   "cn": 1,
+   "range": "Willpower yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 244
+  },
+  {
+   "name": "Entangle",
+   "lore": "Arcane Spells",
+   "cn": 3,
+   "range": "Willpower Bonus yards",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 244
+  },
+  {
+   "name": "Fearsome",
+   "lore": "Arcane Spells",
+   "cn": 2,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 244
+  },
+  {
+   "name": "Flight",
+   "lore": "Arcane Spells",
+   "cn": 8,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 244
+  },
+  {
+   "name": "Magic Shield",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 244
+  },
+  {
+   "name": "Move Object",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "Willpower yards",
+   "target": "1",
+   "duration": "1 Round",
+   "page": 244
+  },
+  {
+   "name": "Mundane Aura",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower minutes",
+   "page": 244
+  },
+  {
+   "name": "Push",
+   "lore": "Arcane Spells",
+   "cn": 6,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards, maximum)",
+   "duration": "Instant",
+   "page": 245
+  },
+  {
+   "name": "Silence",
+   "lore": "Arcane Spells",
+   "cn": 4,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus minutes",
+   "page": 245
+  },
+  {
+   "name": "Teleport",
+   "lore": "Arcane Spells",
+   "cn": 3,
+   "range": "You",
+   "target": "You",
+   "duration": "Instant",
+   "page": 245
+  },
+  {
+   "name": "Terrifying",
+   "lore": "Arcane Spells",
+   "cn": 6,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 245
+  },
+  {
+   "name": "Ward",
+   "lore": "Arcane Spells",
+   "cn": 6,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 245
+  },
+  {
+   "name": "Amber Talons",
+   "lore": "Lore of Beasts",
+   "cn": 3,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 245
+  },
+  {
+   "name": "Beast Form",
+   "lore": "Lore of Beasts",
+   "cn": 5,
+   "range": "You",
+   "target": "You",
+   "duration": "Toughness minutes",
+   "page": 245
+  },
+  {
+   "name": "Beast Master",
+   "lore": "Lore of Beasts",
+   "cn": 10,
+   "range": "Willpower Bonus yards",
+   "target": "1",
+   "duration": "Willpower Bonus days",
+   "page": 246
+  },
+  {
+   "name": "Beast Tongue",
+   "lore": "Lore of Beasts",
+   "cn": 3,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower minutes",
+   "page": 246
+  },
+  {
+   "name": "Flock of Doom",
+   "lore": "Lore of Beasts",
+   "cn": 8,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 246
+  },
+  {
+   "name": "Hunter's Hide",
+   "lore": "Lore of Beasts",
+   "cn": 6,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 246
+  },
+  {
+   "name": "The Amber Spear",
+   "lore": "Lore of Beasts",
+   "cn": 10,
+   "range": "Strength yards",
+   "target": "1 (maximum)",
+   "duration": "Instant",
+   "page": 246
+  },
+  {
+   "name": "Wyssan's Wildform",
+   "lore": "Lore of Beasts",
+   "cn": 8,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 246
+  },
+  {
+   "name": "Caress of Laniph",
+   "lore": "Lore of Death",
+   "cn": 6,
+   "range": "Touch",
+   "target": "1 (maximum)",
+   "duration": "Instant",
+   "page": 247
+  },
+  {
+   "name": "Dying Words",
+   "lore": "Lore of Death",
+   "cn": 2,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 247
+  },
+  {
+   "name": "Purple Pall of Shyish",
+   "lore": "Lore of Death",
+   "cn": 9,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 247
+  },
+  {
+   "name": "Sanctify",
+   "lore": "Lore of Death",
+   "cn": 10,
+   "range": "Touch",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower minutes",
+   "page": 247
+  },
+  {
+   "name": "Scythe of Shyish",
+   "lore": "Lore of Death",
+   "cn": 6,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 247
+  },
+  {
+   "name": "Soul Vortex",
+   "lore": "Lore of Death",
+   "cn": 10,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Instant",
+   "page": 247
+  },
+  {
+   "name": "Steal Life",
+   "lore": "Lore of Death",
+   "cn": 8,
+   "range": "Willpower yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 247
+  },
+  {
+   "name": "Swift Passing",
+   "lore": "Lore of Death",
+   "cn": 2,
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 247
+  },
+  {
+   "name": "Aqshy's Aegis",
+   "lore": "Lore of Fire",
+   "cn": 5,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 248
+  },
+  {
+   "name": "Cauterise",
+   "lore": "Lore of Fire",
+   "cn": 2,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 248
+  },
+  {
+   "name": "Crown of Flame",
+   "lore": "Lore of Fire",
+   "cn": 8,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 248
+  },
+  {
+   "name": "Firewall",
+   "lore": "Lore of Fire",
+   "cn": 6,
+   "range": "Willpower yards",
+   "target": "AoE (Special)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 248
+  },
+  {
+   "name": "Flaming Hearts",
+   "lore": "Lore of Fire",
+   "cn": 5,
+   "range": "You",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Instant",
+   "page": 248
+  },
+  {
+   "name": "Flaming Sword of Rhuin",
+   "lore": "Lore of Fire",
+   "cn": 8,
+   "range": "Willpower yards",
+   "target": "1 sword",
+   "duration": "Willpower Bonus Rounds",
+   "page": 248
+  },
+  {
+   "name": "Great Fires of U'Zhul",
+   "lore": "Lore of Fire",
+   "cn": 12,
+   "range": "Willpower yards",
+   "target": "1 (maximum) + AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 248
+  },
+  {
+   "name": "Purge",
+   "lore": "Lore of Fire",
+   "cn": 10,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 249
+  },
+  {
+   "name": "Cerulean Shield",
+   "lore": "Lore of Heavens",
+   "cn": 7,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 249
+  },
+  {
+   "name": "Comet of Casandora",
+   "lore": "Lore of Heavens",
+   "cn": 18,
+   "range": "Initiative yards",
+   "target": "AoE (2 x Willpower Bonus yards)",
+   "duration": "Special",
+   "page": 249
+  },
+  {
+   "name": "Coruscating Arc",
+   "lore": "Lore of Heavens",
+   "cn": 12,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 249
+  },
+  {
+   "name": "Fate's Fickle Fingers",
+   "lore": "Lore of Heavens",
+   "cn": 6,
+   "range": "You",
+   "target": "AoE (Initiative Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 249
+  },
+  {
+   "name": "Starcrossed",
+   "lore": "Lore of Heavens",
+   "cn": 7,
+   "range": "Initiative yards",
+   "target": "1",
+   "duration": "Initiative Bonus Rounds",
+   "page": 249
+  },
+  {
+   "name": "The First Portent of Amul",
+   "lore": "Lore of Heavens",
+   "cn": 3,
+   "range": "You",
+   "target": "You",
+   "duration": "Initiative Bonus Rounds",
+   "page": 249
+  },
+  {
+   "name": "The Second Portent of Amul",
+   "lore": "Lore of Heavens",
+   "cn": 6,
+   "range": "You",
+   "target": "You",
+   "duration": "Initiative Bonus Rounds",
+   "page": 250
+  },
+  {
+   "name": "The Third Portent of Amul",
+   "lore": "Lore of Heavens",
+   "cn": 12,
+   "range": "You",
+   "target": "You",
+   "duration": "Initiative Rounds",
+   "page": 250
+  },
+  {
+   "name": "Barkskin",
+   "lore": "Lore of Life",
+   "cn": 3,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 250
+  },
+  {
+   "name": "Earthblood",
+   "lore": "Lore of Life",
+   "cn": 6,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 250
+  },
+  {
+   "name": "Earthpool",
+   "lore": "Lore of Life",
+   "cn": 7,
+   "range": "Willpower yards",
+   "target": "You",
+   "duration": "Instant",
+   "page": 250
+  },
+  {
+   "name": "Fare of the Land",
+   "lore": "Lore of Life",
+   "cn": 4,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus days",
+   "page": 250
+  },
+  {
+   "name": "Forest of Thorns",
+   "lore": "Lore of Life",
+   "cn": 6,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 251
+  },
+  {
+   "name": "Lie of the Land",
+   "lore": "Lore of Life",
+   "cn": 5,
+   "range": "Initiative Bonus miles",
+   "target": "You",
+   "duration": "Special",
+   "page": 251
+  },
+  {
+   "name": "Lifebloom",
+   "lore": "Lore of Life",
+   "cn": 8,
+   "range": "Willpower Bonus yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 251
+  },
+  {
+   "name": "Regenerate",
+   "lore": "Lore of Life",
+   "cn": 6,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 251
+  },
+  {
+   "name": "Banishment",
+   "lore": "Lore of Light",
+   "cn": 12,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Instant",
+   "page": 251
+  },
+  {
+   "name": "Blinding Light",
+   "lore": "Lore of Light",
+   "cn": 5,
+   "range": "You",
+   "target": "You",
+   "duration": "Instant",
+   "page": 251
+  },
+  {
+   "name": "Clarity of Thought",
+   "lore": "Lore of Light",
+   "cn": 6,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Intelligence minutes",
+   "page": 251
+  },
+  {
+   "name": "Daemonbane",
+   "lore": "Lore of Light",
+   "cn": 10,
+   "range": "Willpower Bonus yards",
+   "target": "1 Daemon",
+   "duration": "Instant",
+   "page": 252
+  },
+  {
+   "name": "Healing Light",
+   "lore": "Lore of Light",
+   "cn": 8,
+   "range": "Willpower Bonus yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 252
+  },
+  {
+   "name": "Net of Amyntok",
+   "lore": "Lore of Light",
+   "cn": 8,
+   "range": "Intelligence Bonus yards",
+   "target": "1",
+   "duration": "Intelligence Bonus Rounds",
+   "page": 252
+  },
+  {
+   "name": "Phâ's Protection",
+   "lore": "Lore of Light",
+   "cn": 10,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 252
+  },
+  {
+   "name": "Speed of Thought",
+   "lore": "Lore of Light",
+   "cn": 8,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 252
+  },
+  {
+   "name": "Crucible of Chamon",
+   "lore": "Lore of Metal",
+   "cn": 7,
+   "range": "Willpower Bonus yards",
+   "target": "1 object",
+   "duration": "Instant",
+   "page": 253
+  },
+  {
+   "name": "Enchant Weapon",
+   "lore": "Lore of Metal",
+   "cn": 6,
+   "range": "1 yard",
+   "target": "Special",
+   "duration": "Willpower Bonus Rounds",
+   "page": 253
+  },
+  {
+   "name": "Feather of Lead",
+   "lore": "Lore of Metal",
+   "cn": 5,
+   "range": "Willpower yards",
+   "target": "Area of Effect (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 253
+  },
+  {
+   "name": "Fool's Gold",
+   "lore": "Lore of Metal",
+   "cn": 4,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower minutes",
+   "page": 253
+  },
+  {
+   "name": "Forge of Chamon",
+   "lore": "Lore of Metal",
+   "cn": 9,
+   "range": "Willpower Bonus yards",
+   "target": "Special",
+   "duration": "Willpower minutes",
+   "page": 253
+  },
+  {
+   "name": "Glittering Robe",
+   "lore": "Lore of Metal",
+   "cn": 6,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus Rounds",
+   "page": 253
+  },
+  {
+   "name": "Mutable Metal",
+   "lore": "Lore of Metal",
+   "cn": 5,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 253
+  },
+  {
+   "name": "Transmutation of Chamon",
+   "lore": "Lore of Metal",
+   "cn": 12,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 253
+  },
+  {
+   "name": "Choking Shadows",
+   "lore": "Lore of Shadows",
+   "cn": 6,
+   "range": "Willpower Bonus yards",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 254
+  },
+  {
+   "name": "Doppelganger",
+   "lore": "Lore of Shadows",
+   "cn": 10,
+   "range": "You",
+   "target": "You",
+   "duration": "Intelligence Bonus minutes",
+   "page": 254
+  },
+  {
+   "name": "Illusion",
+   "lore": "Lore of Shadows",
+   "cn": 8,
+   "range": "Willpower yards",
+   "target": "AoE (Intelligence Bonus yards)",
+   "duration": "Intelligence minutes",
+   "page": 254
+  },
+  {
+   "name": "Mindslip",
+   "lore": "Lore of Shadows",
+   "cn": 6,
+   "range": "1 yard",
+   "target": "1",
+   "duration": "Intelligence minutes",
+   "page": 254
+  },
+  {
+   "name": "Mystifying Miasma",
+   "lore": "Lore of Shadows",
+   "cn": 6,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 254
+  },
+  {
+   "name": "Shadowsteed",
+   "lore": "Lore of Shadows",
+   "cn": 6,
+   "range": "Willpower Bonus yards",
+   "target": "1",
+   "duration": "Until the next dawn",
+   "page": 255
+  },
+  {
+   "name": "Shadowstep",
+   "lore": "Lore of Shadows",
+   "cn": 8,
+   "range": "Willpower yards",
+   "target": "You",
+   "duration": "Instant",
+   "page": 255
+  },
+  {
+   "name": "Shroud of Invisibility",
+   "lore": "Lore of Shadows",
+   "cn": 8,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 255
+  },
+  {
+   "name": "Goodwill",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "You",
+   "target": "AoE (Fellowship Bonus yards)",
+   "duration": "Willpower Bonus minutes",
+   "page": 255
+  },
+  {
+   "name": "Halétha's Joy",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Fellowship Bonus hours",
+   "page": 255
+  },
+  {
+   "name": "Mirkride",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Willpower Bonus minutes",
+   "page": 256
+  },
+  {
+   "name": "Nepenthe",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Willpower Bonus hours",
+   "page": 256
+  },
+  {
+   "name": "Nostrum",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Dexterity Bonus hours",
+   "page": 256
+  },
+  {
+   "name": "Part the Branches",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "You",
+   "target": "You",
+   "duration": "Initiative minutes",
+   "page": 256
+  },
+  {
+   "name": "Protective Charm",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Willpower Bonus days",
+   "page": 256
+  },
+  {
+   "name": "Shepherd's Eye",
+   "lore": "Lore of Hedgecraft",
+   "cn": 0,
+   "range": "Special",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 256
+  },
+  {
+   "name": "Blight",
+   "lore": "Lore of Witchcraft",
+   "cn": 14,
+   "range": "Willpower Bonus yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 256
+  },
+  {
+   "name": "Creeping Menace",
+   "lore": "Lore of Witchcraft",
+   "cn": 6,
+   "range": "Willpower yards",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 257
+  },
+  {
+   "name": "Curse of Crippling Pain",
+   "lore": "Lore of Witchcraft",
+   "cn": 10,
+   "range": "Willpower yards",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 257
+  },
+  {
+   "name": "Curse of Ill Fortune",
+   "lore": "Lore of Witchcraft",
+   "cn": 8,
+   "range": "Willpower yards or Willpower Bonus miles (with ingredient)",
+   "target": "1",
+   "duration": "Willpower Bonus minutes or days (with ingredient)",
+   "page": 257
+  },
+  {
+   "name": "Glamour",
+   "lore": "Lore of Witchcraft",
+   "cn": 4,
+   "range": "Touch",
+   "target": "1 adult",
+   "duration": "Willpower Bonus hours",
+   "page": 257
+  },
+  {
+   "name": "Haunting Horror",
+   "lore": "Lore of Witchcraft",
+   "cn": 8,
+   "range": "Touch",
+   "target": "Special",
+   "duration": "Willpower days",
+   "page": 257
+  },
+  {
+   "name": "Make Hale",
+   "lore": "Lore of Witchcraft",
+   "cn": 4,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Instant",
+   "page": 257
+  },
+  {
+   "name": "The Evil Eye",
+   "lore": "Lore of Witchcraft",
+   "cn": 6,
+   "range": "10 yards (maximum)",
+   "target": "1 (maximum)",
+   "duration": "Instant",
+   "page": 257
+  },
+  {
+   "name": "Destroy Lesser Daemon",
+   "lore": "Lore of Daemonology",
+   "cn": 6,
+   "range": "Willpower Bonus yards",
+   "target": "1 Size (Average) or smaller Daemon",
+   "duration": "Willpower Bonus Rounds",
+   "page": 258
+  },
+  {
+   "name": "Detect Daemon",
+   "lore": "Lore of Daemonology",
+   "cn": 4,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 258
+  },
+  {
+   "name": "Manifest Lesser Daemon",
+   "lore": "Lore of Daemonology",
+   "cn": 8,
+   "range": "Willpower Bonus yards",
+   "target": "Special",
+   "duration": "Willpower Bonus Rounds",
+   "page": 258
+  },
+  {
+   "name": "Octagram",
+   "lore": "Lore of Daemonology",
+   "cn": 10,
+   "range": "Touch",
+   "target": "AoE (Intelligence Bonus yards across, maximum)",
+   "duration": "Willpower minutes",
+   "page": 258
+  },
+  {
+   "name": "Raise Dead",
+   "lore": "Lore of Necromancy",
+   "cn": 7,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Until sunrise",
+   "page": 258
+  },
+  {
+   "name": "Reanimate",
+   "lore": "Lore of Necromancy",
+   "cn": 8,
+   "range": "Willpower yards",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Until sunrise",
+   "page": 258
+  },
+  {
+   "name": "Screaming Skull",
+   "lore": "Lore of Necromancy",
+   "cn": 8,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 259
+  },
+  {
+   "name": "Vanhel's Call",
+   "lore": "Lore of Necromancy",
+   "cn": 6,
+   "range": "Willpower yards",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 259
+  },
+  {
+   "name": "Festering Inflammation",
+   "lore": "Lore of Nurgle",
+   "cn": 5,
+   "range": "Willpower Bonus yards",
+   "target": "1",
+   "duration": "Instant",
+   "page": 259
+  },
+  {
+   "name": "Miasma of Pestilence",
+   "lore": "Lore of Nurgle",
+   "cn": 6,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 259
+  },
+  {
+   "name": "Stream of Corruption",
+   "lore": "Lore of Nurgle",
+   "cn": 9,
+   "range": "Special",
+   "target": "Special",
+   "duration": "Instant",
+   "page": 259
+  },
+  {
+   "name": "Acquiescence",
+   "lore": "Lore of Slaanesh",
+   "cn": 5,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 260
+  },
+  {
+   "name": "From Pain, Pleasure",
+   "lore": "Lore of Slaanesh",
+   "cn": 6,
+   "range": "Touch",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 260
+  },
+  {
+   "name": "Phantasmagoria",
+   "lore": "Lore of Slaanesh",
+   "cn": 8,
+   "range": "You",
+   "target": "AoE (Willpower Bonus yards)",
+   "duration": "Willpower Bonus Rounds",
+   "page": 260
+  },
+  {
+   "name": "Boon of Tzeentch",
+   "lore": "Lore of Tzeentch",
+   "cn": 9,
+   "range": "You",
+   "target": "You",
+   "duration": "Intelligence Bonus days",
+   "page": 260
+  },
+  {
+   "name": "Transformation of Tzeentch",
+   "lore": "Lore of Tzeentch",
+   "cn": 12,
+   "range": "Willpower Bonus yards",
+   "target": "1",
+   "duration": "Willpower Bonus Rounds",
+   "page": 260
+  },
+  {
+   "name": "Treason of Tzeentch",
+   "lore": "Lore of Tzeentch",
+   "cn": 6,
+   "range": "Willpower yards",
+   "target": "AoE (Initiative Bonus yards)",
+   "duration": "Intelligence Bonus Rounds",
+   "page": 260
+  }
+ ]
+}

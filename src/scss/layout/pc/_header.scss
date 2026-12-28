@@ -1,0 +1,113 @@
+.sheet-sl-header {
+
+    &__logo {
+        height: 118px;
+    }
+
+    &__body {
+        display: flex;
+            align-items: stretch;
+    }
+
+    &__portrait {
+        position: relative;
+        flex: 0 0 auto;
+        width: 112px;
+        height: 112px;
+        margin: .5em 0 .5em 1em;
+    }
+
+    &__portrait-empty {
+        position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        display: flex;
+            align-items: center;
+            justify-content: center;
+        padding: 8px;
+        text-align: center;
+    }
+
+    &__portrait-img {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+    }
+
+    // No avatar set: hide the broken-image box so the hint shows through.
+    img#{&}__portrait-img:not([src]),
+    img#{&}__portrait-img[src=""] {
+        visibility: hidden;
+    }
+
+    &__info {
+        flex: 1 1 auto;
+        align-self: center;
+
+        display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        width: auto;
+        
+        padding: 0 1.5em .5em;
+    }
+
+    &__item-wrapper {
+        display: flex; 
+            flex-flow: row nowrap;
+            align-items: baseline;
+        min-width: 0;
+
+        &--character_name,
+        &--species,
+        &--class,
+        &--career,
+        &--career_level,
+        &--career_path,
+        &--age,
+        &--height,
+        &--hair,
+        &--eyes {
+            @extend .sheet-sl-header__item-wrapper;
+        }
+
+        &--character_name,
+        &--career,
+        &--career_level {
+            grid-column: span 2;
+        }
+
+        &--career_path {
+            grid-column: span 3;
+        }
+
+    }
+
+    &__title {
+        flex-shrink: 0;
+        margin-right: $margin-large;
+
+        font-weight: bold;
+    }
+
+    &__select,
+    &__input,
+    &__display {
+        flex-grow: 1;
+        flex-shrink: 1;
+
+        min-width: 0;
+        max-width: 100%;
+
+        padding: 0.25rem;
+    }
+
+    &__select,
+    &__input {
+        height: 100% !important;
+    }
+}

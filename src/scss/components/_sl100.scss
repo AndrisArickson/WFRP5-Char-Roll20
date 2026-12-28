@@ -1,0 +1,445 @@
+// Components added on top of the 4e sheet: creation helper, library
+// pickers and "rules TBD" hints.
+
+.sheet-sl-wrapper .sheet-sl-panelbuttons {
+    display: flex;
+        justify-content: flex-end;
+        gap: $margin-small;
+    padding: 2px $margin-small;
+
+    button.sheet-sl-panelbuttons__button[type="action"] {
+        width: auto;
+        padding: 1px 8px;
+
+        border: 1px solid $sl-steel;
+        border-radius: 3px;
+        background: linear-gradient(180deg, $sl-frame-light, $sl-frame);
+        color: $sl-panel-light;
+
+        font-family: $font-family-display;
+        font-size: 11px;
+        letter-spacing: .08em;
+
+        &:hover {
+            color: $sl-accent;
+        }
+    }
+}
+
+// Small italic hint for fields the rules documents leave undefined.
+.sheet-sl-tbd {
+    color: $sl-accent-dark;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.sheet-sl-creation {
+
+    &__row {
+        display: grid;
+            grid-template-columns: 1.5em 1fr;
+            align-items: center;
+        padding: 1px $margin-small;
+
+        border-bottom: $grid-border;
+    }
+
+    &__label {
+        font-size: 12px;
+    }
+
+    &__value {
+        text-align: center;
+    }
+
+    &__warning {
+        padding: 2px $margin-small;
+
+        color: $sl-fail;
+        font-size: 11px;
+        font-style: italic;
+        white-space: pre-line;
+    }
+}
+
+.sheet-sl-creation__help {
+    margin: 0;
+    padding: 2px $margin-small;
+
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.sheet-sl-creation__status {
+    padding: 2px $margin-small;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.sheet-sl-speciesinfo {
+    display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+    &__notes {
+        font-size: 11px;
+        font-style: italic;
+        white-space: pre-line;
+    }
+}
+
+.sheet-sl-speciesmods__grid {
+    display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 2px;
+}
+
+.sheet-sl-speciesmods__item {
+    display: flex;
+        flex-direction: column;
+        align-items: center;
+
+    font-size: 10px;
+}
+
+.sheet-sl-library {
+    display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: $margin-general;
+}
+
+// Selects that switch to a text box when "Custom" is chosen (header Species,
+// Class; species panel). The WFRP reset used to reveal them
+// with display: unset; this shows them explicitly. The "Custom" rule in
+// control/_hide.scss is more specific and still hides the select then.
+.sheet-sl-wrapper select.sheet-control__custom {
+    display: block;
+}
+
+// Species skills and languages, with a warning line under them.
+.sheet-sl-speciesskills__check {
+    color: $sl-fail;
+    font-size: 11px;
+    font-style: italic;
+}
+
+// One-line rules reminders under panels (Characteristics).
+.sheet-sl-reminder {
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
+    padding: 0 $margin-small;
+
+    font-size: 10px;
+    font-style: italic;
+    line-height: 1.25;
+}
+
+// Granted Skills & Talents (Advances tab).
+.sheet-sl-granttable {
+
+    &__row,
+    &__row--head {
+        display: grid;
+            grid-template-columns: 4.4rem 1fr 4.8rem 1fr 2.6rem 2.6rem;
+            gap: 2px;
+            align-items: center;
+        padding: 1px $margin-small;
+
+        border-bottom: $grid-border;
+    }
+
+    &__row--head {
+        font-size: 10px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    &__select,
+    &__input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
+        font-size: 12px;
+    }
+}
+
+// Rows a talent added by itself are marked with a gold edge.
+input[name="attr_grant_auto"]:not([value=""]) + .sheet-sl-granttable__row {
+    box-shadow: inset 3px 0 0 $sl-accent;
+}
+
+// Level completion line under each career level heading (sheetworker checkCareerLevels).
+.sheet-sl-levelcheck {
+    grid-column: 1 / -1;
+    font-size: 0.85em;
+    font-style: italic;
+    margin: 2px 0 6px;
+    opacity: 0.85;
+
+    &__flag[value="1"] + .sheet-sl-levelcheck__text {
+        font-style: normal;
+        font-weight: bold;
+        color: #2e8b57;
+        opacity: 1;
+    }
+}
+
+.sheet-sl-levelcheck__ready {
+    display: block;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #2e8b57;
+}
+
+// The career list's Status, and each completed level's Status box, turn green.
+.sheet-sl-levelcheck__rowflag[value="1"] + .sheet-sl-levelcheck__status {
+    color: #2e8b57;
+    font-weight: bold;
+
+    // A tick drawn with borders: Roll20 drops all roll-template CSS if the
+    // stylesheet holds a non-ASCII character or a content escape.
+    &::after {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 8px;
+        margin-left: 6px;
+        border: solid #2e8b57;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+}
+
+// Specific enough to beat the sheet's own text-input styles.
+.charsheet .sheet-sl-wrapper .sheet-sl-levelcheck__flag[value="1"] + .sheet-sl-levelcheck__statusrow input.sheet-sl-settings__input[type="text"] {
+    background: #d6efdf;
+    border-color: #2e8b57;
+    color: #1d5e3a;
+    font-weight: bold;
+}
+
+// Diagnostic line under the career list.
+.sheet-sl-workerstatus {
+    font-size: 0.8em;
+    font-style: italic;
+    opacity: 0.7;
+    padding: 2px 4px;
+}
+
+// Build stamp in the header's bottom-right corner. The CSS adds its own stamp after it, so a
+// stale stylesheet shows up as a missing or different "CSS" date.
+.sheet-sl-header__build {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: #c8d3e0;
+    opacity: 0.8;
+
+    &::after {
+        content: " - CSS __SL_BUILD__";
+    }
+}
+
+.sheet-sl-header__logo {
+    position: relative;
+}
+
+// Corruption skull track (radios over glyphs). The glyphs live in the HTML
+// as entities: Sass would turn CSS escapes into non-ASCII, which Roll20 rejects.
+.sheet-sl-wrapper .sheet-sl-skulls {
+    display: flex;
+        align-items: center;
+        justify-content: center;
+    padding: 2px 0 4px;
+
+    input.sheet-sl-skulls__radio[type="radio"] {
+        position: relative;
+        z-index: 1;
+        width: 1.5em;
+        height: 1.5em;
+        margin: 0 -1.5em 0 0;
+
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .sheet-sl-skulls__skull {
+        display: inline-block;
+        width: 1.5em;
+
+        color: $sl-ink;
+
+        font-size: 14px;
+        line-height: 1.5em;
+        text-align: center;
+
+        &--clear {
+            color: $sl-steel;
+        }
+    }
+
+    // Skulls after the chosen one are faint.
+    input.sheet-sl-skulls__radio:checked + .sheet-sl-skulls__skull ~ .sheet-sl-skulls__skull {
+        color: rgba($sl-ink, .2);
+    }
+}
+
+// Career Advancement Tracker: three rows of boxes, each ending in a skull.
+.sheet-sl-wrapper .sheet-sl-careertrack {
+    margin-top: .5rem;
+    text-align: center;
+
+    &__title {
+        font-family: $font-family-display;
+        font-size: .8em;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    &__help {
+        color: $sl-steel-dark;
+        font-size: .75em;
+    }
+
+    .sheet-sl-skulls--career {
+        flex-wrap: wrap;
+    }
+
+    .sheet-sl-skulls__break {
+        flex-basis: 100%;
+        height: 0;
+    }
+
+    // Boxes big enough to click (retest 12: about 6 px was too small).
+    .sheet-sl-skulls__skull--box {
+        font-size: 16px;
+    }
+
+    .sheet-sl-skulls__skull--level {
+        width: 2em;
+        font-weight: 700;
+    }
+}
+
+// Corruption threshold (p188) and its warning.
+.sheet-sl-wrapper .sheet-sl-corruption {
+    &__threshold {
+        display: flex;
+        justify-content: center;
+        gap: .4em;
+        font-size: .85em;
+    }
+
+    &__warning {
+        display: none;
+        color: $sl-fail;
+        font-size: .85em;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    input.sheet-sl-corruption__over[value="1"] ~ .sheet-sl-corruption__warning {
+        display: block;
+    }
+}
+
+// Ruled writing lines in the larger text boxes, like the paper sheet.
+.sheet-sl-wrapper textarea {
+    background-image: repeating-linear-gradient(180deg, transparent 0, transparent 1.35em, rgba($sl-ink, .18) 1.35em, rgba($sl-ink, .18) calc(1.35em + 1px));
+    background-attachment: local;
+    line-height: 1.35em;
+}
+
+// Magic tab: lore filter and sort above the spell list.
+.sheet-sl-spelltools {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .25rem 0 .5rem;
+
+    &__label {
+        flex: 0 0 auto;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    &__select {
+        width: auto;
+        min-width: 10rem;
+    }
+
+    &__button {
+        margin-left: auto;
+    }
+}
+
+// ---- Spell source, Witch! and the magic notice (2.10.0) ----
+.charsheet {
+    .sheet-sl-spellsource {
+        display: block;
+        font-size: 11px;
+        font-style: italic;
+        color: #444a4e;
+    }
+    .sheet-sl-spellsource__witch {
+        display: none;
+        font-size: 11px;
+        font-weight: bold;
+        color: #7a1e1e;
+    }
+    .sheet-sl-spellwitch[value="1"] ~ .sheet-sl-spellsource__witch {
+        display: block;
+    }
+    .sheet-sl-spelltools__help {
+        font-size: 11px;
+        font-style: italic;
+        color: #444a4e;
+        margin: 0 0 6px 0;
+    }
+    .sheet-sl-magicnotice {
+        display: none;
+        margin: 0 0 8px 0;
+        padding: 6px 8px;
+        border: 1px solid #a07a2a;
+        background: #f6edd6;
+        font-size: 12px;
+    }
+    .sheet-sl-magicnotice__flag--text:not([value=""]) ~ .sheet-sl-magicnotice {
+        display: block;
+    }
+    .sheet-sl-magicnotice__flag[value="1"] ~ .sheet-sl-magicnotice {
+        display: none !important;
+    }
+    .sheet-sl-magicnotice__title {
+        display: block;
+        font-weight: bold;
+    }
+    .sheet-sl-magicnotice__text {
+        display: block;
+    }
+    .sheet-sl-magicnotice__hide {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+    }
+}
+
+// ---- Career step logger (2.10.1) ----
+.charsheet .sheet-sl-careerstep {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    margin: 4px 0 6px 0;
+    font-size: 12px;
+}
+.charsheet .sheet-sl-careerstep__note {
+    flex: 1 1 12em;
+}

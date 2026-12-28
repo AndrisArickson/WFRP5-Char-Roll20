@@ -1,0 +1,88 @@
+{
+  "_comment": "Game data for talents that the sheet applies itself, read from the 27 Oct 2026 rulebook pp114-128 (numbers only). max = how many times the talent can be taken (1 if not listed); mods = sheet modifier text applied by the talent row; grants = skills the talent lets you advance outside your Career ({spec} = the talent's specialisation). Talents taken once per specialisation (Acute Sense, Etiquette...) are max 1: each specialisation is its own row. [TB], [SB] etc. in mods are replaced by the current Characteristic Bonus.",
+  "renames": {
+    "Nimble Fingered": "Nimble-fingered",
+    "Stout- hearted": "Stout-hearted"
+  },
+  "talents": {
+    "Aethyric Attunement": {
+      "max": 2
+    },
+    "Luck": {
+      "max": 3
+    },
+    "Strong Back": {
+      "max": 2,
+      "mods": "Encumbrance +[rank:1|3]"
+    },
+    "Wealthy": {
+      "max": 2
+    },
+    "Magnum Opus": {
+      "max": 9
+    },
+    "Coolheaded": {
+      "mods": "WP +5"
+    },
+    "Lightning Reflexes": {
+      "mods": "Ag +5"
+    },
+    "Marksman": {
+      "mods": "BS +5"
+    },
+    "Nimble-fingered": {
+      "mods": "Dex +5"
+    },
+    "Savvy": {
+      "mods": "Int +5"
+    },
+    "Sharp": {
+      "mods": "I +5"
+    },
+    "Suave": {
+      "mods": "Fel +5"
+    },
+    "Very Resilient": {
+      "mods": "T +5"
+    },
+    "Very Strong": {
+      "mods": "S +5"
+    },
+    "Warrior Born": {
+      "mods": "WS +5"
+    },
+    "Fleet-footed": {
+      "mods": "Movement +1"
+    },
+    "Artistic (Art)": {
+      "grants": [
+        {
+          "type": "skill",
+          "name": "Art ({spec})"
+        }
+      ]
+    },
+    "Craftsman (Trade)": {
+      "grants": [
+        {
+          "type": "skill",
+          "name": "Trade ({spec})"
+        }
+      ]
+    },
+    "Seasoned Traveller": {
+      "grants": [
+        {
+          "type": "skill",
+          "name": "Lore (Local)"
+        }
+      ]
+    },
+    "Hardy": {
+      "mods": "Wounds +[TB]"
+    },
+    "Sturdy": {
+      "mods": "Encumbrance +[SB]"
+    }
+  }
+}

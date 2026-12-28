@@ -1,0 +1,51 @@
+.sheet-sl-wrapper .sheet-sl-navigation.sheet-sl-panel {
+    background: transparent;
+    border-color: $sl-ink;
+    color: $sl-ink;
+}
+
+.sheet-sl-navigation {
+
+    &__item {
+     
+        input[type="checkbox"],
+        input[type="radio"] {
+
+            &:checked + span {
+                border-color: $sl-ink;
+                background: $sl-ink;
+                color: $sl-panel-light;
+            }
+        }
+
+        span {
+            display: inline-block;
+            padding: 3px 10px;
+
+            border: 1px solid rgba($sl-ink, .45);
+                border-radius: 0;
+
+            font-family: $font-family-display;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: .14em;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
+
+        &:hover span {
+            border-color: $sl-ink;
+            background: rgba($sl-holo, .12);
+        }
+
+        &--settings {
+            @extend .sheet-sl-navigation__item;
+
+            span {
+                font-family: "Pictos";
+                letter-spacing: 0;
+                text-transform: lowercase;
+            }
+        }
+    }
+}

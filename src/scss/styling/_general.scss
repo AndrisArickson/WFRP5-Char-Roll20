@@ -1,0 +1,11 @@
+.charsheet .sheet-sl-wrapper {
+
+    button[type=roll] {
+        margin: 0;
+
+        &:hover {
+            color: $sl-holo;
+        }
+    }
+
+}

@@ -1,0 +1,8 @@
+mixin advantage()
+    .sl-advantage__wrapper
+        if block
+            block
+        button.sl-advantage__reset.pictos(name="act_reset_advantage", type="action") 1
+        button.sl-advantage__decrement.pictos(name="act_decrement_advantage", type="action") -
+        input.sl-advantage__input(name="attr_advantage", type="number", value="0")
+        button.sl-advantage__increment.pictos(name="act_increment_advantage", type="action") +

@@ -1,0 +1,61 @@
+$h1-size: 1.2rem;
+$h2-size: 1.1rem;
+$h3-size: 1rem;
+
+$font-general-medium: 13px;
+$font-alt-medium: 12px;
+
+// Caslon for body text and values, IM Fell English SC for titles and labels,
+// close to the Caslon small caps of the official 5e sheet.
+$font-family-general: "Libre Caslon Text", "Book Antiqua", Georgia, serif;
+$font-family-alt: "Libre Caslon Text", "Book Antiqua", Georgia, serif;
+$font-family-display: "IM Fell English SC", "Libre Caslon Text", Georgia, serif;
+// Game title in the header. Swap this (and the Google Fonts import in
+// sl100.scss) to change the title face without touching the rest.
+$font-family-title: "IM Fell English SC", "Libre Caslon Text", Georgia, serif;
+$font-family-pictos: "Pictos";
+
+.sheet-sl-wrapper .sheet-sl-pc,
+.sheet-sl-wrapper .sheet-sl-npc {
+    font-family: $font-family-general;
+    font-size: $font-general-medium;
+}
+
+.sheet-sl-wrapper {
+
+    input[type=text],
+    input[type=number],
+    select,
+    option,
+    textarea,
+    span.sheet-display {
+        font-family: $font-family-alt;
+        font-size: 10pt;
+    }
+
+    h1, h2, h3 {
+        margin: 0;
+        padding: 0;
+
+        font-family: $font-family-display;
+        letter-spacing: .12em;
+        font-weight: normal;
+        text-transform: none;
+    }
+
+    h1 {
+        font-size: $h1-size;
+    }
+
+    h2 {
+        font-size: $h2-size;
+    }
+
+    h3 {
+        font-size: $h3-size;
+    }
+
+    .sheet-pictos {
+        font-family: Pictos;    
+    }
+}

@@ -1,0 +1,9 @@
+mixin npc-characteristic-col(characteristic)
+    -
+        const attr = characteristic.name.toLowerCase().replace(/ /g,"_");
+
+    .sl-npccharacteristic__col
+        .sl-npccharacteristic__cell--head
+            button(data-i18n=characteristic.abbreviation, name=`act_t5_${test5eKey(attr)}`, type="action")
+        .sl-npccharacteristic__cell
+            span(name=`attr_${attr}`)

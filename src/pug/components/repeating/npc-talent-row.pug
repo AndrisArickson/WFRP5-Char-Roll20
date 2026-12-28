@@ -1,0 +1,37 @@
+mixin npc-talent-row
+    input(name=`attr_talent_settings`, type="hidden", value=1)
+    .sl-npctalent__row
+
+        .sl-npctalent__cell--settingstoggle
+            +display-toggle(`talent_settings`, true)
+
+        .sl-npctalent__cell--title
+            button(type="roll", value=rolls.npctalent)
+                span(name=`attr_talent_name`)
+                span(name=`attr_talent_enabled_display`)
+                span.sl-npctalent__ranks(name=`attr_talent_ranks`)
+
+        .sl-npctalent__cell--description
+            span(name=`attr_talent_description`)
+            
+        .sl-settings.control__hide--npctalent_settings
+        
+            .sl-settings__row--span
+                .sl-settings__label(data-i18n=`Name`) 
+                input.sl-settings__input(name=`attr_talent_name`, type="text")
+        
+            .sl-settings__row
+                .sl-settings__label(data-i18n=`Ranks`) 
+                input.sl-settings__input(name=`attr_talent_ranks`, type="number")
+        
+            .sl-settings__row
+                .sl-settings__label(data-i18n=`Max`) 
+                input.sl-settings__input(name=`attr_talent_ranks_max`, type="number")
+        
+            .sl-settings__row--span
+                .sl-settings__label(data-i18n=`Modifiers`) 
+                input.sl-settings__input(name=`attr_talent_mods`, type="text") 
+                            
+            .sl-settings__row--span
+                .sl-settings__label--full(data-i18n=`Description`) 
+                textarea.sl-settings__textarea(name=`attr_talent_description`)     

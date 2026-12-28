@@ -1,0 +1,79 @@
+mixin species
+    input(name=`attr_species_settings`, type="hidden", value=1)
+
+    .sl-speciestable__row
+
+        .sl-speciestable__cell--settingstoggle
+            +display-toggle(`species_settings`, true)
+
+        .sl-speciestable__cell--title
+            span(name=`attr_species`)
+
+        .sl-speciestable__row.sl-settings.control__hide--species_settings
+
+            .sl-settings__row--span
+                
+                .sl-settings__label(data-i18n=`Name`)
+                
+                .sl-settings__wrapper
+                    input.sheet-control__custom(name=`attr_species`, type="hidden")
+                    
+                    select.sl-settings__select.sheet-control__custom(name=`attr_species`)
+                        each option in character[1].options
+                            option(data-i18n=option, value=option)
+                        option(data-i18n="Custom", value="Custom")
+                    
+                    .sl-header__customwrapper.sheet-control__custom
+                        input.sl-header__input(name=`attr_species_custom`, type="text")
+
+                        button.sl-header__hidecustom(name=`act_remove_custom_species`, type="action") ╳
+
+            //- What the rulebook gives the chosen species (age, height, languages, notes).
+            .sl-settings__row--span.sl-speciesinfo
+                span.sl-tbd(name="attr_species_gap")
+                span.sl-speciesinfo__notes(name="attr_species_notes")
+
+            .sl-settings__row--span.sl-speciesmods
+                .sl-settings__label(data-i18n="Species characteristics (2d10 +)")
+                .sl-speciesmods__grid
+                    each characteristic in characteristics
+                        - const c_attr = characteristic.name.toLowerCase().replace(/ /g,"_");
+                        label.sl-speciesmods__item
+                            span(data-i18n=characteristic.abbreviation)
+                            input.sl-settings__input(name=`attr_${c_attr}_species`, type="number")
+
+            .sl-settings__row--span.sl-panelbuttons
+                button.sl-panelbuttons__button(data-i18n="Roll random talent", type="roll", value=rolls.random_talent)
+
+            //- Species skills (Character Creation, step 1): the species languages at six
+            //- Advances (+30), then the species skill list: one Advance (+5) in any five.
+            //- Advances here are free (no XP). 4e characters may hold 3 or 5 in a slot.
+            input.sl-speciesskills__flag(name="attr_species_skills_used", type="hidden", value="1")
+            .sl-settings__col.sl-speciesskills
+                .sl-settings__label--full(data-i18n="Species skills and languages")
+                .sl-settings__row--speciesskill
+                    .sl-settings__header(data-i18n="Skill Name")
+                    .sl-settings__header(data-i18n="Adv.")
+                    .sl-settings__header x
+                    
+                each skill in Array.from({length: 15}, (v, i) => i + 1)
+
+                        .sl-settings__row--speciesskill
+                            input.sl-settings__input(data-i18n-placeholder=`Skill ${skill}`, name=`attr_species_skill_${skill}_name`, type="text")
+                            input.sl-settings__input(name=`attr_species_skill_${skill}_advances`, type="number", value="0", min="0")
+                            button.sl-header__hidecustom(name=`act_remove_skill_${skill}`, type="action") ╳
+                .sl-speciesskills__check
+                    span(name="attr_species_skill_check")
+
+            .sl-settings__col
+
+                .sl-settings__row--talent
+                    .sl-settings__header(data-i18n="Talent Name")
+                    .sl-settings__header(data-i18n="Taken")
+
+                each talent in [1,2,3,4,5,6,7,8,9,10]
+
+                    .sl-settings__row--talent
+                    
+                        input.sl-settings__input(data-i18n-placeholder=`Talent ${talent}`, name=`attr_species_talent_${talent}_name`, type="text")
+                        input.sl-settings__input(name=`attr_species_talent_${talent}_advances`, type="checkbox", value="1")

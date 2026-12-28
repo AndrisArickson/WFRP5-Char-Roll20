@@ -1,0 +1,468 @@
+input(name="attr_setting_button_hide", type="hidden")
+
+.sl-header.sl-panel
+    .sl-header__logo
+        //- Plain text title (no official logo or art).
+        span.sl-header__logo-title(data-i18n="Warhammer Fantasy Roleplay")
+        span.sl-header__logo-tagline(data-i18n="Fifth Edition")
+        span.sl-header__logo-subtitle(data-i18n="Character Record")
+        //- Filled in by scripts/postbuild.js, so the sheet shows which build Roll20 is running.
+        span.sl-header__build __SL_BUILD__
+    .sl-header__body
+        //- Roll20's read-only avatar pseudo-attribute: shows the image set on
+        //- the Bio & Info tab. Only displayed on the Main tab.
+        .sl-header__portrait.page__main
+            span.sl-header__portrait-empty(data-i18n="Set a portrait in Bio & Info")
+            img.sl-header__portrait-img(name="attr_character_avatar")
+        .sl-header__info
+            each field in character 
+                +character-field(field)
+
+.sl-navigation.sl-panel
+    .sl-navigation__roll
+        label.sl-navigation__item
+            input(name="attr_setting_whisper", type="checkbox", value="2")
+            span(data-i18n="Whisper to GM")
+    .sl-navigation__items
+        each item in navigation 
+            - 
+                const settings = (item === "settings") ? "sl-navigation__item--settings" : "sl-navigation__item";
+
+            label(class=settings)
+                input(name="attr_nav", type="radio", value=item)
+                if (item === "settings")
+                    span y
+                else 
+                    span(data-i18n=item)
+
+.sl-characteristics.sl-panel.page__main
+    input(name="attr_control_hide--characteristics", type="hidden")
+    h1.sl-panel__header(data-i18n="Characteristics")
+    .sl-chartable
+        .sl-chartable__cell--noborder &nbsp;
+        .sl-chartable__cell--left(data-i18n="Initial")
+        .sl-chartable__cell--left(data-i18n="Species")
+        .sl-chartable__cell--left(data-i18n="Advances")
+        .sl-chartable__cell--left(data-i18n="Modifier")
+        .sl-chartable__cell--left(data-i18n="Current")
+        .sl-chartable__cell--left(data-i18n="Bonus")
+        each characteristic in characteristics
+            +characteristic-col(characteristic)
+    p.sl-reminder(data-i18n="Advances are points: one Advance (+5) = 5. Single +1 Advances (optional rule, p364) are fine: enter 1.")
+
+.sl-fate.sl-panel.page__main
+    h1.sl-panel__header(data-i18n="Fate & Fortune")
+    each field in fate 
+        +generic-field(field, "number", "1-1")
+    //- Species values; the sheet worker fills Fate and Fortune from them
+    //- (plus the creation bonuses on the Advances tab).
+    input(name="attr_species_fate", type="hidden")
+    input(name="attr_species_fortune", type="hidden")
+    .sl-panelbuttons
+        button.sl-panelbuttons__button(data-i18n="Refresh Fortune", name="act_refresh_fortune", type="action")
+
+.sl-movement.sl-panel.page__main
+    input(name="attr_movement_mod", type="hidden")
+    h1.sl-panel__header(data-i18n="Movement")
+    each field in movement 
+        +generic-field(field, "text", "1-2")
+
+.sl-experience.sl-panel.page__main
+    h1.sl-panel__header(data-i18n="Experience")
+    each field in experience 
+        +generic-display(field, "text", "1-1")
+
+.sl-skills.sl-panel.page__main
+    .sl-skilltable
+        h1.sl-panel__header(data-i18n="Basic Skills")
+        .sl-skilltable__row--head
+            .sl-skilltable__cell(data-i18n="Name")
+            .sl-skilltable__cell.sl-skilltable__cell--span2(data-i18n="Char.")
+            .sl-skilltable__cell(data-i18n="Adv." data-i18n-title="Advance points: 5 per Advance (+5), or single +1 Advances (p364)." title="Advance points: 5 per Advance (+5), or single +1 Advances (p364).")
+            .sl-skilltable__cell--last(data-i18n="Total")
+        each skill in skills.basic
+            if skill.grouped === true
+                +skill-grouped(skill)
+            else 
+                +skill(skill)
+
+.sl-skills.sl-panel.page__main
+    .sl-skilltable
+        h1.sl-panel__header(data-i18n="Advanced Skills")
+        .sl-skilltable__row--head
+            .sl-skilltable__cell(data-i18n="Name")
+            .sl-skilltable__cell.sl-skilltable__cell--span2(data-i18n="Char.")
+            .sl-skilltable__cell(data-i18n="Adv." data-i18n-title="Advance points: 5 per Advance (+5), or single +1 Advances (p364)." title="Advance points: 5 per Advance (+5), or single +1 Advances (p364).")
+            .sl-skilltable__cell--last(data-i18n="Total")
+        each skill in skills.advanced
+            if skill.grouped === true
+                +skill-grouped(skill)
+            else 
+                +skill(skill)
+
+.sl-talents.sl-panel.page__main
+    h1.sl-panel__header(data-i18n="Talents")
+    .sl-talenttable
+        .sl-talenttable__row--head
+            .sl-talenttable__cell(data-i18n="Name")
+            .sl-talenttable__cell(data-i18n="Ranks")
+            .sl-talenttable__cell--last
+        +repeating-section("talent","talent-row")
+
+.sl-conditions.sl-panel.page__main
+    h1.sl-panel__header(data-i18n="Conditions")
+    .sl-conditiontable
+        .sl-conditiontable__row--head
+            .sl-conditiontable__cell(data-i18n="Name")
+            .sl-conditiontable__cell(data-i18n="Ranks")
+            .sl-conditiontable__cell--last
+        +repeating-section("conditions","condition-row")
+
+.sl-psychology.sl-panel.page__main
+    h1.sl-panel__header(data-i18n="Psychology")
+    .sl-psychologytable
+        .sl-psychologytable__row--head
+            .sl-psychologytable__cell(data-i18n="Name")
+            .sl-psychologytable__cell--last
+        +repeating-section("psychology","psychology-row")
+
+.sl-corruption.sl-panel.page__main
+    h1.sl-panel__header(data-i18n="Corruption & Mutations")
+    +generic-field(corruption[0],"number","2-1")
+    //- Corrupting (p188): above WPB + TB Corruption Points, make a Challenging
+    //- Endurance Test each time you gain more. corruption_threshold is set by
+    //- the sheet scripts; the warning shows when corruption_over is 1.
+    .sl-corruption__threshold
+        span(data-i18n="Endurance Test above (WPB + TB):")
+        span(name="attr_corruption_threshold")
+    input.sl-corruption__over(type="hidden", name="attr_corruption_over", value="0")
+    .sl-corruption__warning(data-i18n="Over the threshold: make a Challenging Endurance Test each time you gain Corruption (p188).")
+    //- Skull track: the radios share corruption_points with the number box.
+    //- The first one (0) clears the track; skulls up to the value are inked.
+    .sl-skulls
+        - for (let n = 0; n <= 10; n++)
+            input.sl-skulls__radio(type="radio" name="attr_corruption_points" value=n checked=(n === 0))
+            if n === 0
+                span.sl-skulls__skull.sl-skulls__skull--clear &times;
+            else
+                span.sl-skulls__skull &#9760;
+    .sl-corruptiontable
+        .sl-corruptiontable__row--head
+            .sl-corruptiontable__cell(data-i18n="Name")
+            .sl-corruptiontable__cell--last
+        +repeating-section("corruption","corruption-row")
+
+.sl-ambitions.sl-panel.page__main--grid
+    h1.sl-panel__header(data-i18n="Ambitions")
+    each ambition in ambitions 
+        +generic-textarea(ambition.name, "1-25", ambition.attr)
+
+.sl-party.sl-panel.page__main--grid
+    h1.sl-panel__header(data-i18n="Party")
+    each ambition in party
+        if (ambition.field === "text") 
+            +generic-field(ambition, "text", "1-25", ambition.attr)
+        else 
+            +generic-textarea(ambition.name, "1-25", ambition.attr)
+
+.sl-trappings.page__combat--flex
+    .sl-panel.sl-panel--trappings
+        h1.sl-panel__header(data-i18n="Trappings")
+        .sl-trappingtable
+            .sl-trappingtable__row--head
+                .sl-trappingtable__cell(data-i18n="Name")
+                .sl-trappingtable__cell #
+                .sl-trappingtable__cell--last(data-i18n="Enc.")
+            +repeating-section("trappings","trapping-row")
+
+    .sl-encwealth
+
+        .sl-panel
+            h1.sl-panel__header(data-i18n="Enc.")
+            input(name="attr_encumbrance_bonus", type="hidden", value=0)
+            +generic-display({name:"Current Enc.", attr:"encumbrance"}, "number", "2-1")
+            +generic-display({name:"Max Enc.", attr:"encumbrance_max"}, "number", "2-1")
+
+        .sl-panel
+            h1.sl-panel__header(data-i18n="Wealth")
+            each field in wealth
+                .sl-field--grid1-1
+                    span.sl-field__header--flex
+                        span(data-i18n=field.name)
+                        if field.down
+                            //- Arrow entities, not Pictos: the icon font did not load in Roll20 (test 21 Dec).
+                            button.sl-coinbutton(name=`act_${field.down}`, type="action", title="Change 1 into the smaller coin") &#9660;
+                        if field.up
+                            button.sl-coinbutton(name=`act_${field.up}`, type="action", title="Change into 1 of the larger coin") &#9650;
+                    input.sl-field__input(name=`attr_${field.attr}`, type="number", value="0")
+            p.sl-reminder(data-i18n="1 GC = 20 SS = 240 D")
+
+.sl-armour__wrapper.sl-panel.page__combat
+    h1.sl-panel__header(data-i18n="Armour Points")
+
+    .sl-armour__row
+        .sl-armour__block--head
+            .sl-armour__roll 01-09
+            span.sl-armour__display(name="attr_armour_head") 
+            .sl-armour__location(data-i18n="Head")
+
+        .sl-armour__block--leftarm 
+            .sl-armour__roll 10-24
+            span.sl-armour__display(name="attr_armour_leftarm") 
+            .sl-armour__location(data-i18n="Left Arm")
+
+    .sl-armour__row
+        .sl-armour__block--rightarm
+            .sl-armour__roll 25-44
+            span.sl-armour__display(name="attr_armour_rightarm") 
+            .sl-armour__location(data-i18n="Right Arm")
+
+        .sl-armour__block--body
+            .sl-armour__roll 45-79
+            span.sl-armour__display(name="attr_armour_body") 
+            .sl-armour__location(data-i18n="Body")
+
+    .sl-armour__row
+        .sl-armour__block--rightleg
+            .sl-armour__roll 90-00
+            span.sl-armour__display(name="attr_armour_rightleg") 
+            .sl-armour__location(data-i18n="Right Leg")
+
+        .sl-armour__block--leftleg 
+            .sl-armour__roll 80-89
+            span.sl-armour__display(name="attr_armour_leftleg") 
+            .sl-armour__location(data-i18n="Left Leg")
+
+    .sl-armour__row
+        .sl-armour__block--shield
+            span.sl-armour__display(name="attr_armour_shield") 
+            .sl-armour__location(data-i18n="Shield")
+
+        .sl-armour__block--toughness 
+            .sl-armour__roll 
+            span.sl-armour__display(name="attr_toughness_bonus") 
+            .sl-armour__location(data-i18n="TB")
+
+.sl-controls.sl-panel.page__combat
+    h1.sl-panel__header(data-i18n="Controls")
+    .sl-controls__wrapper
+        .sl-controls__button
+            button(data-i18n="Initiative", type="roll", value=`&{template:sl} {{name=@{character_name}}} {{roll_name=Initiative}} @{roll_init}`)
+        .sl-controls__button
+            button(data-i18n="Dodge", type="action", name="act_t5_dodge")
+        .sl-controls__button
+            button(data-i18n="Endurance", type="action", name="act_t5_endurance")
+        .sl-controls__button
+            button(data-i18n="Intuition", type="action", name="act_t5_intuition")
+        .sl-controls__button
+            button(data-i18n="Perception", type="action", name="act_t5_perception")
+        .sl-controls__button
+            button(data-i18n="Cool", type="action", name="act_t5_cool")
+        //.sl-controls__button
+            button(data-i18n="Critical Hit", type="roll", value=rolls.crit)
+        //.sl-controls__button
+            button(data-i18n="Fumble", type="roll", value=rolls.fumble)
+
+.sl-advantage.sl-panel.page__combat
+    h1.sl-panel__header(data-i18n="Advantage")
+    +advantage()
+
+.sl-wounds.sl-panel.page__combat
+    h1.sl-panel__header(data-i18n="Wounds")
+    input(name="attr_wounds_mod", type="hidden")
+    +generic-field({name:"Current Wounds", attr:"wounds"},"number","2-1")
+    +generic-display({name:"Max Wounds", attr:"wounds_max"}, "number", "2-1")
+        
+.sl-wounds.sl-panel.page__combat
+    h1.sl-panel__header(data-i18n="Critical Wounds")
+    .sl-criticaltable__row--head
+        .sl-criticaltable__cell(data-i18n="Name")
+        .sl-criticaltable__cell(data-i18n="Location")
+        .sl-criticaltable__cell--last #
+    .sl-woundtable
+        +repeating-section("criticals","critical-row")
+
+.sl-armour.sl-panel.page__combat
+    h1.sl-panel__header(data-i18n="Armour")
+    .sl-armourtable
+        .sl-armourtable__row--head
+            .sl-armourtable__cell(data-i18n="Name")
+            .sl-armourtable__cell(data-i18n="Locations")
+            .sl-armourtable__cell(data-i18n="AP")
+            .sl-armourtable__cell--last(data-i18n="Qualities")
+        +repeating-section("armour","armour-row")
+
+.sl-weapons.sl-panel.page__combat
+    h1.sl-panel__header(data-i18n="Weapons")
+    .sl-weapontable
+        .sl-weapontable__row--head
+            .sl-weapontable__cell(data-i18n="Name")
+            .sl-weapontable__cell(data-i18n="Group")
+            .sl-weapontable__cell(data-i18n="Total")
+            .sl-weapontable__cell(data-i18n="Range")
+            .sl-weapontable__cell(data-i18n="Damage")
+            .sl-weapontable__cell--last(data-i18n="Qualities")
+    .sl-weapontable
+        +repeating-section("weapons","weapon-row")
+
+.sl-spells.sl-panel.page__magic
+    h1.sl-panel__header(data-i18n="Spells & Prayers")
+    //- Lore filter and sort for long spell lists (spell test, 25 Dec).
+    .sl-spelltools
+        span.sl-spelltools__label(data-i18n="Show lore")
+        select.sl-spelltools__select(name="attr_spell_filter")
+            option(value="", data-i18n="All")
+            each lore in sl100Data.spell_lores
+                option(value=lore)= lore
+            option(value="Prayer", data-i18n="Blessings & Miracles")
+        button.sl-spelltools__button(type="action", name="act_sortspells", data-i18n="Sort by lore") Sort by lore
+    //- Priests: the Bless (Deity) talent gives all six Blessings of the cult (p220).
+    .sl-spelltools
+        span.sl-spelltools__label(data-i18n="Cult")
+        select.sl-spelltools__select(name="attr_cult")
+            option(value="", data-i18n="Choose…")
+            each deity in sl100Data.deities
+                option(value=deity)= deity
+        button.sl-spelltools__button(type="action", name="act_addblessings", data-i18n="Add cult Blessings") Add cult Blessings
+    .sl-spelltools__help(data-i18n="cult-blessings-help") A second god? Choose that cult and press Add cult Blessings again: it adds the Blessings you don't already have.
+    //- Magic notice (2.10.0): records combinations the core rules don't allow
+    //- (Bless with Arcane Magic, two lores, two gods). It never blocks anything:
+    //- long campaigns make exceptions, and they are the GM's call.
+    input.sl-magicnotice__flag(name="attr_magic_notice_hide", type="hidden", value="0")
+    input.sl-magicnotice__flag--text(name="attr_magic_notice", type="hidden", value="")
+    .sl-magicnotice
+        span.sl-magicnotice__title(data-i18n="Outside the core rules (GM's call)") Outside the core rules (GM's call)
+        span.sl-magicnotice__text(name="attr_magic_notice")
+        label.sl-magicnotice__hide
+            input(name="attr_magic_notice_hide", type="checkbox", value="1")
+            span(data-i18n="GM approved: hide this") GM approved: hide this
+    .sl-spelltable
+        .sl-spelltable__row--head
+            .sl-spelltable__cell(data-i18n="Name")
+            .sl-spelltable__cell(data-i18n="School / Deity")
+            .sl-spelltable__cell(data-i18n="Total")
+            .sl-spelltable__cell(data-i18n="CN")
+            .sl-spelltable__cell(data-i18n="Range")
+            .sl-spelltable__cell(data-i18n="Target")
+            .sl-spelltable__cell--last(data-i18n="Duration")
+    .sl-spelltable
+        +repeating-section("spells","spell-row")
+    .sl-spell__sin
+        +generic-field({name:"Sin", attr:"sin"}, "number", "1-1")
+
+.sl-careers.page__advances--grid
+    .sl-panel
+        input(name="attr_control_hide--characteristics", type="hidden")
+        h1.sl-panel__header(data-i18n="Careers")
+        .sl-careertable__row--head
+            .sl-careertable__cell(data-i18n="Career")
+            .sl-careertable__cell(data-i18n="Level")
+            .sl-careertable__cell(data-i18n="Status")
+            .sl-careertable__cell--last(data-i18n="Advances")
+        +repeating-section("careers","careers-row")
+        //- Career Advancement Tracker (p196): tick a box for each Talent, Skill
+        //- Advance or Characteristic Advance bought, or Trapping of the next level
+        //- gained. 10 boxes to reach level 2, 12 more for level 3, 14 more for
+        //- level 4; then the Advance Career Endeavour (100 XP). One radio track like
+        //- the Corruption skulls (career_ticks, 0-36); each row ends in a skull.
+        .sl-careertrack
+            .sl-careertrack__title(data-i18n="Career Advancement Tracker")
+            .sl-skulls.sl-skulls--career
+                input.sl-skulls__radio(type="radio" name="attr_career_ticks" value=0 checked)
+                span.sl-skulls__skull.sl-skulls__skull--clear &times;
+                - const rows = [[1, 10, 2], [11, 22, 3], [23, 36, 4]];
+                each row in rows
+                    - for (let n = row[0]; n <= row[1]; n++)
+                        input.sl-skulls__radio(type="radio" name="attr_career_ticks" value=n)
+                        if n === row[1]
+                            span.sl-skulls__skull.sl-skulls__skull--level !{`&#9760;${row[2]}`}
+                        else
+                            span.sl-skulls__skull.sl-skulls__skull--box &#9632;
+                    if row[1] !== 36
+                        span.sl-skulls__break
+            .sl-careertrack__help(data-i18n="Tick a box for each Talent, Skill or Characteristic Advance bought, or Trapping of the next level gained. 10 to reach level 2, 12 more for level 3, 14 more for level 4; then Advance Career (100 XP, p196).")
+        //- Diagnostic: the sheet scripts replace this text when they load.
+        .sl-workerstatus
+            input(name="attr_worker_status", type="hidden", value="Sheet scripts have not run on this character.")
+            span(name="attr_worker_status")
+
+    .sl-panel
+        input(name="attr_control_hide--characteristics", type="hidden")
+        h1.sl-panel__header(data-i18n="Species")
+        +species("spells","spell-row")
+
+    //- Granted skills and talents: anything a talent, species, career or the GM
+    //- grants outside the normal lists. A granted skill counts as a career skill
+    //- in every career; skills granted by a talent cost 5 XP less per Advance.
+    .sl-panel.sl-grants
+        h1.sl-panel__header(data-i18n="Granted Skills & Talents")
+        p.sl-reminder(data-i18n="A granted skill counts as a career skill in every career: enter its Advances here. Granted talents add their Advances as free ranks. Talents such as Artistic, Craftsman and Seasoned Traveller add their row by themselves.")
+        p.sl-reminder(data-i18n="grants-bought-help") Bought outside career (p44, p201): a skill's Advances cost double XP, a talent costs its normal 100 XP per rank. The tutor's fee is not counted: note it in Reason. Gifts and GM awards stay free.
+        .sl-granttable__row--head
+            .sl-granttable__cell(data-i18n="Type")
+            .sl-granttable__cell(data-i18n="Name")
+            .sl-granttable__cell(data-i18n="Granted by")
+            .sl-granttable__cell(data-i18n="Reason")
+            .sl-granttable__cell(data-i18n="Adv.")
+            .sl-granttable__cell--last(data-i18n="XP −")
+        +repeating-section("grants","grant-row")
+
+
+.sl-experience--alt.page__advances--flex
+
+    //- Character creation helper (5e Character Creation): characteristics are
+    //- 2d10 + the species base, and accepting the rolls in order earns Fate
+    //- and Fortune rather than XP.
+    .sl-panel.sl-creation
+        h1.sl-panel__header(data-i18n="Character Creation")
+        input(name="attr_creation_method", type="hidden", value="")
+        input(name="attr_creation_xp", type="hidden", value="0")
+        label.sl-creation__row
+            input(name="attr_creation_accept_species", type="checkbox", value="1")
+            span.sl-creation__label(data-i18n="Kept the first species roll (+1 Fortune)")
+        label.sl-creation__row
+            input(name="attr_creation_accept_all", type="checkbox", value="1")
+            span.sl-creation__label(data-i18n="Kept the first species, career and characteristics rolls (+1 Fate)")
+        .sl-creation__body
+            p.sl-creation__help(data-i18n="Roll 2d10 for each Characteristic and enter it in the Initial column of the Characteristics table (Main tab); the species base is added in the next column. Then add up to 6 points in total to the three level 1 characteristics of your career, straight into their Initial value (not Advances). Species skills: one Advance (+5) in five of them, languages at +30. Career skills: 8 Advances (+5 each, 40 points) in the Initial column of your first career, none above +15.")
+            .sl-creation__status
+                span(name="attr_creation_status")
+            .sl-creation__warning
+                span(name="attr_creation_warning")
+
+    input(name="attr_advances_changed", type="hidden")
+    .sl-panel.sl-advancenotify
+        span.sl-advancenotify__message(data-i18n="This sheet has pending advance changes. Click below to save these changes.")
+        button.sl-advancenotify__button(data-i18n="Update", name="act_update_advances", type="action") 
+            
+    .sl-panel
+        h1.sl-panel__header(data-i18n="Experience")
+        each field in experience 
+            +generic-display(field, "text", "2-1")
+
+    .sl-panel.sl-panel--awards.page__advances
+        h1.sl-panel__header(data-i18n="Experience Awards")
+        .sl-experiencetable__row--head
+            .sl-experiencetable__cell(data-i18n="Source")
+            .sl-experiencetable__cell--last(data-i18n="XP")
+        +repeating-section("experience","experience-row")
+        .sl-panel__footer.sl-controls
+            .sl-controls__button
+                button(data-i18n="Consolidate Rewards", name="act_combinexp", type="action") 
+        h1.sl-panel__header(data-i18n="Experience Spends")
+        //- Career steps (2.10.1): writes an ordinary Experience Spends line, which can be
+        //- edited or deleted. Nothing is checked or required first: the tracker
+        //- boxes, the XP and the roleplay of a career change are the table's business.
+        .sl-careerstep
+            select.sl-careerstep__select(name="attr_careerstep_type")
+                option(value="advance", data-i18n="Advance Career (100 XP, p196)") Advance Career (100 XP, p196)
+                option(value="same", data-i18n="Change Career, same Class (100 XP, p197)") Change Career, same Class (100 XP, p197)
+                option(value="class", data-i18n="Change Career, new Class (200 XP, p197)") Change Career, new Class (200 XP, p197)
+            input.sl-careerstep__note(name="attr_careerstep_note", type="text", data-i18n-placeholder="To what, and how (sponsor, trainer, guild...)")
+            button.sl-careerstep__button(name="act_logcareerstep", type="action", data-i18n="Log XP spend") Log XP spend
+        .sl-experiencetable__row--head
+            .sl-experiencetable__cell(data-i18n="Use")
+            .sl-experiencetable__cell--last(data-i18n="XP")
+        +repeating-section("experiencespent","experience-row")
+
+include settings.pug

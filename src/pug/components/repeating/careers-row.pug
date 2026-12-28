@@ -1,0 +1,169 @@
+mixin career-level(level, first)
+    .sl-settings__titlewrap
+        .sl-settings__controlwrap
+            input(name=`attr_career_level_current`, type="hidden", value="1")
+            button(data-i18n="Switch", name=`act_newcareerlevel-${level}`, type="action")
+            span(data-i18n="Current" class=`sl-current_level--${level}`) 
+        h2(data-i18n=`Level ${level}`) 
+
+    //- Career Advancement Tracker (5e p196): boxes ticked for this career against 10 / 22 / 36.
+    .sl-levelcheck
+        input.sl-levelcheck__flag(name=`attr_career_level${level}_complete`, type="hidden", value="0")
+        span.sl-levelcheck__text(name=`attr_career_level${level}_check`)
+        input(name=`attr_career_level${level}_check`, type="hidden", value="Level check has not run yet.")
+
+    .sl-settings__row--invert
+        .sl-settings__label(data-i18n=`Name`)
+        input.sl-settings__input(name=`attr_career_level${level}_name`, type="text")
+
+    input.sl-levelcheck__flag(name=`attr_career_level${level}_complete`, type="hidden", value="0")
+    .sl-settings__row--invert.sl-levelcheck__statusrow
+        .sl-settings__label(data-i18n=`Status`) 
+        input.sl-settings__input(name=`attr_career_level${level}_status`, type="text")
+
+    .sl-settings__col
+        if (level === 1 && first === true)
+            .sl-settings__row--skillinit
+                .sl-settings__header(data-i18n="Skill Name")
+                .sl-settings__header(data-i18n="Initial")
+                .sl-settings__header(data-i18n="Advances")
+        else 
+            .sl-settings__row--skill
+                .sl-settings__header(data-i18n="Skill Name")
+                .sl-settings__header(data-i18n="Advances")
+            
+        //- Level 1: 10 career skills plus 2 empty slots for skills from special circumstances.
+        each skill in (level === 1 ? [1,2,3,4,5,6,7,8,9,10,11,12] : [1,2,3,4,5,6,7,8,9,10])
+
+            if (level === 1 && first === true)
+
+                .sl-settings__row--skillinit
+                    input.sl-settings__input(data-i18n-placeholder=`Skill ${skill}`, name=`attr_career_skill_${level}_${skill}_name`, type="text")
+                    input.sl-settings__input--init(name=`attr_career_skill_${level}_${skill}_init`, type="number")
+                    input.sl-settings__input(name=`attr_career_skill_${level}_${skill}_advances`, type="number")
+
+            else
+
+                .sl-settings__row--skill
+                    input.sl-settings__input(data-i18n-placeholder=`Skill ${skill}`, name=`attr_career_skill_${level}_${skill}_name`, type="text")
+                    input.sl-settings__input(name=`attr_career_skill_${level}_${skill}_advances`, type="number")
+
+    .sl-settings__col
+
+        if (level === 1 && first === true)
+            .sl-settings__row--talentinit
+                .sl-settings__header(data-i18n="Talent Name")
+                .sl-settings__header(data-i18n="Initial")
+                .sl-settings__header(data-i18n="Advances")
+        else 
+            .sl-settings__row--talent
+                .sl-settings__header(data-i18n="Talent Name")
+                .sl-settings__header(data-i18n="Advances")
+
+        each talent in [1,2,3,4,5]
+
+            if (level === 1 && first === true)
+
+                .sl-settings__row--talentinit
+                
+                    input.sl-settings__input(data-i18n-placeholder=`Talent ${talent}`, name=`attr_career_talent_${level}_${talent}_name`, type="text")
+                    input.sl-settings__input(name=`attr_career_talent_${level}_${talent}_init`, type="number")
+                    input.sl-settings__input(name=`attr_career_talent_${level}_${talent}_advances`, type="number")
+
+            else
+
+                .sl-settings__row--talent
+                
+                    input.sl-settings__input(data-i18n-placeholder=`Talent ${talent}`, name=`attr_career_talent_${level}_${talent}_name`, type="text")
+                    input.sl-settings__input(name=`attr_career_talent_${level}_${talent}_advances`, type="number")
+        
+        .sl-settings__row
+            .sl-settings__label--full(data-i18n=`Trappings`) 
+            textarea.sl-settings__textarea(name=`attr_career_${level}_trappings`)
+
+mixin careers-row
+    input(name=`attr_career_settings`, type="hidden", value=1)
+    input.sl-settings__input(name=`attr_career_first`, type="hidden")
+
+    .sl-careertable__row
+
+        .sl-careertable__cell--settingstoggle
+            +display-toggle(`career_settings`, true)
+
+        .sl-careertable__cell
+            span(name=`attr_career_name`)
+
+        .sl-careertable__cell
+            span(name=`attr_career_level`)
+
+        .sl-careertable__cell
+            //- Green, with "Level complete" under it, when the career's current level is complete.
+            input.sl-levelcheck__rowflag(name=`attr_career_rankup_flag`, type="hidden", value="0")
+            span.sl-levelcheck__status(name=`attr_career_status`)
+            input(name=`attr_career_status`, type="hidden")
+            span.sl-levelcheck__ready(name=`attr_career_rankup`)
+
+        .sl-careertable__cell--last
+            span(name=`attr_career_advances`)
+            
+        .sl-careertable__row.sl-settings.control__hide--career_settings
+        
+            .sl-settings__row--career_name
+                input.sl-settings__checkbox(name=`attr_career_current`, type="hidden")
+                .sl-settings__label(data-i18n=`Name`)
+                input.sl-settings__input(name=`attr_career_name`, type="text")
+
+            //- Career library (Careers page, generated): fills the name, levels,
+            //- skills, talents, trappings and in-career characteristics.
+            .sl-settings__row--span.sl-library
+                .sl-settings__label(data-i18n="Fill from career library")
+                select.sl-settings__select(name="attr_career_preset")
+                    option(value="", data-i18n="Choose…")
+                    each className in [...new Set(sl100Data.careers.map(c => c.class))]
+                        optgroup(label=className)
+                            each career in sl100Data.careers.filter(c => c.class === className)
+                                option(value=career.name, data-i18n=career.name)
+            p.sl-reminder(data-i18n="Choices such as Melee (Any One) or Language (Classical, Guilder, or Thieves Tongue) stay as written: edit the skill to the one you take, e.g. Melee (Polearm), before clicking Update. Level 1 has two empty skill slots (11 and 12) for skills from special circumstances.")
+
+            p.sl-reminder(data-i18n="Advances are points: one Advance (+5) = 5. Single +1 Advances (optional rule, p364) are fine: enter 1.")
+
+            .sl-settings__row--span
+                .sl-settings__label--full(data-i18n=`Notes`) 
+                textarea.sl-settings__textarea(name=`attr_career_notes`)
+
+            .sl-settings__row
+                .sl-settings__label(data-i18n="Trappings bought (tracker boxes)")
+                input.sl-settings__input(name="attr_career_trapping_boxes", type="number", value="0")
+            .sl-settings__row--span
+                span.sl-tbd(name="attr_career_creation_check")
+
+            h2(data-i18n="Characteristic Advances")
+
+            .sl-settings__row--characteristics
+                    
+                //- No creation "Initial" column for characteristics: in 5e (p38) the
+                //- creation points go into the characteristic's Initial value and are
+                //- not Advances, so they must not change later XP costs.
+                .sl-settings__item
+                    .sl_settings__title
+                    .sl_settings__title(data-i18n="Advances")
+        
+                each characteristic in characteristics
+                    -
+                        const attr = characteristic.name.toLowerCase().replace(/ /g,"_");
+                    
+                    .sl-settings__item
+                        input(name=`attr_career_${attr}`, type="hidden")
+                        label.sl-settings__label
+                            input.sl-settings__checkbox(name=`attr_career_${attr}`, type="checkbox")
+                            span(data-i18n=characteristic.abbreviation)
+                        div.sl-career__characteristic
+                            input.sl-settings__input(name=`attr_career_${attr}_advances`, type="number")
+
+            
+            .sl-settings__row--span(class=`sl-career__row--first`)
+                +career-level(1, true)
+                
+            each level in [1,2,3,4]
+                .sl-settings__row--span(class=`sl-career__row--${level}`)
+                    +career-level(level)

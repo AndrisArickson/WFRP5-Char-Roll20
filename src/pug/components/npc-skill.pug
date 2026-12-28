@@ -1,0 +1,26 @@
+mixin npc-skill(skill)
+    - 
+        const {name, characteristic, type, grouped, specialisations, forced} = skill;
+        const attr = skillAttr(skill);
+        const char_attr = characteristic.toLowerCase().replace(/ /g, "_");
+
+    if (grouped !== true)
+
+        input(name=`attr_${attr}`, type="hidden")    
+        button.sl-npcskill(name=`act_t5_${test5eKey(attr)}`, type="action")
+
+            .sl-npcskill__title(data-i18n=name)
+
+            .sl-npcskill__value
+                span(name=`attr_${attr}`)
+
+    //- Specialisations (Melee (Basic), Ranged (Bow) ...) show when they have a
+    //- value, like the other skills (retest 11: they were missing).
+    if (specialisations)
+        each specialisation in specialisations.filter(spec => spec !== "Custom")
+            - const spec_attr = specAttr(specialisation);
+            input(name=`attr_${spec_attr}`, type="hidden")
+            button.sl-npcskill(name=`act_t5_${test5eKey(spec_attr)}`, type="action")
+                .sl-npcskill__title(data-i18n=`${name} (${specialisation})`)
+                .sl-npcskill__value
+                    span(name=`attr_${spec_attr}`)

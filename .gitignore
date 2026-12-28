@@ -1,0 +1,7 @@
+.DS_Store
+node_modules
+screenshots
+
+# Rules text extracted from your own copy of the rulebook. Never commit it.
+build/
+*.pdf

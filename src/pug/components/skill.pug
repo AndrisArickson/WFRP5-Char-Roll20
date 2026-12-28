@@ -1,0 +1,47 @@
+mixin skill(skill)
+    - 
+        const {name, characteristic, type, grouped, specialisations, forced} = skill;
+        const attr = skillAttr(skill);
+        const classn = (attr === "evaluate") ? "eva1uate" : attr; // Roll20 hates the word "evaluate" in stylesheets.
+        const char_attr = characteristic.toLowerCase().replace(/ /g, "_");
+    .sl-skillwrapper    
+        input(name=`attr_${attr}_settings`, type="hidden")
+        .sl-skilltable__row        
+            input(name=`attr_${attr}_characteristic`, type="hidden", value=char_attr)
+
+            .sl-skilltable__cell--settingstoggle
+                +display-toggle(`${attr}_settings`)
+
+            .sl-skilltable__cell
+                button(data-i18n=name, name=`act_t5_${test5eKey(attr)}`, type="action")
+
+            .sl-skilltable__cell
+                +characteristic-select(characteristic,`${attr}_characteristic`, true)
+
+            each char in characteristics
+                - const c_attr = char.name.toLowerCase().replace(/ /g, "_");
+                .sl-skilltable__cell(class=`control__hide--${c_attr}`)
+                    span.display(name=`attr_${c_attr}`)
+
+            .sl-skilltable__cell
+                input(name=`attr_${attr}_advances`, type="hidden", value="0")
+                span.display(name=`attr_${attr}_advances`)
+
+            .sl-skilltable__cell--last.sl-skilltable__cell--highlight
+                input(name=`attr_${attr}`, type="hidden", value="0")
+                span.display(name=`attr_${attr}`)
+
+            .sl-skilltable_row.sl-settings(class=`control__hide--${classn}_settings`)
+                    
+                .sl-settings__row
+                    .sl-settings__label(data-i18n=`Modifier`) 
+                    span.display(name=`attr_${attr}_modifier`)
+                    input(name=`attr_${attr}_modifier`, type="hidden", value="0")
+                    
+                .sl-settings__row
+                    .sl-settings__label(data-i18n=`Bonus`) 
+                    input.sl-settings__input(name=`attr_${attr}_bonus`, type="text")
+            
+                .sl-settings__row--span
+                    .sl-settings__label(data-i18n=`Roll Notes`) 
+                    input.sl-settings__input(name=`attr_${attr}_notes`, type="text") 

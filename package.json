@@ -1,0 +1,25 @@
+{
+  "name": "wfrp5-character-sheet",
+  "version": "1.0.0",
+  "description": "Unofficial Roll20 character sheet for Warhammer Fantasy Roleplay 5th Edition. Layout and engine adapted from the Warhammer Fantasy Roleplay 4e Official sheet.",
+  "private": true,
+  "dependencies": {
+    "npm-run-all": "^4.1.5",
+    "pug": "^3.0.0",
+    "pug-cli": "^1.0.0-alpha6",
+    "sass": "^1.32.7"
+  },
+  "scripts": {
+    "build": "npm-run-all build:sass build:pug check check:private",
+    "build:sass": "sass src/scss/sl100.scss sl100.css --no-source-map --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions",
+    "build:pug": "pug src/pug/sl100.pug --out . -P && node scripts/postbuild.js",
+    "check": "node scripts/check.js",
+    "start": "npm-run-all --parallel watch:sass watch:pug",
+    "watch:sass": "sass src/scss/sl100.scss sl100.css --no-source-map --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions --watch",
+    "watch:pug": "pug src/pug/sl100.pug --out . -P -w",
+    "gen": "node scripts/gen-data.js",
+    "i18n": "node scripts/sync-translations.js",
+    "check:private": "node scripts/check-private.js"
+  },
+  "license": "MIT"
+}
