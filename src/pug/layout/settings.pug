@@ -43,24 +43,10 @@
 
         .sl-settingstable
 
-            .sl-settingstable__row
-                .sl-settingstable__label(data-i18n="Query Difficulty")
-                select.sl-settingstable__select(name="attr_setting_diff_option")
-                    option(data-i18n="On", value="1", selected)
-                    option(data-i18n="Off", value="2")
-
-            .sl-settingstable__row
-                .sl-settingstable__label(data-i18n="Query Additional Bonuses")
-                select.sl-settingstable__select(name="attr_setting_bonus_option")
-                    option(data-i18n="On", value="1", selected)
-                    option(data-i18n="Off", value="2")
-
-            .sl-settingstable__row
-                .sl-settingstable__label(data-i18n="Automatic Success & Failure")
-                select.sl-settingstable__select(name="attr_setting_crit_option")
-                    option(data-i18n="Default", value="1", selected)
-                    option(value="2") 01/96-100
-                    option(value="3") 01/100
+            //- Query Difficulty, Query Additional Bonuses and Automatic Success & Failure
+            //- were 4e options. Every 5e test asks Difficulty, Advantage and an SL modifier,
+            //- and uses 01-05 / 96-00 (pp130-131), so they were removed in 2.10.4.
+            p.sl-reminder(data-i18n="settings-5e-rolls") Every test asks for Difficulty, Advantage and any other SL modifier, and 01-05 always succeeds, 96-00 always fails (pp130-131).
 
             .sl-settingstable__row
                 .sl-settingstable__label(data-i18n="Initiative")

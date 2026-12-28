@@ -1,6 +1,6 @@
 # WFRP 5e Roll20 sheet: user guide
 
-**Current as of: 28 December 2026. Sheet version 2.10.3.**
+**Current as of: 28 December 2026. Sheet version 2.10.4.**
 
 This is an unofficial, fan-made character sheet. Roll20 changes its site from time to time. If anything here
 no longer matches what you see, check the date above and read [State of play](#state-of-play-and-known-risks)
@@ -45,7 +45,7 @@ You need to be the game's creator, with Pro.
    own sheet list.
 6. Press **Save Changes**. Roll20 should say "Your changes were saved successfully."
 7. Open the game. Open a character, or make one. On the **Advances** tab, the Careers panel ends with a line
-   that should say **"Sheet scripts running (version 2.10.3)."** If it says the scripts have not run, close the character and open it
+   that should say **"Sheet scripts running (version 2.10.4)."** If it says the scripts have not run, close the character and open it
    again once.
 
 **Check the paste:** the HTML file is about 1.17 million characters. A paste that stops early leaves a sheet
@@ -75,7 +75,7 @@ The tab bar sits under the header: **Main**, **Combat**, **Magic** and **Advance
 | **Combat** | A Controls row (Initiative, Dodge, Endurance, Intuition, Perception, Cool), Advantage and Wounds, Critical Wounds, Armour and Armour Points, Weapons (click a weapon to attack), Trappings, Encumbrance and Wealth. |
 | **Magic** | Spells & Prayers in one list, with a lore filter, **Sort by lore**, and a **Cult** box with **Add cult Blessings**. Sin is at the bottom. The **"Outside the core rules (GM's call)"** box appears here only when it applies. |
 | **Advances** | Careers (with the Career Advancement Tracker under them), Species (with the regional species), Granted Skills & Talents, Character Creation help, Experience, Experience Awards and Experience Spends (with the career step logger). |
-| **Settings** (gear) | General settings, Roll Options, Combat Options, Custom Modifiers, and the **NPC** tick. |
+| **Settings** (gear) | General settings, Roll Options (Initiative, Whisper to GM), Combat Options, Custom Modifiers, and the **NPC** tick. |
 
 **Row settings:** most list rows (talents, weapons, spells, careers) have a small gear or toggle at the left.
 It opens the row's settings, which include the libraries:

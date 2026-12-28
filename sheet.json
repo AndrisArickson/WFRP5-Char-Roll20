@@ -22,66 +22,15 @@
       "type": "select",
       "options": [
         "Off|1",
-        "On|0"
+        "On|2"
       ],
       "optiontranslationkeys": [
-        "On",
-        "Off"
+        "Off",
+        "On"
       ],
       "default": "Off|1",
       "description": "All sheet rolls are sent to all players in chat by default. If enabled, rolls from this sheet will be visible only to the GM.",
       "descriptiontranslationkey": "settings_whisper_desc"
-    },
-    {
-      "attribute": "setting_diff_option",
-      "displayname": "Query Difficulty",
-      "displaytranslationkey": "settings_difficulty",
-      "type": "select",
-      "options": [
-        "On|0",
-        "Off|1"
-      ],
-      "optiontranslationkeys": [
-        "On",
-        "Off"
-      ],
-      "default": "On",
-      "description": "This will enable or disable the difficulty query window when rolls are made. When off, all rolls are made at the base target number.",
-      "descriptiontranslationkey": "settings_difficulty_desc"
-    },
-    {
-      "attribute": "setting_bonus_option",
-      "displayname": "Query Bonuses",
-      "displaytranslationkey": "settings_bonuses",
-      "type": "select",
-      "options": [
-        "On|0",
-        "Off|1"
-      ],
-      "optiontranslationkeys": [
-        "On",
-        "Off"
-      ],
-      "default": "On",
-      "description": "This will enable or disable the additional bonus and SL bonus windows when rolls are made.",
-      "descriptiontranslationkey": "settings_bonuses_desc"
-    },
-    {
-      "attribute": "setting_crit_option",
-      "displayname": "Automatic Success & Failure",
-      "displaytranslationkey": "settings_auto",
-      "type": "select",
-      "options": [
-        "Default|1",
-        "01/96-100|2",
-        "01/100|3"
-      ],
-      "optiontranslationkeys": [
-        "Default"
-      ],
-      "default": "Default",
-      "description": "This will change the boundaries for automatic success and failure on a roll. The default boundaries set the automatic success point at 01-05 and 96-100.",
-      "descriptiontranslationkey": "settings_auto_desc"
     },
     {
       "attribute": "setting_init_option",

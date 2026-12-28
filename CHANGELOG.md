@@ -3,6 +3,19 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
+## 2.10.4 (28 Dec 2026), awaiting Roll20 test
+From a code review of 2.10.2:
+- **Magic notice:**
+  - Channelling now counts from the Channelling skill rows (it read an attribute that doesn't exist);
+  - talents given in Granted Skills & Talents count too;
+  - "GM approved: hide this" covers only the notice the GM saw: a different notice shows again.
+- **XP:** species talents count as free ranks in the XP sum (no total changes, as talents cost a flat 100 XP),
+  and the XP recalculations now run after their values are saved.
+- **Settings:**
+  - "Whisper Rolls to GM: On" in the game's default settings now really whispers;
+  - removed the 4e options Query Difficulty, Query Additional Bonuses and Automatic Success & Failure, which
+    no 5e test used.
+
 ## 2.10.3 (28 Dec 2026), awaiting Roll20 test
 - **Fix:** opening a character before Roll20 had loaded its data could create duplicate
   `corruption_threshold` and `corruption_over` attributes. The values are refreshed on open only once the
@@ -21,7 +34,8 @@ Fixes from the 2.10.1 test pass:
 
 ## 2.10.1 (28 Dec 2026), tested (two fixes in 2.10.2)
 - **Granted Skills & Talents:** new "Bought outside career" source. A skill's Advances cost double XP (p44);
-  a talent costs 100 XP per rank (Unusual Learning, p201). Gifts and GM awards stay free.
+  a talent costs 100 XP per rank (Unusual Learning, p201). (Other granted skills cost career XP; a free
+  source came in 2.10.2.)
 - **Experience Spends:** a career step logger for Advance Career (100 XP, p196) and Change Career (100 XP in
   your Class, 200 XP to another, p197). It adds an editable line and requires nothing first.
 - **Fix:** granted rows' source was ignored when working out XP.

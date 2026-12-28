@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.3",
+        sheet_version: "2.10.4",
 
         characteristics: [
             "weapon_skill",
@@ -1527,7 +1527,7 @@ const slModule = ( () => {
 
             updateAttrs[`${repeating_id}_career_advances`] = (abs_total > 0) ? abs_total : "";
 
-            setAttrs(updateAttrs, recalculateSpentXP());
+            setAttrs(updateAttrs, recalculateSpentXP);
         });
     }
 
@@ -1736,9 +1736,12 @@ const slModule = ( () => {
                 for (let i = 1; i <= 10; i++) {
                     const talent = values[`species_talent_${i}_name`];
 
+                    // Species talents are free ranks. Talents cost a flat 100 XP a rank,
+                    // so this changes no total today, but keeps free ranks counted.
+                    if (!talent) continue;
                     const value_free = parseInt(values[`species_talent_${i}_advances`]) || 0;
-                    const current_free = talent_advances_free.get(talent) || 0;
-                    const total_free = current_free + value_free;
+                    talent_advances_free.set(talent, (talent_advances_free.get(talent) || 0) + value_free);
+                    if (!talent_advances.has(talent)) talent_advances.set(talent, 0);
                 }
 
                 // Granted Skills & Talents: skill Advances are paid like career
@@ -1802,7 +1805,7 @@ const slModule = ( () => {
     
                 updateAttrs[`spent_xp`] = xp;
     
-                setAttrs(updateAttrs, recalculateCurrentXP());
+                setAttrs(updateAttrs, recalculateCurrentXP);
 
             });
 
@@ -1826,7 +1829,7 @@ const slModule = ( () => {
                 const int_values = Object.values(values).map(item => parseInt(item) || 0).filter(item => item > 0);
                 const total_xp = int_values.reduce((a,b) => a+b, 0);
 
-                setAttrs({total_xp: total_xp}, recalculateCurrentXP());
+                setAttrs({total_xp: total_xp}, recalculateCurrentXP);
             });
         });
     }
@@ -2546,23 +2549,34 @@ const slModule = ( () => {
     // Magic Resistance; one Arcane Lore, plus one Dark Lore with GM permission.
     // Long campaigns make exceptions, so this only records them for the GM.
     const DARK_LORES = ["daemonology", "necromancy"];
+    // Talent names come from the Talents list, the species talents and talent rows
+    // in Granted Skills & Talents (gifts). Channelling counts when any
+    // repeating_channelling row has Advances. A notice the GM approved stays hidden
+    // until the text changes; then it shows again (magic_notice_approved).
     const checkMagicRules = () => {
-        getSectionIDs("talent", ids => {
-            const attrs = ["channelling_advances", "magic_notice"];
-            ids.forEach(id => attrs.push(`repeating_talent_${id}_talent_name`));
+        getSectionIDs("talent", talentIds => getSectionIDs("grants", grantIds => getSectionIDs("channelling", channelIds => {
+            const attrs = ["magic_notice", "magic_notice_hide", "magic_notice_approved"];
+            talentIds.forEach(id => attrs.push(`repeating_talent_${id}_talent_name`));
+            grantIds.forEach(id => attrs.push(`repeating_grants_${id}_grant_type`, `repeating_grants_${id}_grant_name`));
+            channelIds.forEach(id => attrs.push(`repeating_channelling_${id}_specialisation_advances`));
             for (let i = 1; i <= 10; i++) attrs.push(`species_talent_${i}_name`);
             getAttrs(attrs, values => {
-                const names = attrs.filter(a => /talent_name$|^species_talent_\d+_name$/.test(a)).map(a => (values[a] || "").trim()).filter(Boolean);
+                const names = [
+                    ...talentIds.map(id => values[`repeating_talent_${id}_talent_name`]),
+                    ...grantIds.filter(id => values[`repeating_grants_${id}_grant_type`] === "talent").map(id => values[`repeating_grants_${id}_grant_name`]),
+                    ...[...Array(10).keys()].map(i => values[`species_talent_${i + 1}_name`])
+                ].map(n => (n || "").trim()).filter(Boolean);
+                const channelling = channelIds.reduce((sum, id) => sum + (parseInt(values[`repeating_channelling_${id}_specialisation_advances`]) || 0), 0);
                 const held = (base) => names.filter(n => talentBase(n) === base);
                 const spec = (n) => ((n.match(/\(([^)]*)\)/) || [])[1] || "").trim();
                 const bless = held("bless"), invoke = held("invoke");
                 const divine = [...bless, ...invoke];
                 const arcaneTalents = [...held("arcane magic"), ...held("chaos magic"), ...held("petty magic"), ...held("witch!"), ...held("magic resistance")];
-                if ((parseInt(values.channelling_advances) || 0) > 0) arcaneTalents.push(t("Channelling Advances", "Channelling Advances"));
+                if (channelling > 0) arcaneTalents.push(t("Channelling Advances", "Channelling Advances"));
                 const notes = [];
                 const distinct = (list) => [...new Set(list.map(n => spec(n).toLowerCase()).filter(Boolean))];
-                if (distinct(bless).length > 1) notes.push(`${t("More than one Bless", "More than one Bless")}: ${bless.join(", ")}.`);
-                if (distinct(invoke).length > 1) notes.push(`${t("More than one Invoke", "More than one Invoke")}: ${invoke.join(", ")}.`);
+                if (distinct(bless).length > 1) notes.push(`${t("More than one Bless", "More than one Bless")}: ${[...new Set(bless)].join(", ")}.`);
+                if (distinct(invoke).length > 1) notes.push(`${t("More than one Invoke", "More than one Invoke")}: ${[...new Set(invoke)].join(", ")}.`);
                 if (divine.length && arcaneTalents.length) notes.push(`${[...new Set(divine)].join(", ")} ${t("with", "with")} ${[...new Set(arcaneTalents)].join(", ")}: ${t("the core rules keep these apart.", "the core rules keep these apart.")}`);
                 const lores = distinct(held("arcane magic"));
                 const plain = lores.filter(l => !DARK_LORES.some(d => l.includes(d)));
@@ -2571,9 +2585,21 @@ const slModule = ( () => {
                 if (dark.length > 1) notes.push(`${t("More than one Dark Lore", "More than one Dark Lore")}: ${dark.join(", ")}.`);
                 else if (dark.length === 1 && plain.length) notes.push(`${t("A Dark Lore with an Arcane Lore needs the GM's permission", "A Dark Lore with an Arcane Lore needs the GM's permission")}: ${[...plain, ...dark].join(", ")}.`);
                 const text = notes.join(" ");
-                if ((values.magic_notice || "") !== text) setAttrs({magic_notice: text}, {silent: true});
+                const update = {};
+                if ((values.magic_notice || "") !== text) update.magic_notice = text;
+                // A new, different notice is not covered by the GM's earlier approval.
+                if (text && values.magic_notice_hide === "1" && text !== (values.magic_notice_approved || "")) {
+                    update.magic_notice_hide = "0";
+                    update.magic_notice_approved = "";
+                }
+                if (Object.keys(update).length) setAttrs(update, {silent: true});
             });
-        });
+        })));
+    };
+
+    // Ticking "GM approved: hide this" records the notice the GM saw.
+    const approveMagicNotice = (value) => {
+        getAttrs(["magic_notice"], values => setAttrs({magic_notice_approved: value === "1" ? (values.magic_notice || "") : ""}, {silent: true}));
     };
 
     // Career step logger (Advances tab): adds an Experience Spends line for Advance
@@ -3139,6 +3165,7 @@ const slModule = ( () => {
         fillPrayer: fillPrayer,
         addCultBlessings: addCultBlessings,
         checkMagicRules: checkMagicRules,
+        approveMagicNotice: approveMagicNotice,
         logCareerStep: logCareerStep,
         isPrayerType: isPrayerType,
         fillSpell: fillSpell,
@@ -3249,7 +3276,8 @@ on(`sheet:opened`, eventInfo => {
         slModule.checkMagicRules();
     });
 });
-on(`change:repeating_talent:talent_name remove:repeating_talent change:channelling_advances ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name`).join(" ")}`, () => slModule.checkMagicRules());
+on(`change:magic_notice_hide`, eventInfo => { if (eventInfo.sourceType === "player") slModule.approveMagicNotice(eventInfo.newValue); });
+on(`change:repeating_talent:talent_name remove:repeating_talent change:repeating_channelling:specialisation_advances remove:repeating_channelling change:repeating_grants:grant_name change:repeating_grants:grant_type remove:repeating_grants ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name`).join(" ")}`, () => slModule.checkMagicRules());
 on(`change:willpower_bonus change:toughness_bonus change:corruption_points`, () => slModule.updateCorruptionThreshold());
 // A character with no sheet_version (new, or one whose version never got saved)
 // is brought up to date on its first player change, when its data has loaded.
