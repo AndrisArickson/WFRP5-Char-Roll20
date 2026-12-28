@@ -3,7 +3,11 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
-## 2.10.9 (28 Dec 2026), awaiting Roll20 test
+## 2.10.10 (28 Dec 2026), awaiting Roll20 test
+- The Non-Career Advances help line and Cost options show their text, not their translation keys (retest 19).
+  The build now fails if a translation key has no text yet.
+
+## 2.10.9 (28 Dec 2026), tested in retest 19 (label fix in 2.10.10)
 - **Non-Career Advances (Settings) have a Cost choice.** Each characteristic and each skill row can be **Free** (the
   default, for a GM award or gift: nothing changes unless it's set), **Career cost**, or **Double (p44)**, the
   book's non-career price. Paid Advances sit on top of any career Advances in the same characteristic or skill.

@@ -137,6 +137,10 @@ const missing = [...used].filter(key => !(key in translation));
     if (stale.length) errors.push(`sl100-data.js is out of date with data/talent-rules.json (run npm run gen): ${stale.join(", ")}`);
 }
 if (missing.length) errors.push(`translation.json is missing ${missing.length} key(s): ${missing.join(" | ")}`);
+// A lowercase slug key ("noncareer-cost-free") is a placeholder for text: if its text is still the key, the
+// sheet shows the key (retest 19). sync-translations adds new keys that way, so fill them in.
+const unfilled = Object.entries(translation).filter(([k, v]) => /^[a-z0-9]+(-[a-z0-9]+)+$/.test(k) && k === v).map(([k]) => k);
+if (unfilled.length) errors.push(`translation.json has ${unfilled.length} key(s) with no text yet: ${unfilled.join(" | ")}`);
 const unused = Object.keys(translation).filter(key => !used.has(key));
 if (unused.length) warnings.push(`translation.json has ${unused.length} unused key(s): ${unused.join(" | ")}`);
 
