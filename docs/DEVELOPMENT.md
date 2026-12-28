@@ -89,7 +89,11 @@ Other commands:
 4. Update the date and version at the top of `docs/USER-GUIDE.md` and in README's State of play box.
 5. Test in a Roll20 game: install, open each character once (the version line updates), then try what
    changed. Note the result in the changelog.
-6. Tag the release: `git tag v2.10.1 && git push --tags`.
+6. Tag the release: `git tag vX.Y.Z && git push --tags`. For a release for play, also publish it on GitHub
+   with the three built files attached:
+   `gh release create vX.Y.Z --verify-tag --notes-file <notes> sl100.html sl100.css translation.json`.
+   Commit only docs after that, or rebuild and commit the sheet files with the next version: a rebuild
+   changes the build timestamps.
 
 ## Testing without Roll20
 
