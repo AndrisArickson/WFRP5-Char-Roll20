@@ -74,6 +74,9 @@ Other commands:
 - **Button names:**
   - characteristic and skill buttons are `act_t5_<attr>`, with `-` written as `__`;
   - repeating skill rows use `act_t5spec`, NPC extra skills `act_t5npcskill`, and attacks `act_attack5e`.
+- **Lazy loading:** on the current tabletop a sheet can open before its attributes load. Don't `setAttrs` on
+  `sheet:opened` unless `sheet_version` reads back non-empty, and write derived values only when they change.
+  A write to an unloaded sheet creates duplicate attributes.
 - **Hidden inputs that drive CSS** (`input ~ .row`) must come before the rows they control in the same
   parent.
 

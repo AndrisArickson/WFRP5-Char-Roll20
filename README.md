@@ -3,8 +3,8 @@
 A fan-made Roll20 character sheet for **Warhammer Fantasy Roleplay Fifth Edition**. Not an official
 Cubicle 7 or Games Workshop product.
 
-> **State of play, 28 December 2026: version 2.10.2.**
-> - Tested on the current Roll20 tabletop (the engine Roll20 called "Jumpgate"), in desktop Chrome.
+> **State of play, 28 December 2026: version 2.10.3.**
+> - Tested on the current Roll20 tabletop (the engine Roll20 called "Jumpgate"), in desktop Chrome 159.
 > - It is a **Custom legacy sheet** that uses sheet workers and custom roll parsing.
 > - It needs a **Roll20 Pro** account to install.
 > - Rules: the WFRP 5e core rulebook PDF of 27 October 2026.

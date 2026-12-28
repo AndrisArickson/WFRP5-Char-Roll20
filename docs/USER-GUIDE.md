@@ -1,6 +1,6 @@
 # WFRP 5e Roll20 sheet: user guide
 
-**Current as of: 28 December 2026. Sheet version 2.10.2.**
+**Current as of: 28 December 2026. Sheet version 2.10.3.**
 
 This is an unofficial, fan-made character sheet. Roll20 changes its site from time to time. If anything here
 no longer matches what you see, check the date above and read [State of play](#state-of-play-and-known-risks)
@@ -40,13 +40,12 @@ You need to be the game's creator, with Pro.
    - all of `sl100.html` into **HTML Layout**;
    - all of `sl100.css` into **CSS Styling**;
    - all of `translation.json` into **Translation**.
-5. **Legacy Sanitization:** the sheet is written as a legacy sheet (`"legacy": true` in `sheet.json`), and
-   its CSS writes out Roll20's `sheet-` class prefix. If your Game Settings show a **Legacy Sanitization**
-   box, tick it. That's the setting this sheet was built for. Whether the test game had it ticked is still
-   to be confirmed; see State of play.
+5. **Legacy Sanitization:** leave this box **unticked**. The sheet was tested with it unticked. Its CSS
+   writes out Roll20's `sheet-` class prefix, and its `sheet.json` says `"legacy": true` for Roll20's
+   own sheet list.
 6. Press **Save Changes**. Roll20 should say "Your changes were saved successfully."
-7. Open the game. Open a character, or make one. A line at the bottom of the Main tab should say **"Sheet
-   scripts running (version 2.10.2)."** If it says the scripts have not run, close the character and open it
+7. Open the game. Open a character, or make one. On the **Advances** tab, the Careers panel ends with a line
+   that should say **"Sheet scripts running (version 2.10.3)."** If it says the scripts have not run, close the character and open it
    again once.
 
 **Check the paste:** the HTML file is about 1.17 million characters. A paste that stops early leaves a sheet
@@ -144,6 +143,8 @@ The sheet's rule is to **record these, never refuse them.** The GM decides what'
   - a granted **talent** is free, whatever granted it;
   - a granted **skill** counts as a career skill, so its Advances cost the normal career XP;
   - **Gift (free)** makes a skill's Advances free as well, for a gift of the gods or a GM award;
+  - free Advances count first, so paid Advances in the same skill cost what they would after them (as for
+    species Advances);
   - **Bought outside career** costs XP as the book says: double for a skill's Advances (p44), and the normal
     100 XP per rank for a talent (Unusual Learning, p201).
 - **Career and class changes:** under **Experience Spends**, choose:
@@ -163,8 +164,8 @@ The sheet's rule is to **record these, never refuse them.** The GM decides what'
 | Roll20 tabletop | The current Roll20 tabletop (the engine Roll20 called "Jumpgate" during its beta; newly created games use it). Older games marked **Legacy** by Roll20 were not tested. |
 | Sheet type | A **Custom** sheet: HTML + CSS + translation pasted into the game's sheet editor. It is a "legacy" sheet in Roll20's terms (`"legacy": true`), not a Beacon sheet. |
 | Roll20 features used | Sheet workers, action buttons, repeating sections, roll templates, translation (i18n) keys, and **custom roll parsing** (`startRoll` / `finishRoll`). |
-| Browser | Desktop Chrome. |
-| Legacy Sanitization | Not yet recorded for the test game; to be confirmed in the next Roll20 retest. |
+| Browser | Google Chrome 159 on Linux (desktop). |
+| Legacy Sanitization | Unticked. |
 | Rules | *Warhammer Fantasy Roleplay Fifth Edition* core rulebook (Cubicle 7), the PDF of 27 October 2026. Page references are to that PDF. Regional species are from *Salzenmund: City of Salt and Silver* (4e), adapted. |
 | Based on | The *Warhammer Fantasy Roleplay 4e Official* sheet in Roll20's character sheet repository. Attribute names follow it, so 4e characters can be carried over. |
 
@@ -176,6 +177,9 @@ The sheet's rule is to **record these, never refuse them.** The GM decides what'
   27 Oct 2026 PDF is meant.
 - **Character data:** characters are stored by Roll20, not by this sheet. Changing to a different sheet in
   Game Settings doesn't delete them, but the other sheet may not show them.
+- **Slow-loading characters:** the current tabletop loads a character's data only when something asks for
+  it. If a sheet opens with blank values, close it and open it again after a moment, and don't type into it
+  until its values show.
 
 **If something stops working:** compare today's date with the date at the top of this guide. Check the
 repository for a newer version, then report it (below), saying which Roll20 tabletop your game uses and what
@@ -184,7 +188,7 @@ the browser console shows.
 ## Getting help and reporting problems
 
 Open an issue on the GitHub repository. Include:
-- the sheet version (the line at the bottom of the Main tab);
+- the sheet version (the "Sheet scripts running" line, at the end of the Careers panel on the Advances tab);
 - your browser;
 - whether your game is a **Legacy** game;
 - what you did, what you expected and what happened;

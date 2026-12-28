@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.2",
+        sheet_version: "2.10.3",
 
         characteristics: [
             "weapon_skill",
@@ -2991,10 +2991,14 @@ const slModule = ( () => {
     // Corrupting (p188): more Corruption Points than WPB + TB means a Challenging
     // Endurance Test each time you gain more. Shows the threshold and a warning.
     const updateCorruptionThreshold = () => {
-        getAttrs(["willpower_bonus", "toughness_bonus", "corruption_points"], values => {
+        getAttrs(["willpower_bonus", "toughness_bonus", "corruption_points", "corruption_threshold", "corruption_over"], values => {
             const threshold = (parseInt(values.willpower_bonus) || 0) + (parseInt(values.toughness_bonus) || 0);
             const points = parseInt(values.corruption_points) || 0;
-            setAttrs({corruption_threshold: threshold, corruption_over: points > threshold ? 1 : 0}, {silent: true});
+            const over = points > threshold ? 1 : 0;
+            // Write only a change: a write to a sheet whose data has not loaded yet
+            // makes a duplicate attribute (retest 14).
+            if (String(values.corruption_threshold) === String(threshold) && String(values.corruption_over) === String(over)) return;
+            setAttrs({corruption_threshold: threshold, corruption_over: over}, {silent: true});
         });
     };
 
@@ -3233,7 +3237,18 @@ const slModule = ( () => {
 // SHEET OPENED
 
 on(`clicked:logcareerstep`, () => slModule.logCareerStep());
-on(`sheet:opened`, eventInfo => { slModule.initSheet(); slModule.updateCorruptionThreshold(); slModule.checkMagicRules(); });
+// On the current Roll20 tabletop a character's attributes load lazily: a sheet
+// can open before its data is there, and a write then makes duplicates (retest
+// 14). So the derived values are refreshed on open only once the data is loaded,
+// which shows as a readable sheet_version; change events keep them current anyway.
+on(`sheet:opened`, eventInfo => {
+    slModule.initSheet();
+    getAttrs(["sheet_version"], values => {
+        if (!values.sheet_version) return;
+        slModule.updateCorruptionThreshold();
+        slModule.checkMagicRules();
+    });
+});
 on(`change:repeating_talent:talent_name remove:repeating_talent change:channelling_advances ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name`).join(" ")}`, () => slModule.checkMagicRules());
 on(`change:willpower_bonus change:toughness_bonus change:corruption_points`, () => slModule.updateCorruptionThreshold());
 // A character with no sheet_version (new, or one whose version never got saved)

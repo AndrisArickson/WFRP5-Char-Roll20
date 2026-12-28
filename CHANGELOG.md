@@ -3,7 +3,13 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
-## 2.10.2 (28 Dec 2026), awaiting Roll20 test
+## 2.10.3 (28 Dec 2026), awaiting Roll20 test
+- **Fix:** opening a character before Roll20 had loaded its data could create duplicate
+  `corruption_threshold` and `corruption_over` attributes. The values are refreshed on open only once the
+  data is loaded, and written only when they change.
+- **Witch! label:** shortened to "Witch! spell".
+
+## 2.10.2 (28 Dec 2026), tested
 Fixes from the 2.10.1 test pass:
 - **Witch!:** the "Learned through Witch!" tick shows on spells, not on prayers.
 - **GM approved:** the "GM approved: hide this" tick stays on the Magic tab after hiding the notice, so it
@@ -13,21 +19,21 @@ Fixes from the 2.10.1 test pass:
 - **Tracker boxes:** bigger visible Career Advancement Tracker boxes.
 - **Log XP spend:** the button looks like a button.
 
-## 2.10.1 (28 Dec 2026), awaiting Roll20 test
+## 2.10.1 (28 Dec 2026), tested (two fixes in 2.10.2)
 - **Granted Skills & Talents:** new "Bought outside career" source. A skill's Advances cost double XP (p44);
   a talent costs 100 XP per rank (Unusual Learning, p201). Gifts and GM awards stay free.
 - **Experience Spends:** a career step logger for Advance Career (100 XP, p196) and Change Career (100 XP in
   your Class, 200 XP to another, p197). It adds an editable line and requires nothing first.
 - **Fix:** granted rows' source was ignored when working out XP.
 
-## 2.10.0 (28 Dec 2026), awaiting Roll20 test
+## 2.10.0 (28 Dec 2026), tested
 - **Spell and prayer rows:** a Source field, shown in the list and on the card.
 - **Witch!:** a "Learned through Witch!" tick on spell rows.
 - **Casting notes:** cards note when Language (Magick) or Pray has no Advances (p109). They never block the roll.
 - **Magic tab notice:** "Outside the core rules (GM's call)" lists combinations the core rules don't allow
   (two gods, priest and wizard, two lores). It has a "GM approved: hide this" tick.
 
-## 2.9.3 (28 Dec 2026), awaiting Roll20 test
+## 2.9.3 (28 Dec 2026), tested
 - Bigger Career Advancement Tracker boxes.
 
 ## 2.9.2 (28 Dec 2026), tested
