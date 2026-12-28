@@ -31,6 +31,12 @@
             &--span {
                 @extend .sheet-sl-settings__row;
 
+                .sheet-sl-settings__check {
+                    justify-self: start;
+                    align-self: center;
+                    margin: 0;
+                }
+
                 grid-column: 1 / -1;
 
                 grid-template-columns: 9rem 1fr;

@@ -3,14 +3,24 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
-## 2.10.5 (28 Dec 2026), awaiting Roll20 test
+## 2.10.6 (28 Dec 2026), awaiting Roll20 test
+From retest 15 (2.10.3 to 2.10.5 all passed apart from these):
+- **Magic notice:** Channelling now counts from the nine fixed winds (Azyr to Ulgu) as well as custom
+  Channelling rows.
+- **Removing a grant takes back its Advances.** The sheet now remembers which skills it set from careers,
+  species and grants. When one of those goes, Update sets its Advances back to 0. Advances typed in by hand
+  on a skill the sheet never set are left alone. Advances left over from before this version are not
+  cleared automatically.
+- The "Witch! spell" tick box sits by its label.
+
+## 2.10.5 (28 Dec 2026), tested in retest 15
 - **Pray with Advantage or Disadvantage:** when the other reading of the dice (swapped, or as rolled) would
   change whether Wrath of the Gods strikes, the card says so. It shows that roll, its outcome and SL. It also
   says that with Advantage the swap is the player's choice (p130), and that with Disadvantage whether Wrath
   counts as "worse" is the GM's call. If the card's reading lowered Sin, it says to put Sin back by hand when
   the other reading is chosen.
 
-## 2.10.4 (28 Dec 2026), awaiting Roll20 test
+## 2.10.4 (28 Dec 2026), tested in retest 15 (one fix in 2.10.6)
 From a code review of 2.10.2:
 - **Magic notice:**
   - Channelling now counts from the Channelling skill rows (it read an attribute that doesn't exist);
@@ -23,7 +33,7 @@ From a code review of 2.10.2:
   - removed the 4e options Query Difficulty, Query Additional Bonuses and Automatic Success & Failure, which
     no 5e test used.
 
-## 2.10.3 (28 Dec 2026), awaiting Roll20 test
+## 2.10.3 (28 Dec 2026), tested in retest 15
 - **Fix:** opening a character before Roll20 had loaded its data could create duplicate
   `corruption_threshold` and `corruption_over` attributes. The values are refreshed on open only once the
   data is loaded, and written only when they change.

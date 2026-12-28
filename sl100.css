@@ -865,6 +865,11 @@ button.sheet-pictos[type=action]:hover {
   grid-template-columns: 9rem 1fr;
   text-align: left;
 }
+.sheet-sl-settings__row--span .sheet-sl-settings__check {
+  justify-self: start;
+  align-self: center;
+  margin: 0;
+}
 .sheet-sl-settings__row--span {
   grid-column: 1/-1;
   grid-template-columns: 9rem 1fr;
@@ -1248,7 +1253,7 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
   opacity: 0.8;
 }
 .sheet-sl-header__build::after {
-  content: " - CSS 2026-12-28 05:10 UTC";
+  content: " - CSS 2026-12-28 05:32 UTC";
 }
 
 .sheet-sl-header__logo {

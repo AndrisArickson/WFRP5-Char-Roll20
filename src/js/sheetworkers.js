@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.5",
+        sheet_version: "2.10.6",
 
         characteristics: [
             "weapon_skill",
@@ -1958,8 +1958,15 @@ const slModule = ( () => {
                     attrs.push(`species_skill_${i}_name`); 
                     attrs.push(`species_skill_${i}_advances`);
                 }
+                // skill_advances_set (2.10.6) lists the skills this calculation set last time,
+                // so a removed grant, career skill or species skill takes back its Advances.
+                // Skills it never set (typed in by hand) are left alone.
+                attrs.push("skill_advances_set");
         
                 getAttrs(attrs, values => {
+                    let previous = [];
+                    try { previous = JSON.parse(values.skill_advances_set || "[]"); } catch (e) { previous = []; }
+                    delete values.skill_advances_set;
                     const skill_list = Object.entries(values);
                     const isGrantedTalent = (key) => key.startsWith("repeating_grants_") && values[key.replace(/_grant_name$/, "_grant_type")] === "talent";
                     const names = skill_list.filter(([key, value]) => key.match(/name/g) && value !== "" && !isGrantedTalent(key));
@@ -1978,11 +1985,13 @@ const slModule = ( () => {
                     });
 
                     const updateAttrs = {};
+                    const setNow = [];
 
                     skills.forEach((value, key) => {
                         const target = resolveSkillName(key);
 
                         if (!target) return;
+                        setNow.push(target.type === "repeating" ? `repeating:${target.group}:${target.specialisation.toLowerCase()}` : target.attr);
 
                         if (target.type === "skill") {
                             updateAttrs[`${target.attr}_advances`] = value;
@@ -1993,6 +2002,17 @@ const slModule = ( () => {
                             modifyRepeatingSkill(target.group, target.specialisation, value);
                         }
                     });
+
+                    previous.filter(key => !setNow.includes(key)).forEach(key => {
+                        if (key.startsWith("repeating:")) {
+                            const [, group, specialisation] = key.split(":");
+                            modifyRepeatingSkill(group, specialisation, 0);
+                        } else {
+                            updateAttrs[`${key}_advances`] = 0;
+                        }
+                    });
+                    const list = JSON.stringify([...new Set(setNow)].sort());
+                    if (list !== JSON.stringify([...previous].sort())) updateAttrs.skill_advances_set = list;
 
                     setAttrs(updateAttrs);
 
@@ -2551,11 +2571,12 @@ const slModule = ( () => {
     const DARK_LORES = ["daemonology", "necromancy"];
     // Talent names come from the Talents list, the species talents and talent rows
     // in Granted Skills & Talents (gifts). Channelling counts when any
-    // repeating_channelling row has Advances. A notice the GM approved stays hidden
+    // fixed wind (azyr_advances ... ulgu_advances) or repeating_channelling row has
+    // Advances. A notice the GM approved stays hidden
     // until the text changes; then it shows again (magic_notice_approved).
     const checkMagicRules = () => {
         getSectionIDs("talent", talentIds => getSectionIDs("grants", grantIds => getSectionIDs("channelling", channelIds => {
-            const attrs = ["magic_notice", "magic_notice_hide", "magic_notice_approved"];
+            const attrs = ["magic_notice", "magic_notice_hide", "magic_notice_approved", ...sl.winds.map(w => `${w}_advances`)];
             talentIds.forEach(id => attrs.push(`repeating_talent_${id}_talent_name`));
             grantIds.forEach(id => attrs.push(`repeating_grants_${id}_grant_type`, `repeating_grants_${id}_grant_name`));
             channelIds.forEach(id => attrs.push(`repeating_channelling_${id}_specialisation_advances`));
@@ -2566,7 +2587,7 @@ const slModule = ( () => {
                     ...grantIds.filter(id => values[`repeating_grants_${id}_grant_type`] === "talent").map(id => values[`repeating_grants_${id}_grant_name`]),
                     ...[...Array(10).keys()].map(i => values[`species_talent_${i + 1}_name`])
                 ].map(n => (n || "").trim()).filter(Boolean);
-                const channelling = channelIds.reduce((sum, id) => sum + (parseInt(values[`repeating_channelling_${id}_specialisation_advances`]) || 0), 0);
+                const channelling = sl.winds.reduce((sum, w) => sum + (parseInt(values[`${w}_advances`]) || 0), 0) + channelIds.reduce((sum, id) => sum + (parseInt(values[`repeating_channelling_${id}_specialisation_advances`]) || 0), 0);
                 const held = (base) => names.filter(n => talentBase(n) === base);
                 const spec = (n) => ((n.match(/\(([^)]*)\)/) || [])[1] || "").trim();
                 const bless = held("bless"), invoke = held("invoke");
@@ -3298,7 +3319,7 @@ on(`sheet:opened`, eventInfo => {
     });
 });
 on(`change:magic_notice_hide`, eventInfo => { if (eventInfo.sourceType === "player") slModule.approveMagicNotice(eventInfo.newValue); });
-on(`change:repeating_talent:talent_name remove:repeating_talent change:repeating_channelling:specialisation_advances remove:repeating_channelling change:repeating_grants:grant_name change:repeating_grants:grant_type remove:repeating_grants ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name`).join(" ")}`, () => slModule.checkMagicRules());
+on(`change:repeating_talent:talent_name remove:repeating_talent ${["azyr", "aqshy", "chamon", "dhar", "ghur", "ghyran", "hysh", "shyish", "ulgu"].map(w => `change:${w}_advances`).join(" ")} change:repeating_channelling:specialisation_advances remove:repeating_channelling change:repeating_grants:grant_name change:repeating_grants:grant_type remove:repeating_grants ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name`).join(" ")}`, () => slModule.checkMagicRules());
 on(`change:willpower_bonus change:toughness_bonus change:corruption_points`, () => slModule.updateCorruptionThreshold());
 // A character with no sheet_version (new, or one whose version never got saved)
 // is brought up to date on its first player change, when its data has loaded.
