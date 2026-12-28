@@ -31,8 +31,10 @@ below.
 
 You need to be the game's creator, with Pro.
 
-1. Download `sl100.html`, `sl100.css` and `translation.json`. On GitHub, open each file and use **Download raw
-   file**. Don't copy from the page view, because GitHub may wrap or change long lines.
+1. Download `sl100.html`, `sl100.css` and `translation.json` from the latest release on the
+   [Releases page](https://github.com/AndrisArickson/WFRP5-Char-Roll20/releases/latest), under **Assets**.
+   (Or open each file in the repository and use **Download raw file**. Don't copy from the page view, because
+   GitHub may wrap or change long lines.)
 2. Open your game's page on Roll20 (not the tabletop), then **Settings → Game Settings**.
 3. Under **Character Sheet Template**, choose **Custom**. The sheet editor appears, with tabs for **HTML Layout**,
    **CSS Styling** and **Translation**.

@@ -30,8 +30,9 @@ Cubicle 7 or Games Workshop product.
 You need a **Roll20 Pro** account to install a custom sheet. Players can use any account.
 
 1. In your game's **Settings → Game Settings**, set **Character Sheet Template** to **Custom**.
-2. Paste in [`sl100.html`](sl100.html), [`sl100.css`](sl100.css) and [`translation.json`](translation.json),
-   one per editor tab.
+2. Download `sl100.html`, `sl100.css` and `translation.json` from the
+   [latest release](https://github.com/AndrisArickson/WFRP5-Char-Roll20/releases/latest) and paste each into its
+   own editor tab, replacing everything.
 3. Save.
 
 Full steps, where everything is on the sheet, and how rolls work:
