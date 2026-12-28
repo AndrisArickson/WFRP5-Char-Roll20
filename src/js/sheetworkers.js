@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.4",
+        sheet_version: "2.10.5",
 
         characteristics: [
             "weapon_skill",
@@ -2837,6 +2837,27 @@ const slModule = ( () => {
                         const wrath = r("wrath") + 10 * sin;
                         notes.push(`${t("Wrath of the Gods", "Wrath of the Gods")} (${test.fumble ? t("Fumble", "Fumble") : `${t("units die", "units die")} ${units} <= ${t("Sin", "Sin")} ${sin}`}): ${r("wrath")} + ${10 * sin} = ${wrath}, ${t("see pp218-219.", "see pp218-219.")} ${t("Sin is now", "Sin is now")} ${Math.max(0, sin - 1)}.`);
                         setAttrs({sin: Math.max(0, sin - 1)});
+                    }
+                    // Advantage or Disadvantage: the other reading of the dice (swapped or as
+                    // rolled) may change whether Wrath strikes. The sheet picks by SL; when the
+                    // two disagree on Wrath, the card says so and the table decides (p130, p218).
+                    if (base.advantage !== 0) {
+                        const extraSources = base.advantage > 0 ? base.advantage - 1 : base.advantage + 1;
+                        const otherRoll = test.reversed ? base.roll : reverseRoll(base.roll);
+                        const other = test5e({target, roll: otherRoll, mods: base.mods + extraSources, advantage: 0});
+                        const otherWrath = other.fumble || (sin > 0 && (other.roll % 10 || 10) <= sin);
+                        const usedWrath = test.fumble || sinWrath;
+                        if (otherRoll !== test.roll && otherWrath !== usedWrath) {
+                            const label = test.reversed ? t("As rolled", "As rolled") : t("Swapped", "Swapped");
+                            const shown = otherRoll < 10 ? `0${otherRoll}` : String(otherRoll);
+                            const outcome = `${shown} (${other.success ? t("success", "success") : t("failure", "failure")}, SL ${formatSL(other.sl, other.success)})`;
+                            const effect = otherWrath ? t("would bring Wrath of the Gods", "would bring Wrath of the Gods") : t("would not bring Wrath of the Gods", "would not bring Wrath of the Gods");
+                            const rule = base.advantage > 0
+                                ? t("With Advantage the swap is your choice (p130).", "With Advantage the swap is your choice (p130).")
+                                : t("With Disadvantage the swap is forced when worse (p130); whether Wrath counts as worse is the GM's call.", "With Disadvantage the swap is forced when worse (p130); whether Wrath counts as worse is the GM's call.");
+                            const sinNote = usedWrath ? ` ${t("Sin was lowered for this card's reading: put it back by hand if you choose the other.", "Sin was lowered for this card's reading: put it back by hand if you choose the other.")}` : "";
+                            notes.push(`${label}, ${outcome} ${effect}. ${rule}${sinNote}`);
+                        }
                     }
                 } else {
                     test = test5e(Object.assign({}, base, {mods: base.mods + channel, criticals: false}));

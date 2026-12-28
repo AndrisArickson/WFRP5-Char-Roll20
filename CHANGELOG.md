@@ -3,6 +3,13 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
+## 2.10.5 (28 Dec 2026), awaiting Roll20 test
+- **Pray with Advantage or Disadvantage:** when the other reading of the dice (swapped, or as rolled) would
+  change whether Wrath of the Gods strikes, the card says so. It shows that roll, its outcome and SL. It also
+  says that with Advantage the swap is the player's choice (p130), and that with Disadvantage whether Wrath
+  counts as "worse" is the GM's call. If the card's reading lowered Sin, it says to put Sin back by hand when
+  the other reading is chosen.
+
 ## 2.10.4 (28 Dec 2026), awaiting Roll20 test
 From a code review of 2.10.2:
 - **Magic notice:**

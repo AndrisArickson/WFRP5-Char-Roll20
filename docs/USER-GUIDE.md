@@ -1,6 +1,6 @@
 # WFRP 5e Roll20 sheet: user guide
 
-**Current as of: 28 December 2026. Sheet version 2.10.4.**
+**Current as of: 28 December 2026. Sheet version 2.10.5.**
 
 This is an unofficial, fan-made character sheet. Roll20 changes its site from time to time. If anything here
 no longer matches what you see, check the date above and read [State of play](#state-of-play-and-known-risks)
@@ -45,7 +45,7 @@ You need to be the game's creator, with Pro.
    own sheet list.
 6. Press **Save Changes**. Roll20 should say "Your changes were saved successfully."
 7. Open the game. Open a character, or make one. On the **Advances** tab, the Careers panel ends with a line
-   that should say **"Sheet scripts running (version 2.10.4)."** If it says the scripts have not run, close the character and open it
+   that should say **"Sheet scripts running (version 2.10.5)."** If it says the scripts have not run, close the character and open it
    again once.
 
 **Check the paste:** the HTML file is about 1.17 million characters. A paste that stops early leaves a sheet
@@ -107,7 +107,10 @@ The card shows the roll, target, outcome and SL. Its box is green for a success 
 - for melee, the Opposed line: the higher SL wins.
 
 **Spell cards** add Cast or Not cast against the CN, and the Overcast SL. They ask for any Channelled SL.
-**Prayer cards** check Sin and Wrath of the Gods; Sin drops by 1 when Wrath strikes.
+**Prayer cards** check Sin and Wrath of the Gods, and Sin drops by 1 when Wrath strikes. Wrath comes when the
+roll's last digit is at or under your Sin (p218). With Advantage or Disadvantage the digits may be swapped,
+and the sheet picks the reading with the better SL. If the other reading would change whether Wrath
+strikes, the card says so. With Advantage the swap is your choice (p130).
 
 The roll itself is Roll20's own 1d100, made through Roll20's custom roll parsing. The sheet only works out the
 SL and outcome from it.
