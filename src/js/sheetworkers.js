@@ -3,7 +3,7 @@ const slModule = ( () => {
     // Global Variables
 
     const sl = {
-        sheet_version: "2.10.6",
+        sheet_version: "2.10.7",
 
         characteristics: [
             "weapon_skill",
@@ -2077,8 +2077,15 @@ const slModule = ( () => {
                 attrs.push(`species_talent_${i}_name`); 
                 attrs.push(`species_talent_${i}_advances`);
             }
+            // talent_advances_set (2.10.7): the talents this calculation gave ranks last time.
+            // When one is no longer given (a grant or career talent removed), its row's ranks go
+            // to 0. The row stays, with its description and notes; the player can delete it.
+            attrs.push("talent_advances_set");
     
             getAttrs(attrs, values => {
+                let previous = [];
+                try { previous = JSON.parse(values.talent_advances_set || "[]"); } catch (e) { previous = []; }
+                delete values.talent_advances_set;
                 // Granted talents: free ranks, at least one per row.
                 grant_ids.forEach(id => {
                     const row = `repeating_grants_${id}`;
@@ -2102,6 +2109,21 @@ const slModule = ( () => {
 
                     talents.set(name, set);
                 });
+
+                const setNow = [...new Set([...talents].filter(([, v]) => v > 0).map(([k]) => k.trim().toLowerCase()))].sort();
+                const removed = previous.filter(n => !setNow.includes(n));
+                if (removed.length || JSON.stringify(setNow) !== JSON.stringify([...previous].sort())) {
+                    getSectionIDs("talent", ids => {
+                        getAttrs(ids.map(id => `repeating_talent_${id}_talent_name`), rows => {
+                            const update = {talent_advances_set: JSON.stringify(setNow)};
+                            ids.forEach(id => {
+                                const name = (rows[`repeating_talent_${id}_talent_name`] || "").trim().toLowerCase();
+                                if (removed.includes(name)) update[`repeating_talent_${id}_talent_ranks`] = 0;
+                            });
+                            setAttrs(update);
+                        });
+                    });
+                }
 
                 talents.forEach((value, key) => {
                     if (value !== 0) {
@@ -2577,13 +2599,14 @@ const slModule = ( () => {
     const checkMagicRules = () => {
         getSectionIDs("talent", talentIds => getSectionIDs("grants", grantIds => getSectionIDs("channelling", channelIds => {
             const attrs = ["magic_notice", "magic_notice_hide", "magic_notice_approved", ...sl.winds.map(w => `${w}_advances`)];
-            talentIds.forEach(id => attrs.push(`repeating_talent_${id}_talent_name`));
+            talentIds.forEach(id => attrs.push(`repeating_talent_${id}_talent_name`, `repeating_talent_${id}_talent_ranks`));
             grantIds.forEach(id => attrs.push(`repeating_grants_${id}_grant_type`, `repeating_grants_${id}_grant_name`));
             channelIds.forEach(id => attrs.push(`repeating_channelling_${id}_specialisation_advances`));
             for (let i = 1; i <= 10; i++) attrs.push(`species_talent_${i}_name`);
             getAttrs(attrs, values => {
                 const names = [
-                    ...talentIds.map(id => values[`repeating_talent_${id}_talent_name`]),
+                    // A talent row set to 0 ranks (e.g. its grant was removed) isn't held.
+                    ...talentIds.filter(id => values[`repeating_talent_${id}_talent_ranks`] !== "0").map(id => values[`repeating_talent_${id}_talent_name`]),
                     ...grantIds.filter(id => values[`repeating_grants_${id}_grant_type`] === "talent").map(id => values[`repeating_grants_${id}_grant_name`]),
                     ...[...Array(10).keys()].map(i => values[`species_talent_${i + 1}_name`])
                 ].map(n => (n || "").trim()).filter(Boolean);
@@ -3319,7 +3342,7 @@ on(`sheet:opened`, eventInfo => {
     });
 });
 on(`change:magic_notice_hide`, eventInfo => { if (eventInfo.sourceType === "player") slModule.approveMagicNotice(eventInfo.newValue); });
-on(`change:repeating_talent:talent_name remove:repeating_talent ${["azyr", "aqshy", "chamon", "dhar", "ghur", "ghyran", "hysh", "shyish", "ulgu"].map(w => `change:${w}_advances`).join(" ")} change:repeating_channelling:specialisation_advances remove:repeating_channelling change:repeating_grants:grant_name change:repeating_grants:grant_type remove:repeating_grants ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name`).join(" ")}`, () => slModule.checkMagicRules());
+on(`change:repeating_talent:talent_name change:repeating_talent:talent_ranks remove:repeating_talent ${["azyr", "aqshy", "chamon", "dhar", "ghur", "ghyran", "hysh", "shyish", "ulgu"].map(w => `change:${w}_advances`).join(" ")} change:repeating_channelling:specialisation_advances remove:repeating_channelling change:repeating_grants:grant_name change:repeating_grants:grant_type remove:repeating_grants ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name`).join(" ")}`, () => slModule.checkMagicRules());
 on(`change:willpower_bonus change:toughness_bonus change:corruption_points`, () => slModule.updateCorruptionThreshold());
 // A character with no sheet_version (new, or one whose version never got saved)
 // is brought up to date on its first player change, when its data has loaded.
@@ -3340,7 +3363,7 @@ on(`change:character_name change:species change:npc ${slModule.sl.characteristic
     slModule.sl.specialisations.forEach(s => on(`change:${s}_advances`, levelCheck));
     for (let i = 1; i <= 10; i++) on(`change:species_talent_${i}_name change:species_talent_${i}_advances`, levelCheck);
 }
-on(`change:repeating_talent:talent_name remove:repeating_talent ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name change:species_talent_${i + 1}_advances`).join(" ")}`, eventInfo => slModule.applySizeFromTalents());
+on(`change:repeating_talent:talent_name change:repeating_talent:talent_ranks remove:repeating_talent ${[...Array(10).keys()].map(i => `change:species_talent_${i + 1}_name change:species_talent_${i + 1}_advances`).join(" ")}`, eventInfo => slModule.applySizeFromTalents());
 
 // SHEET FUNCTIONS
 

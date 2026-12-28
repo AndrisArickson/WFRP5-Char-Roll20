@@ -31,9 +31,14 @@
             &--span {
                 @extend .sheet-sl-settings__row;
 
-                .sheet-sl-settings__check {
+                // Roll20's own styles stretch checkboxes across the column (retest 16),
+                // so the width is fixed here.
+                input.sheet-sl-settings__check[type="checkbox"] {
                     justify-self: start;
                     align-self: center;
+                    width: 1rem !important;
+                    min-width: 0;
+                    height: 1rem;
                     margin: 0;
                 }
 

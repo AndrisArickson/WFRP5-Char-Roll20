@@ -3,7 +3,17 @@
 Dates are when each version was finished. "Tested" means it passed a test pass in a Roll20 game.
 Page numbers refer to the WFRP 5e core rulebook PDF of 27 October 2026.
 
-## 2.10.6 (28 Dec 2026), awaiting Roll20 test
+## 2.10.7 (28 Dec 2026), awaiting Roll20 test
+From retest 16 (2.10.6 passed apart from these):
+- **Removing a granted or career talent takes back its ranks.** Its row in the Talents list goes to 0 ranks. The
+  row stays, with any description and notes, so the player can delete it or keep it. A talent row at 0 ranks no
+  longer counts in the magic notice. Rows left over from before this version are not changed automatically.
+- Opening a character the first time after this update recalculates its skill totals, which clears a total
+  left stale by an edit outside the sheet.
+- The "Witch! spell" tick box now really sits by its label (Roll20's own styles were stretching it).
+- Roll card notes show up to about twice as much text before scrolling, so a Pray card's Wrath and swap lines fit.
+
+## 2.10.6 (28 Dec 2026), tested in retest 16 (fixes in 2.10.7)
 From retest 15 (2.10.3 to 2.10.5 all passed apart from these):
 - **Magic notice:** Channelling now counts from the nine fixed winds (Azyr to Ulgu) as well as custom
   Channelling rows.

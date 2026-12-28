@@ -865,9 +865,12 @@ button.sheet-pictos[type=action]:hover {
   grid-template-columns: 9rem 1fr;
   text-align: left;
 }
-.sheet-sl-settings__row--span .sheet-sl-settings__check {
+.sheet-sl-settings__row--span input.sheet-sl-settings__check[type=checkbox] {
   justify-self: start;
   align-self: center;
+  width: 1rem !important;
+  min-width: 0;
+  height: 1rem;
   margin: 0;
 }
 .sheet-sl-settings__row--span {
@@ -1253,7 +1256,7 @@ input[name=attr_grant_auto]:not([value=""]) + .sheet-sl-granttable__row {
   opacity: 0.8;
 }
 .sheet-sl-header__build::after {
-  content: " - CSS 2026-12-28 05:32 UTC";
+  content: " - CSS 2026-12-28 10:38 UTC";
 }
 
 .sheet-sl-header__logo {
@@ -2537,7 +2540,7 @@ input[type=hidden][name=attr_npc][value=on] ~ * .sheet-sl-npc, input[type=hidden
   font-size: 0.9em;
 }
 .sheet-rolltemplate-sl .sheet-sl-roll__text {
-  max-height: 10em;
+  max-height: 24em;
   overflow: hidden auto;
   padding: 0.25rem;
   scrollbar-width: thin;

@@ -205,8 +205,9 @@
             font-size: 0.9em;
         }
 
+        // Pray cards with Wrath and a swap note need about 18em (retest 16).
         &__text {
-            max-height: 10em;
+            max-height: 24em;
             overflow: hidden auto;
             padding: .25rem;
             scrollbar-width: thin;
